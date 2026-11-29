@@ -190,3 +190,38 @@ it('actual HTTP handler returns 201 then cached 200, and 409 on changed input',a
  expect((await POST(req({...p,explanation:'Changed text'}))).status).toBe(409);
  expect(routeEvaluator).toHaveBeenCalledTimes(1);
 });
+
+it('unauthenticated submissions are rejected before evaluation', async () => {
+  const { authenticate } = await import(
+    '@/lib/supabase.server'
+  );
+
+  vi.mocked(authenticate).mockRejectedValueOnce(
+    new HttpError(401, 'Authentication required')
+  );
+
+  const payload = input();
+
+  const request = new Request(
+    'http://localhost/api/attempts',
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(payload)
+    }
+  );
+
+  const response = await POST(request);
+
+  expect(response.status).toBe(401);
+  expect(routeEvaluator).not.toHaveBeenCalled();
+
+  const records = await db.query<{ n: number }>(
+    'select count(*)::int n from attempts where request_key=$1',
+    [payload.requestKey]
+  );
+
+  expect(records.rows[0].n).toBe(0);
+});

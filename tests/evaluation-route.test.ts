@@ -44,10 +44,12 @@ function createRequest(body: unknown) {
 }
 
 beforeEach(() => {
+  vi.stubEnv("NODE_ENV", "development");
   vi.mocked(evaluateExplanation).mockReset();
 });
 
 afterEach(() => {
+  vi.unstubAllEnvs();
   vi.restoreAllMocks();
 });
 
@@ -127,4 +129,20 @@ describe("AI Evaluation API Route", () => {
       error: "Failed to evaluate explanation.",
     });
   });
+});
+
+describe("AI playground security", () => {
+  it.each(["production", "test"])(
+    "blocks the standalone evaluator in %s mode",
+    async (environment) => {
+      vi.stubEnv("NODE_ENV", environment);
+
+      const response = await POST(
+        createRequest(validInput)
+      );
+
+      expect(response.status).toBe(404);
+      expect(evaluateExplanation).not.toHaveBeenCalled();
+    }
+  );
 });

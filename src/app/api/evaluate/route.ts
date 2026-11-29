@@ -4,6 +4,15 @@ import { EvaluationInputSchema } from "../../../lib/evaluation-schema";
 import { ZodError } from "zod";
 
 export async function POST(request: Request) {
+  // Development-only AI playground.
+  // Production evaluations must use /api/attempts.
+  if (process.env.NODE_ENV !== "development") {
+    return NextResponse.json(
+      { error: "Not found." },
+      { status: 404 }
+    );
+  }
+
   const body = await request.json().catch(() => null);
 
   const result = EvaluationInputSchema.safeParse(body);
