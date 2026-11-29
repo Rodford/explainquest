@@ -28,3 +28,112 @@ h1 {
   padding: 24px;
   margin-top: 32px;
 }
+
+/* AI Evaluation Playground */
+
+.ai-playground label {
+  display: block;
+  margin-top: 20px;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+.ai-playground input,
+.ai-playground textarea {
+  width: 100%;
+  padding: 12px;
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.ai-playground textarea {
+  resize: vertical;
+}
+
+.ai-playground button {
+  background: #334155;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.ai-playground button:hover:not(:disabled) {
+  background: #475569;
+}
+
+.ai-playground button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.sample-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ai-playground .evaluate-button {
+  width: 100%;
+  margin-top: 20px;
+  background: #7c3aed;
+  padding: 15px;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.ai-playground .evaluate-button:hover:not(:disabled) {
+  background: #6d28d9;
+}
+
+.ai-playground .score {
+  font-size: 48px;
+  font-weight: bold;
+  color: #a78bfa;
+  margin-top: 20px;
+}
+
+.strength-heading {
+  color: #4ade80;
+}
+
+.gap-heading {
+  color: #fbbf24;
+}
+
+.ai-playground li {
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+.context-warning {
+  background: #422006;
+  border: 1px solid #a16207;
+  padding: 15px;
+  border-radius: 8px;
+  color: #fde68a;
+}
+
+.error-message {
+  color: #f87171;
+}
+
+.ai-playground pre {
+  background: #0f172a;
+  padding: 15px;
+  border-radius: 8px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.ai-playground details {
+  margin-top: 24px;
+  cursor: pointer;
+}
