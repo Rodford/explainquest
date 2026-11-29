@@ -1,0 +1,27 @@
+
+# Dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+build/
+
+# Environment variables and API keys
+.env
+.env.*
+!.env.example
+
+# Automated testing
+coverage/
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Logs
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
