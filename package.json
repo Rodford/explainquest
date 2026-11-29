@@ -2,22 +2,36 @@
   "name": "explainquest",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev",
     "build": "next build --webpack",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
+    "test": "vitest run --coverage",
+    "test:coverage": "vitest run --coverage",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test",
     "test:db": "node scripts/test-database.mjs",
     "test:review": "node scripts/test-review-queue.mjs",
     "test:env": "node scripts/test-env.mjs",
     "audit:client": "node scripts/audit-client.mjs",
     "check": "npm run typecheck && npm test"
   },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rodford/explainquest.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Rodford/explainquest/issues"
+  },
+  "homepage": "https://github.com/Rodford/explainquest#readme",
+  "license": "ISC",
   "dependencies": {
     "@next/env": "^16.4.6",
     "@supabase/supabase-js": "^2.119.2",
     "next": "^16.4.6",
+    "openai": "^7.65.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "server-only": "^0.0.1",
@@ -25,11 +39,19 @@
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.5.17",
-    "@types/node": "^26.6.6",
-    "@types/react": "^19.3.0",
+    "@playwright/test": "^1.65.1",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "jsdom": "^31.0.1",
+    "supabase": "^3.4.0",
     "typescript": "^7.0.2",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.2"
   },
   "optionalDependencies": {
     "@rolldown/binding-win32-x64-msvc": "^1.2.19"
