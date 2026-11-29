@@ -7,12 +7,12 @@ import {
   afterEach,
 } from "vitest";
 
-import { POST } from "../app/api/evaluate/route";
-import { evaluateExplanation } from "../lib/evaluate";
+import { POST } from "../src/app/api/evaluate/route";
+import { evaluateExplanation } from "../src/lib/evaluate";
 import { ZodError } from "zod";
 
 // Mock the AI runner to avoid using API credits.
-vi.mock("../lib/evaluate", () => ({
+vi.mock("../src/lib/evaluate", () => ({
   evaluateExplanation: vi.fn(),
 }));
 

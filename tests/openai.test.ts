@@ -19,7 +19,7 @@ describe("OpenAI Client Configuration", () => {
   it("rejects a missing API key", async () => {
     vi.stubEnv("OPENAI_API_KEY", "");
 
-    const { getOpenAIClient } = await import("../lib/openai");
+    const { getOpenAIClient } = await import("../src/lib/openai");
 
     expect(() => getOpenAIClient()).toThrow(
       "OpenAI API key is missing."
@@ -29,7 +29,7 @@ describe("OpenAI Client Configuration", () => {
   it("creates a client when an API key is provided", async () => {
     vi.stubEnv("OPENAI_API_KEY", "test-api-key");
 
-    const { getOpenAIClient } = await import("../lib/openai");
+    const { getOpenAIClient } = await import("../src/lib/openai");
 
     const client = getOpenAIClient();
 
@@ -40,7 +40,7 @@ describe("OpenAI Client Configuration", () => {
   it("uses GPT-4o-mini as the default model", async () => {
     vi.stubEnv("OPENAI_MODEL", "");
 
-    const { OPENAI_MODEL } = await import("../lib/openai");
+    const { OPENAI_MODEL } = await import("../src/lib/openai");
 
     expect(OPENAI_MODEL).toBe("gpt-4o-mini");
   });
@@ -48,7 +48,7 @@ describe("OpenAI Client Configuration", () => {
   it("uses a model configured through environment variables", async () => {
     vi.stubEnv("OPENAI_MODEL", "custom-test-model");
 
-    const { OPENAI_MODEL } = await import("../lib/openai");
+    const { OPENAI_MODEL } = await import("../src/lib/openai");
 
     expect(OPENAI_MODEL).toBe("custom-test-model");
   });

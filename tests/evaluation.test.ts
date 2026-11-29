@@ -1,10 +1,10 @@
 import { describe, it, expect, vi } from "vitest";
-import { evaluateExplanation, countWords } from "../lib/evaluate";
-import { EvaluationResultSchema } from "../lib/evaluation-schema";
-import { getOpenAIClient } from "../lib/openai";
+import { evaluateExplanation, countWords } from "../src/lib/evaluate";
+import { EvaluationResultSchema } from "../src/lib/evaluation-schema";
+import { getOpenAIClient } from "../src/lib/openai";
 
 // Prevent automated unit tests from contacting OpenAI.
-vi.mock("../lib/openai", () => ({
+vi.mock("../src/lib/openai", () => ({
   getOpenAIClient: vi.fn(),
   OPENAI_MODEL: "gpt-4o-mini",
 }));

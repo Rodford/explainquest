@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { EvaluationResultSchema } from "../lib/evaluation-schema";
+import { EvaluationResultSchema } from "../src/lib/evaluation-schema";
 
 const referenceNotes =
   "Object-oriented programming organizes software using classes and objects. A class defines the properties and behaviors of an object. Encapsulation protects internal data. Inheritance allows classes to reuse functionality from other classes. Polymorphism allows objects to respond differently to the same operation. Abstraction hides unnecessary implementation details.";

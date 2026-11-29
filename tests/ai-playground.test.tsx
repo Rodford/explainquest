@@ -10,7 +10,7 @@ import {
 } from "@testing-library/react";
 import "@testing-library/jest-dom/vitest";
 
-import AITestPage from "../app/ai-test/page";
+import AITestPage from "../src/app/ai-test/page";
 
 afterEach(() => {
   cleanup();

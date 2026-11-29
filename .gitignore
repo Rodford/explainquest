@@ -1,23 +1,32 @@
-
 # Dependencies
 node_modules/
 
 # Next.js
 .next/
+.next-*/
 out/
 build/
+.vercel/
 
 # Environment variables and API keys
-.env
-.env.*
+.env*
 !.env.example
 
 # Automated testing
 coverage/
+test-results/
+
+# Playwright
+playwright-report/
+playwright/.cache/
 
 # TypeScript
 *.tsbuildinfo
 next-env.d.ts
+
+# Supabase
+supabase/.temp/
+supabase/.branches/
 
 # Logs
 *.log
@@ -25,8 +34,3 @@ next-env.d.ts
 # Operating system files
 .DS_Store
 Thumbs.db
-
-# Playwright
-playwright-report/
-test-results/
-playwright/.cache/

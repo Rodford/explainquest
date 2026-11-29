@@ -1,0 +1,63 @@
+{
+  "testedAt": "2026-11-21T00:32:19.157Z",
+  "engine": "PGlite embedded PostgreSQL",
+  "scope": "Local database integration tests. Supabase Auth and API gateway are simulated, not hosted.",
+  "results": [
+    {
+      "name": "Migration applies successfully to PostgreSQL",
+      "status": "PASS"
+    },
+    {
+      "name": "All six tables have UUID primary keys, timezone timestamps, now() defaults and RLS",
+      "status": "PASS"
+    },
+    {
+      "name": "Existing auth users are backfilled and new signups create profiles",
+      "status": "PASS"
+    },
+    {
+      "name": "One request key per student, one evaluation per attempt, one notes row per topic",
+      "status": "PASS"
+    },
+    {
+      "name": "Cross-owner and cross-topic relationships are rejected by foreign keys",
+      "status": "PASS"
+    },
+    {
+      "name": "Invalid statuses, scores and blank study titles are rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Students cannot read, edit or delete another student’s records",
+      "status": "PASS"
+    },
+    {
+      "name": "Students can manage own study material and profile but cannot forge attempts or feedback",
+      "status": "PASS"
+    },
+    {
+      "name": "Anonymous access is denied for every core table",
+      "status": "PASS"
+    },
+    {
+      "name": "Snapshots survive notes edits; revisions preserve original text",
+      "status": "PASS"
+    },
+    {
+      "name": "updated_at refreshes when a record is edited",
+      "status": "PASS"
+    },
+    {
+      "name": "Topic deletion cascades through notes, original, revisions and evaluations",
+      "status": "PASS"
+    },
+    {
+      "name": "Subject deletion cascades to its topic and descendants",
+      "status": "PASS"
+    },
+    {
+      "name": "Auth account deletion cascades through all owned core records",
+      "status": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,292 @@
+{
+  "testedAt": "2026-11-25T20:57:13.457Z",
+  "engine": "PGlite embedded PostgreSQL; hosted benchmark is authoritative",
+  "checks": [
+    "Exact expected set across 13 scenarios: fresh, overdue, 69/70 score boundary, failed/pending attempts, revision improvement and late feedback",
+    "Exactly five elapsed days is due; unattempted topics have nullable score and attempt IDs",
+    "Low-and-stale topic returns once with both reason flags",
+    "Low scores sort first, oldest activity first; lower limit clamps to one",
+    "View and RPC respect caller ownership for both student identities",
+    "Missing identity yields no records; anonymous view and RPC denied",
+    "Indexed benchmark: 2000 topics, 20000 attempts and evaluations; default page 100 and upper cap 500 verified",
+    "All test and benchmark fixtures rolled back; original row counts preserved"
+  ],
+  "status": "PASS",
+  "dataset": {
+    "topics": 2000,
+    "attempts": 20000,
+    "students": 2,
+    "evaluations": 20000,
+    "result_page": 100,
+    "topics_per_student": 1000
+  },
+  "samples": [
+    {
+      "run": 1,
+      "plan": [
+        {
+          "Plan": {
+            "Alias": "get_review_queue",
+            "Disabled": false,
+            "Node Type": "Function Scan",
+            "Plan Rows": 1000,
+            "Plan Width": 143,
+            "Total Cost": 10.25,
+            "Actual Rows": 100,
+            "Actual Loops": 1,
+            "Startup Cost": 0.25,
+            "Async Capable": false,
+            "Function Name": "get_review_queue",
+            "Parallel Aware": false,
+            "Local Hit Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Actual Total Time": 86.667,
+            "Local Read Blocks": 0,
+            "Shared Hit Blocks": 21325,
+            "Shared Read Blocks": 0,
+            "Actual Startup Time": 86.473,
+            "Temp Written Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0
+          },
+          "Planning": {
+            "Local Hit Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Local Read Blocks": 0,
+            "Shared Hit Blocks": 0,
+            "Shared Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0
+          },
+          "Triggers": [],
+          "Planning Time": 0.056,
+          "Execution Time": 86.971
+        }
+      ],
+      "planning_ms": 0.056,
+      "execution_ms": 86.971
+    },
+    {
+      "run": 2,
+      "plan": [
+        {
+          "Plan": {
+            "Alias": "get_review_queue",
+            "Disabled": false,
+            "Node Type": "Function Scan",
+            "Plan Rows": 1000,
+            "Plan Width": 143,
+            "Total Cost": 10.25,
+            "Actual Rows": 100,
+            "Actual Loops": 1,
+            "Startup Cost": 0.25,
+            "Async Capable": false,
+            "Function Name": "get_review_queue",
+            "Parallel Aware": false,
+            "Local Hit Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Actual Total Time": 96.734,
+            "Local Read Blocks": 0,
+            "Shared Hit Blocks": 21325,
+            "Shared Read Blocks": 0,
+            "Actual Startup Time": 96.613,
+            "Temp Written Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0
+          },
+          "Planning": {
+            "Local Hit Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Local Read Blocks": 0,
+            "Shared Hit Blocks": 0,
+            "Shared Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0
+          },
+          "Triggers": [],
+          "Planning Time": 0.051,
+          "Execution Time": 96.873
+        }
+      ],
+      "planning_ms": 0.051,
+      "execution_ms": 96.873
+    },
+    {
+      "run": 3,
+      "plan": [
+        {
+          "Plan": {
+            "Alias": "get_review_queue",
+            "Disabled": false,
+            "Node Type": "Function Scan",
+            "Plan Rows": 1000,
+            "Plan Width": 143,
+            "Total Cost": 10.25,
+            "Actual Rows": 100,
+            "Actual Loops": 1,
+            "Startup Cost": 0.25,
+            "Async Capable": false,
+            "Function Name": "get_review_queue",
+            "Parallel Aware": false,
+            "Local Hit Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Actual Total Time": 86.255,
+            "Local Read Blocks": 0,
+            "Shared Hit Blocks": 21325,
+            "Shared Read Blocks": 0,
+            "Actual Startup Time": 86.15,
+            "Temp Written Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0
+          },
+          "Planning": {
+            "Local Hit Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Local Read Blocks": 0,
+            "Shared Hit Blocks": 0,
+            "Shared Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0
+          },
+          "Triggers": [],
+          "Planning Time": 0.042,
+          "Execution Time": 86.375
+        }
+      ],
+      "planning_ms": 0.042,
+      "execution_ms": 86.375
+    },
+    {
+      "run": 4,
+      "plan": [
+        {
+          "Plan": {
+            "Alias": "get_review_queue",
+            "Disabled": false,
+            "Node Type": "Function Scan",
+            "Plan Rows": 1000,
+            "Plan Width": 143,
+            "Total Cost": 10.25,
+            "Actual Rows": 100,
+            "Actual Loops": 1,
+            "Startup Cost": 0.25,
+            "Async Capable": false,
+            "Function Name": "get_review_queue",
+            "Parallel Aware": false,
+            "Local Hit Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Actual Total Time": 84.154,
+            "Local Read Blocks": 0,
+            "Shared Hit Blocks": 21325,
+            "Shared Read Blocks": 0,
+            "Actual Startup Time": 84.053,
+            "Temp Written Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0
+          },
+          "Planning": {
+            "Local Hit Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Local Read Blocks": 0,
+            "Shared Hit Blocks": 0,
+            "Shared Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0
+          },
+          "Triggers": [],
+          "Planning Time": 0.045,
+          "Execution Time": 84.27
+        }
+      ],
+      "planning_ms": 0.045,
+      "execution_ms": 84.27
+    },
+    {
+      "run": 5,
+      "plan": [
+        {
+          "Plan": {
+            "Alias": "get_review_queue",
+            "Disabled": false,
+            "Node Type": "Function Scan",
+            "Plan Rows": 1000,
+            "Plan Width": 143,
+            "Total Cost": 10.25,
+            "Actual Rows": 100,
+            "Actual Loops": 1,
+            "Startup Cost": 0.25,
+            "Async Capable": false,
+            "Function Name": "get_review_queue",
+            "Parallel Aware": false,
+            "Local Hit Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Actual Total Time": 85.523,
+            "Local Read Blocks": 0,
+            "Shared Hit Blocks": 21325,
+            "Shared Read Blocks": 0,
+            "Actual Startup Time": 85.417,
+            "Temp Written Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0
+          },
+          "Planning": {
+            "Local Hit Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Local Read Blocks": 0,
+            "Shared Hit Blocks": 0,
+            "Shared Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0
+          },
+          "Triggers": [],
+          "Planning Time": 0.043,
+          "Execution Time": 85.902
+        }
+      ],
+      "planning_ms": 0.043,
+      "execution_ms": 85.902
+    }
+  ],
+  "after_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "before_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "all_runs_under_100ms": true
+}
