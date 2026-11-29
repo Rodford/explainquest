@@ -1,0 +1,54 @@
+{
+  "testedAt": "2026-11-29T04:30:32.148Z",
+  "scope": "Local production build using synthetic credentials; no provider calls or deployment",
+  "results": [
+    {
+      "name": "Every required variable rejects missing, empty and whitespace-only values",
+      "status": "PASS"
+    },
+    {
+      "name": "Malformed and non-HTTP(S) URLs are rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Validation errors identify variable names without exposing their values",
+      "status": "PASS"
+    },
+    {
+      "name": "Production build fails before compilation when NEXT_PUBLIC_SUPABASE_URL is empty",
+      "status": "PASS"
+    },
+    {
+      "name": "Production build fails before compilation when NEXT_PUBLIC_SUPABASE_ANON_KEY is empty",
+      "status": "PASS"
+    },
+    {
+      "name": "Production build fails before compilation when SUPABASE_SERVICE_ROLE_KEY is empty",
+      "status": "PASS"
+    },
+    {
+      "name": "Production build fails before compilation when OPENAI_API_KEY is empty",
+      "status": "PASS"
+    },
+    {
+      "name": "Production build fails before compilation when OPENAI_MODEL is empty",
+      "status": "PASS"
+    },
+    {
+      "name": "Production build succeeds with complete synthetic configuration",
+      "status": "PASS"
+    },
+    {
+      "name": "Client bundle audit passed: 35 artifacts; server key names and supplied secret values absent.",
+      "status": "PASS"
+    },
+    {
+      "name": "Client audit rejects an intentionally injected secret value; test file removed",
+      "status": "PASS"
+    },
+    {
+      "name": "Server environment is marked server-only; public module contains only public variables",
+      "status": "PASS"
+    }
+  ]
+}
