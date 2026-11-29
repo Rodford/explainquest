@@ -25,3 +25,8 @@ next-env.d.ts
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Playwright
+playwright-report/
+test-results/
+playwright/.cache/
