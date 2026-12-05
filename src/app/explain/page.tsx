@@ -22,14 +22,10 @@ export default function ExplainPage() {
 
   return (
     <div>
-      <div className="mx-auto max-w-2xl px-6 pt-6">
-        <label className="text-sm font-medium text-[#252B45]">
-          Demo scenario:{" "}
-          <select
-            value={scenario}
-            onChange={(e) => setScenario(e.target.value as MockScenario)}
-            className="ml-1 rounded border border-gray-300 p-1 text-sm"
-          >
+      <div className="explain-demo-bar">
+        <label>
+          Demo scenario:
+          <select value={scenario} onChange={(e) => setScenario(e.target.value as MockScenario)}>
             {SCENARIOS.map((s) => (
               <option key={s.id} value={s.id}>
                 {s.label}

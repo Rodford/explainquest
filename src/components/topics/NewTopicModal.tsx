@@ -33,50 +33,31 @@ export default function NewTopicModal({ open, onClose }: Props) {
   }
 
   return (
-    <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/40 p-4">
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label="New topic"
-        className="w-full max-w-md rounded-lg bg-white p-6 shadow-xl"
-      >
-        <h2 className="text-lg font-semibold text-[#252B45]">New topic</h2>
+    <div className="modal-overlay">
+      <div role="dialog" aria-modal="true" aria-label="New topic" className="modal">
+        <h2>New topic</h2>
 
-        <label className="mt-4 block text-sm font-medium text-[#252B45]">
+        <label className="modal-label">
           Name
-          <input
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            className="mt-1 w-full rounded-lg border border-gray-300 p-2 focus:border-[#7040E8] focus:outline-none focus:ring-2 focus:ring-[#7040E8]/30"
-          />
+          <input className="modal-input" value={name} onChange={(e) => setName(e.target.value)} />
         </label>
-        {touched && nameError && <p className="mt-1 text-sm text-red-600">{nameError}</p>}
+        {touched && nameError && <p className="error-message">{nameError}</p>}
 
-        <label className="mt-4 block text-sm font-medium text-[#252B45]">
+        <label className="modal-label">
           Description
           <textarea
+            className="modal-input modal-textarea"
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            className="mt-1 h-24 w-full resize-none rounded-lg border border-gray-300 p-2 focus:border-[#7040E8] focus:outline-none focus:ring-2 focus:ring-[#7040E8]/30"
           />
         </label>
-        {touched && descriptionError && (
-          <p className="mt-1 text-sm text-red-600">{descriptionError}</p>
-        )}
+        {touched && descriptionError && <p className="error-message">{descriptionError}</p>}
 
-        <div className="mt-6 flex justify-end gap-3">
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded-lg px-4 py-2 font-medium text-gray-600 hover:bg-gray-100"
-          >
+        <div className="modal-actions">
+          <button type="button" className="btn-secondary" onClick={onClose}>
             Cancel
           </button>
-          <button
-            type="button"
-            onClick={handleCreate}
-            className="rounded-lg bg-[#7040E8] px-4 py-2 font-medium text-white"
-          >
+          <button type="button" className="btn-primary" onClick={handleCreate}>
             Create
           </button>
         </div>

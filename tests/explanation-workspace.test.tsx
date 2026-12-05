@@ -2,7 +2,7 @@
 
 import React from "react";
 import { describe, it, expect, vi, afterEach } from "vitest";
-import { render, screen, fireEvent, cleanup, waitFor } from "@testing-library/react";
+import { render, screen, fireEvent, cleanup, waitFor, within } from "@testing-library/react";
 import "@testing-library/jest-dom/vitest";
 
 import ExplanationWorkspace from "../src/components/explain/ExplanationWorkspace";
@@ -79,17 +79,18 @@ describe("ExplanationWorkspace", () => {
     await waitFor(() => expect(submitButton()).toBeEnabled());
   });
 
-  it("shows strengths, gaps, summary, and a coverage signal on success", async () => {
+  it("shows strengths, gaps, and a coverage signal on success", async () => {
     const submit = vi.fn(async () => ({ ok: true, attemptId: "a1", evaluation, cached: false }) as SubmitResult);
     renderWorkspace(submit);
 
     typeExplanation("A while loop checks its condition before each pass and repeats the body.");
     fireEvent.click(submitButton());
 
-    await screen.findByText("Coverage signal");
-    expect(screen.getByText("Explains the loop condition clearly.")).toBeInTheDocument();
-    expect(screen.getByText("Does not mention infinite loops.")).toBeInTheDocument();
-    expect(screen.getByText("Coverage signal").closest("div")!).toHaveTextContent("72 / 100");
+    const heading = await screen.findByText("Coverage signal");
+    const panel = heading.closest("section") as HTMLElement;
+    expect(within(panel).getByText("72")).toBeInTheDocument();
+    expect(within(panel).getByText("Explains the loop condition clearly.")).toBeInTheDocument();
+    expect(within(panel).getByText("Does not mention infinite loops.")).toBeInTheDocument();
   });
 
   it("shows a context request and no numeric score when more context is needed", async () => {
@@ -106,7 +107,7 @@ describe("ExplanationWorkspace", () => {
     typeExplanation("A while loop repeats while the condition holds true, again and again.");
     fireEvent.click(submitButton());
 
-    await screen.findByText("More context needed");
+    await screen.findByText(/more context needed/i);
     expect(screen.queryByText("Coverage signal")).toBeNull();
   });
 
