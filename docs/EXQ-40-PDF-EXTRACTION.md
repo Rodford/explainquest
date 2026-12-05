@@ -1,11 +1,5 @@
 # EXQ-40: PDF Text Extraction — Team Handoff
 
-**Owner:** Rodney Ford
-**Status:** Extraction implementation and local verification complete; ready for code review.
-**Delivery:** Changes are local and have not been committed or pushed.
-
-## What is ready
-
 The server can extract plain text from PDF bytes for the reference-notes import workflow. Single-page and multipage text PDFs return nonempty text. PDFs without a readable text layer return a clear unsupported result, and malformed input returns a handled error.
 
 Use this implementation and the contract below when connecting the remaining import features. The next work is API, preview, and save integration.
