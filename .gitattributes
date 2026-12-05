@@ -1,0 +1,2 @@
+# Preserve PDF byte offsets and binary content across platforms.
+tests/fixtures/pdf/*.pdf binary
