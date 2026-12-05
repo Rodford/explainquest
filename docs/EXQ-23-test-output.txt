@@ -1,0 +1,217 @@
+Local Docker RLS verification via existing PowerShell runner
+Running ExplainQuest RLS security tests...
+BEGIN
+NOTICE:  PASS: Two student fixtures created
+NOTICE:  PASS: Own read - users
+NOTICE:  PASS: Cross-user read blocked - users
+NOTICE:  PASS: Cross-user update blocked - users
+NOTICE:  PASS: Cross-user delete blocked - users
+NOTICE:  PASS: Cross-user insert blocked - users
+NOTICE:  PASS: Own update allowed - users
+NOTICE:  PASS: Own read - subjects
+NOTICE:  PASS: Cross-user read blocked - subjects
+NOTICE:  PASS: Cross-user update blocked - subjects
+NOTICE:  PASS: Cross-user delete blocked - subjects
+NOTICE:  PASS: Cross-user insert blocked - subjects
+NOTICE:  PASS: Own update allowed - subjects
+NOTICE:  PASS: Own read - topics
+NOTICE:  PASS: Cross-user read blocked - topics
+NOTICE:  PASS: Cross-user update blocked - topics
+NOTICE:  PASS: Cross-user delete blocked - topics
+NOTICE:  PASS: Cross-user insert blocked - topics
+NOTICE:  PASS: Own update allowed - topics
+NOTICE:  PASS: Own read - reference_notes
+NOTICE:  PASS: Cross-user read blocked - reference_notes
+NOTICE:  PASS: Cross-user update blocked - reference_notes
+NOTICE:  PASS: Cross-user delete blocked - reference_notes
+NOTICE:  PASS: Cross-user insert blocked - reference_notes
+NOTICE:  PASS: Own update allowed - reference_notes
+NOTICE:  PASS: Own read - attempts
+NOTICE:  PASS: Cross-user read blocked - attempts
+NOTICE:  PASS: Cross-user update blocked - attempts
+NOTICE:  PASS: Cross-user delete blocked - attempts
+NOTICE:  PASS: Cross-user insert blocked - attempts
+NOTICE:  PASS: Server-only write enforced - attempts
+NOTICE:  PASS: Own read - evaluations
+NOTICE:  PASS: Cross-user read blocked - evaluations
+NOTICE:  PASS: Cross-user update blocked - evaluations
+NOTICE:  PASS: Cross-user delete blocked - evaluations
+NOTICE:  PASS: Cross-user insert blocked - evaluations
+NOTICE:  PASS: Server-only write enforced - evaluations
+NOTICE:  PASS: Own read - users
+NOTICE:  PASS: Cross-user read blocked - users
+NOTICE:  PASS: Cross-user update blocked - users
+NOTICE:  PASS: Cross-user delete blocked - users
+NOTICE:  PASS: Cross-user insert blocked - users
+NOTICE:  PASS: Own update allowed - users
+NOTICE:  PASS: Own read - subjects
+NOTICE:  PASS: Cross-user read blocked - subjects
+NOTICE:  PASS: Cross-user update blocked - subjects
+NOTICE:  PASS: Cross-user delete blocked - subjects
+NOTICE:  PASS: Cross-user insert blocked - subjects
+NOTICE:  PASS: Own update allowed - subjects
+NOTICE:  PASS: Own read - topics
+NOTICE:  PASS: Cross-user read blocked - topics
+NOTICE:  PASS: Cross-user update blocked - topics
+NOTICE:  PASS: Cross-user delete blocked - topics
+NOTICE:  PASS: Cross-user insert blocked - topics
+NOTICE:  PASS: Own update allowed - topics
+NOTICE:  PASS: Own read - reference_notes
+NOTICE:  PASS: Cross-user read blocked - reference_notes
+NOTICE:  PASS: Cross-user update blocked - reference_notes
+NOTICE:  PASS: Cross-user delete blocked - reference_notes
+NOTICE:  PASS: Cross-user insert blocked - reference_notes
+NOTICE:  PASS: Own update allowed - reference_notes
+NOTICE:  PASS: Own read - attempts
+NOTICE:  PASS: Cross-user read blocked - attempts
+NOTICE:  PASS: Cross-user update blocked - attempts
+NOTICE:  PASS: Cross-user delete blocked - attempts
+NOTICE:  PASS: Cross-user insert blocked - attempts
+NOTICE:  PASS: Server-only write enforced - attempts
+NOTICE:  PASS: Own read - evaluations
+NOTICE:  PASS: Cross-user read blocked - evaluations
+NOTICE:  PASS: Cross-user update blocked - evaluations
+NOTICE:  PASS: Cross-user delete blocked - evaluations
+NOTICE:  PASS: Cross-user insert blocked - evaluations
+NOTICE:  PASS: Server-only write enforced - evaluations
+NOTICE:  PASS: Anonymous read blocked - users
+NOTICE:  PASS: Anonymous read blocked - subjects
+NOTICE:  PASS: Anonymous read blocked - topics
+NOTICE:  PASS: Anonymous read blocked - reference_notes
+NOTICE:  PASS: Anonymous read blocked - attempts
+NOTICE:  PASS: Anonymous read blocked - evaluations
+NOTICE:  ====================================
+NOTICE:  ALL 79 RLS CHECKS PASSED
+NOTICE:  ====================================
+DO
+NOTICE:  PASS EXQ23 | subjects | RLS enabled
+NOTICE:  PASS EXQ23 | topics | RLS enabled
+NOTICE:  PASS EXQ23 | reference_notes | RLS enabled
+NOTICE:  PASS EXQ23 | attempts | RLS enabled
+NOTICE:  PASS EXQ23 | evaluations | RLS enabled
+NOTICE:  PASS EXQ23 | actor=A | owner=A | owner | subjects | SELECT | expected=ALLOW
+NOTICE:  PASS EXQ23 | actor=A | owner=A | owner | subjects | INSERT | expected=ALLOW
+NOTICE:  PASS EXQ23 | actor=A | owner=A | owner | subjects | UPDATE | expected=ALLOW
+NOTICE:  PASS EXQ23 | actor=A | owner=A | owner | subjects | DELETE | expected=ALLOW
+NOTICE:  PASS EXQ23 | actor=A | owner=A | owner | topics | SELECT | expected=ALLOW
+NOTICE:  PASS EXQ23 | actor=A | owner=A | owner | topics | INSERT | expected=ALLOW
+NOTICE:  PASS EXQ23 | actor=A | owner=A | owner | topics | UPDATE | expected=ALLOW
+NOTICE:  PASS EXQ23 | actor=A | owner=A | owner | topics | DELETE | expected=ALLOW
+NOTICE:  PASS EXQ23 | actor=A | owner=A | owner | reference_notes | SELECT | expected=ALLOW
+NOTICE:  PASS EXQ23 | actor=A | owner=A | owner | reference_notes | INSERT | expected=ALLOW
+NOTICE:  PASS EXQ23 | actor=A | owner=A | owner | reference_notes | UPDATE | expected=ALLOW
+NOTICE:  PASS EXQ23 | actor=A | owner=A | owner | reference_notes | DELETE | expected=ALLOW
+NOTICE:  PASS EXQ23 | actor=A | owner=A | owner | attempts | SELECT | expected=ALLOW
+NOTICE:  PASS EXQ23 | actor=A | owner=A | owner | attempts | INSERT | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=A | owner=A | owner | attempts | UPDATE | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=A | owner=A | owner | attempts | DELETE | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=A | owner=A | owner | evaluations | SELECT | expected=ALLOW
+NOTICE:  PASS EXQ23 | actor=A | owner=A | owner | evaluations | INSERT | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=A | owner=A | owner | evaluations | UPDATE | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=A | owner=A | owner | evaluations | DELETE | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=B | owner=A | other | subjects | SELECT | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=B | owner=A | other | subjects | INSERT | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=B | owner=A | other | subjects | UPDATE | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=B | owner=A | other | subjects | DELETE | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=B | owner=A | other | topics | SELECT | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=B | owner=A | other | topics | INSERT | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=B | owner=A | other | topics | UPDATE | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=B | owner=A | other | topics | DELETE | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=B | owner=A | other | reference_notes | SELECT | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=B | owner=A | other | reference_notes | INSERT | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=B | owner=A | other | reference_notes | UPDATE | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=B | owner=A | other | reference_notes | DELETE | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=B | owner=A | other | attempts | SELECT | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=B | owner=A | other | attempts | INSERT | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=B | owner=A | other | attempts | UPDATE | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=B | owner=A | other | attempts | DELETE | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=B | owner=A | other | evaluations | SELECT | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=B | owner=A | other | evaluations | INSERT | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=B | owner=A | other | evaluations | UPDATE | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=B | owner=A | other | evaluations | DELETE | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=anonymous | owner=A | anonymous | subjects | SELECT | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=anonymous | owner=A | anonymous | subjects | INSERT | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=anonymous | owner=A | anonymous | subjects | UPDATE | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=anonymous | owner=A | anonymous | subjects | DELETE | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=anonymous | owner=A | anonymous | topics | SELECT | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=anonymous | owner=A | anonymous | topics | INSERT | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=anonymous | owner=A | anonymous | topics | UPDATE | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=anonymous | owner=A | anonymous | topics | DELETE | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=anonymous | owner=A | anonymous | reference_notes | SELECT | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=anonymous | owner=A | anonymous | reference_notes | INSERT | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=anonymous | owner=A | anonymous | reference_notes | UPDATE | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=anonymous | owner=A | anonymous | reference_notes | DELETE | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=anonymous | owner=A | anonymous | attempts | SELECT | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=anonymous | owner=A | anonymous | attempts | INSERT | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=anonymous | owner=A | anonymous | attempts | UPDATE | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=anonymous | owner=A | anonymous | attempts | DELETE | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=anonymous | owner=A | anonymous | evaluations | SELECT | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=anonymous | owner=A | anonymous | evaluations | INSERT | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=anonymous | owner=A | anonymous | evaluations | UPDATE | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=anonymous | owner=A | anonymous | evaluations | DELETE | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=B | owner=B | owner | subjects | SELECT | expected=ALLOW
+NOTICE:  PASS EXQ23 | actor=B | owner=B | owner | subjects | INSERT | expected=ALLOW
+NOTICE:  PASS EXQ23 | actor=B | owner=B | owner | subjects | UPDATE | expected=ALLOW
+NOTICE:  PASS EXQ23 | actor=B | owner=B | owner | subjects | DELETE | expected=ALLOW
+NOTICE:  PASS EXQ23 | actor=B | owner=B | owner | topics | SELECT | expected=ALLOW
+NOTICE:  PASS EXQ23 | actor=B | owner=B | owner | topics | INSERT | expected=ALLOW
+NOTICE:  PASS EXQ23 | actor=B | owner=B | owner | topics | UPDATE | expected=ALLOW
+NOTICE:  PASS EXQ23 | actor=B | owner=B | owner | topics | DELETE | expected=ALLOW
+NOTICE:  PASS EXQ23 | actor=B | owner=B | owner | reference_notes | SELECT | expected=ALLOW
+NOTICE:  PASS EXQ23 | actor=B | owner=B | owner | reference_notes | INSERT | expected=ALLOW
+NOTICE:  PASS EXQ23 | actor=B | owner=B | owner | reference_notes | UPDATE | expected=ALLOW
+NOTICE:  PASS EXQ23 | actor=B | owner=B | owner | reference_notes | DELETE | expected=ALLOW
+NOTICE:  PASS EXQ23 | actor=B | owner=B | owner | attempts | SELECT | expected=ALLOW
+NOTICE:  PASS EXQ23 | actor=B | owner=B | owner | attempts | INSERT | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=B | owner=B | owner | attempts | UPDATE | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=B | owner=B | owner | attempts | DELETE | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=B | owner=B | owner | evaluations | SELECT | expected=ALLOW
+NOTICE:  PASS EXQ23 | actor=B | owner=B | owner | evaluations | INSERT | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=B | owner=B | owner | evaluations | UPDATE | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=B | owner=B | owner | evaluations | DELETE | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=A | owner=B | other | subjects | SELECT | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=A | owner=B | other | subjects | INSERT | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=A | owner=B | other | subjects | UPDATE | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=A | owner=B | other | subjects | DELETE | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=A | owner=B | other | topics | SELECT | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=A | owner=B | other | topics | INSERT | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=A | owner=B | other | topics | UPDATE | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=A | owner=B | other | topics | DELETE | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=A | owner=B | other | reference_notes | SELECT | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=A | owner=B | other | reference_notes | INSERT | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=A | owner=B | other | reference_notes | UPDATE | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=A | owner=B | other | reference_notes | DELETE | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=A | owner=B | other | attempts | SELECT | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=A | owner=B | other | attempts | INSERT | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=A | owner=B | other | attempts | UPDATE | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=A | owner=B | other | attempts | DELETE | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=A | owner=B | other | evaluations | SELECT | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=A | owner=B | other | evaluations | INSERT | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=A | owner=B | other | evaluations | UPDATE | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=A | owner=B | other | evaluations | DELETE | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=anonymous | owner=B | anonymous | subjects | SELECT | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=anonymous | owner=B | anonymous | subjects | INSERT | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=anonymous | owner=B | anonymous | subjects | UPDATE | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=anonymous | owner=B | anonymous | subjects | DELETE | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=anonymous | owner=B | anonymous | topics | SELECT | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=anonymous | owner=B | anonymous | topics | INSERT | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=anonymous | owner=B | anonymous | topics | UPDATE | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=anonymous | owner=B | anonymous | topics | DELETE | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=anonymous | owner=B | anonymous | reference_notes | SELECT | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=anonymous | owner=B | anonymous | reference_notes | INSERT | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=anonymous | owner=B | anonymous | reference_notes | UPDATE | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=anonymous | owner=B | anonymous | reference_notes | DELETE | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=anonymous | owner=B | anonymous | attempts | SELECT | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=anonymous | owner=B | anonymous | attempts | INSERT | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=anonymous | owner=B | anonymous | attempts | UPDATE | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=anonymous | owner=B | anonymous | attempts | DELETE | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=anonymous | owner=B | anonymous | evaluations | SELECT | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=anonymous | owner=B | anonymous | evaluations | INSERT | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=anonymous | owner=B | anonymous | evaluations | UPDATE | expected=DENY; fixture state unchanged
+NOTICE:  PASS EXQ23 | actor=anonymous | owner=B | anonymous | evaluations | DELETE | expected=DENY; fixture state unchanged
+NOTICE:  ALL 120 EXQ23 MATRIX CASES AND 5 RLS-ENABLED CHECKS PASSED
+DO
+ROLLBACK
+All RLS security tests completed successfully.
+
+Runner exit code: 0
