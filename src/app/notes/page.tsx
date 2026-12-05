@@ -17,19 +17,21 @@ export default function NotesPage() {
   const [topicId, setTopicId] = useState("t1");
 
   return (
-    <div className="mx-auto max-w-2xl p-6">
-      <div className="flex flex-wrap items-center gap-4">
-        <label className="text-sm font-medium">
-          Topic:{" "}
+    <div>
+      <div className="explain-demo-bar">
+        <label>
+          Topic:
           <select value={topicId} onChange={(e) => setTopicId(e.target.value)}>
             {TOPICS.map((t) => (
-              <option key={t.id} value={t.id}>{t.label}</option>
+              <option key={t.id} value={t.id}>
+                {t.label}
+              </option>
             ))}
           </select>
-        </label>
-        <label className="text-sm text-gray-500">
-          <input type="checkbox" onChange={(e) => __setFailNextSave(e.target.checked)} />{" "}
-          Simulate save failing (demo)
+        </label>{" "}
+        <label>
+          <input type="checkbox" onChange={(e) => __setFailNextSave(e.target.checked)} /> Simulate
+          save failing (demo)
         </label>
       </div>
 

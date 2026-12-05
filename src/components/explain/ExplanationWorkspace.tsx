@@ -1,106 +1,237 @@
 "use client";
 
-import { useState } from "react";
-import { countWords } from "@/lib/word-count";
+import { useRef, useState } from "react";
+import {
+  MAX_EXPLANATION_CHARS,
+  checkExplanation,
+  newRequestKey,
+  submitExplanationRequest,
+  type Difficulty,
+  type SubmissionBody,
+  type SubmitResult,
+} from "@/lib/submit-client";
+import type { Evaluation } from "@/lib/validation";
 import { useToast } from "@/components/toast/ToastProvider";
 
-const MIN_WORDS = 20;
-const MAX_WORDS = 1000;
-
 type Props = {
+  topicId: string;
   topicTitle: string;
   referenceNotes: string;
+  // Injectable so the demo page and tests can drive each response path without a
+  // real backend. In production this is omitted and the component calls the real
+  // /api/attempts route via submit-client.
+  submit?: (body: SubmissionBody) => Promise<SubmitResult>;
+  // Seam for real auth: returns the signed-in user's access token for the
+  // Authorization header once browser login is wired. Unused by the mock.
+  getAccessToken?: () => string | undefined;
 };
 
-export default function ExplanationWorkspace({ topicTitle, referenceNotes }: Props) {
+export default function ExplanationWorkspace({
+  topicId,
+  topicTitle,
+  referenceNotes,
+  submit,
+  getAccessToken,
+}: Props) {
   const [text, setText] = useState("");
-  const [submitting, setSubmitting] = useState(false);
-  const [notesOpen, setNotesOpen] = useState(false);
+  const [difficulty, setDifficulty] = useState<Difficulty>("beginner");
+  const [pending, setPending] = useState(false);
+  const [evaluation, setEvaluation] = useState<Evaluation | null>(null);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [notesOpen, setNotesOpen] = useState(true);
   const { toast } = useToast();
 
-  const wordCount = countWords(text);
-  const charCount = text.length;
-
-  // The submit is only allowed when the explanation is inside the word range.
-  const tooShort = wordCount < MIN_WORDS;
-  const tooLong = wordCount > MAX_WORDS;
-  const isValid = !tooShort && !tooLong;
-
-  async function handleSubmit() {
-    if (!isValid || submitting) return;
-    setSubmitting(true);
-    // Stand-in for the real AI evaluation call (Aric's EXQ-83) so the submit
-    // flow and spinner work before the backend is ready. Swap this delay for
-    // the real server action later.
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-    setSubmitting(false);
-    toast({ message: "Explanation submitted for feedback", variant: "success" });
-    setText("");
+  // The request key makes a submission idempotent: an unedited retry reuses the
+  // same key, so the server returns the existing attempt instead of inserting a
+  // new row. Editing the input or finishing a submission starts a fresh key.
+  const requestKeyRef = useRef<string>("");
+  function currentRequestKey() {
+    if (!requestKeyRef.current) requestKeyRef.current = newRequestKey();
+    return requestKeyRef.current;
   }
 
-  // Pick the color and message for the live word-count readout.
-  let countClass = "text-green-700";
-  let helper = "Looks good";
-  if (tooShort) {
-    countClass = "text-amber-600";
-    helper = `Need at least ${MIN_WORDS} words`;
-  } else if (tooLong) {
-    countClass = "text-red-600";
-    helper = `Over the ${MAX_WORDS} word limit`;
+  const trimmedLength = text.trim().length;
+  const check = checkExplanation(text);
+  const canSubmit = check.ok && !pending;
+  const overLimit = trimmedLength > MAX_EXPLANATION_CHARS;
+
+  // Any edit is a new submission: drop the shown result and mint a fresh key.
+  function resetForNewSubmission() {
+    requestKeyRef.current = "";
+    if (evaluation) setEvaluation(null);
+    if (errorMessage) setErrorMessage(null);
+  }
+
+  function handleTextChange(next: string) {
+    setText(next);
+    resetForNewSubmission();
+  }
+
+  function handleDifficultyChange(next: Difficulty) {
+    setDifficulty(next);
+    resetForNewSubmission();
+  }
+
+  async function handleSubmit() {
+    if (!check.ok || pending) return;
+    setPending(true);
+    setErrorMessage(null);
+
+    const body: SubmissionBody = {
+      topicId,
+      requestKey: currentRequestKey(),
+      explanation: text.trim(),
+      difficulty,
+      priorAttemptId: null,
+    };
+
+    const doSubmit =
+      submit ?? ((b: SubmissionBody) => submitExplanationRequest(b, fetch, getAccessToken?.()));
+
+    const result = await doSubmit(body);
+    setPending(false);
+
+    if (result.ok) {
+      setEvaluation(result.evaluation);
+      requestKeyRef.current = "";
+      toast({ message: "Explanation evaluated", variant: "success" });
+      return;
+    }
+
+    // Every failure keeps the draft and restores the controls so the student can
+    // read the message and try again.
+    setErrorMessage(result.message);
   }
 
   return (
-    <div className="relative mx-auto max-w-2xl p-6">
-      <h1 className="text-2xl font-semibold text-[#252B45]">Explain: {topicTitle}</h1>
-      <p className="mt-1 text-sm text-gray-500">
-        Explain this topic in your own words. Aim for a clear, complete explanation.
+    <main className="container explain-workspace">
+      <h1>Explain: {topicTitle}</h1>
+      <p className="intro">
+        Explain this topic in your own words. You&apos;ll get feedback on what you
+        covered well and what to strengthen.
       </p>
 
-      <div className="mt-4 flex items-center justify-between">
-        <span className={`text-sm font-medium ${countClass}`} aria-live="polite">
-          {wordCount} / {MAX_WORDS} words · {helper}
-        </span>
+      <section className="panel">
+        {/* Reference notes to look at while writing (EXQ-13 notes context). */}
         <button
           type="button"
+          className="explain-notes-toggle"
+          aria-expanded={notesOpen}
           onClick={() => setNotesOpen((open) => !open)}
-          className="text-sm font-medium text-[#7040E8] hover:underline"
         >
-          {notesOpen ? "Hide reference notes" : "Peek at reference notes"}
+          Reference notes <span>{notesOpen ? "Hide" : "Show"}</span>
         </button>
-      </div>
-
-      <textarea
-        suppressHydrationWarning
-        value={text}
-        onChange={(e) => setText(e.target.value)}
-        aria-label={`Your explanation of ${topicTitle}`}
-        placeholder="Start typing your explanation..."
-        className="mt-2 h-64 w-full resize-none rounded-lg border border-gray-300 p-3 text-[#252B45] focus:border-[#7040E8] focus:outline-none focus:ring-2 focus:ring-[#7040E8]/30"
-      />
-
-      <div className="mt-1 text-right text-xs text-gray-400">{charCount} characters</div>
-
-      <button
-        type="button"
-        onClick={handleSubmit}
-        disabled={!isValid || submitting}
-        className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#7040E8] px-4 py-2 font-medium text-white disabled:cursor-not-allowed disabled:opacity-50"
-      >
-        {submitting && (
-          <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />
-        )}
-        {submitting ? "Evaluating..." : "Submit for feedback"}
-      </button>
-
-      {/* Reference notes peek drawer. Slides over from the right when open. */}
-      {notesOpen && (
-        <aside className="absolute right-0 top-0 h-full w-72 overflow-y-auto border-l border-gray-200 bg-gray-50 p-4 shadow-lg">
-          <h2 className="text-sm font-semibold text-[#252B45]">Reference notes</h2>
-          <p className="mt-2 whitespace-pre-wrap text-sm text-gray-600">
+        {notesOpen && (
+          <p className="explain-notes-body">
             {referenceNotes || "No reference notes for this topic yet."}
           </p>
-        </aside>
+        )}
+
+        {/* Difficulty choice (criteria 1). */}
+        <span className="explain-field-label">Difficulty</span>
+        <div className="explain-difficulty" role="radiogroup" aria-label="Difficulty">
+          {(["beginner", "intermediate"] as const).map((level) => (
+            <label key={level}>
+              <input
+                type="radio"
+                name="difficulty"
+                value={level}
+                checked={difficulty === level}
+                disabled={pending}
+                onChange={() => handleDifficultyChange(level)}
+              />
+              {level === "beginner" ? "Beginner" : "Intermediate"}
+            </label>
+          ))}
+        </div>
+
+        {/* Explanation editor with the shared-max character readout. */}
+        <div className="explain-field-row">
+          <label htmlFor="explanation">Your explanation</label>
+          <span className={`explain-count${overLimit ? " over" : ""}`} aria-live="polite">
+            {trimmedLength.toLocaleString()} / {MAX_EXPLANATION_CHARS.toLocaleString()} characters
+          </span>
+        </div>
+
+        <textarea
+          id="explanation"
+          suppressHydrationWarning
+          value={text}
+          disabled={pending}
+          onChange={(e) => handleTextChange(e.target.value)}
+          aria-label={`Your explanation of ${topicTitle}`}
+          placeholder="Start typing your explanation..."
+        />
+
+        {!check.ok && text.length > 0 && <p className="error-message">{check.reason}</p>}
+
+        <button
+          type="button"
+          className="explain-submit"
+          onClick={handleSubmit}
+          disabled={!canSubmit}
+        >
+          {pending && <span className="explain-spinner" aria-hidden="true" />}
+          {pending ? "Evaluating..." : "Submit for feedback"}
+        </button>
+
+        {errorMessage && (
+          <div role="alert" className="explain-alert">
+            {errorMessage}
+          </div>
+        )}
+      </section>
+
+      {evaluation && <EvaluationResult evaluation={evaluation} />}
+    </main>
+  );
+}
+
+function EvaluationResult({ evaluation }: { evaluation: Evaluation }) {
+  return (
+    <section className="panel explain-results">
+      {evaluation.needsMoreContext ? (
+        <>
+          <div className="explain-score">Not Assessed</div>
+          <div className="context-warning">
+            <strong>More context needed.</strong> Add more reference notes for this
+            topic, then submit again.
+            <p>{evaluation.followUpQuestion}</p>
+          </div>
+        </>
+      ) : (
+        <>
+          <h3>Coverage signal</h3>
+          <div className="explain-score">{evaluation.matchScore}</div>
+          <p className="explain-score-caption">
+            Out of 100. A coverage signal, not an academic grade.
+          </p>
+        </>
       )}
-    </div>
+
+      <h3>Summary</h3>
+      <p>{evaluation.summary}</p>
+
+      <h3 className="strength-heading">Strengths</h3>
+      <ul>
+        {evaluation.strengths.map((item, i) => (
+          <li key={i}>{item}</li>
+        ))}
+      </ul>
+
+      <h3 className="gap-heading">Gaps</h3>
+      <ul>
+        {evaluation.gaps.map((item, i) => (
+          <li key={i}>{item}</li>
+        ))}
+      </ul>
+
+      {!evaluation.needsMoreContext && (
+        <>
+          <h3>Try next</h3>
+          <p>{evaluation.followUpQuestion}</p>
+        </>
+      )}
+    </section>
   );
 }

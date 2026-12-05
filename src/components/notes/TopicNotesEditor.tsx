@@ -33,7 +33,9 @@ export default function TopicNotesEditor({ topicId }: { topicId: string }) {
       }
       setLoading(false);
     });
-    return () => { active = false; };
+    return () => {
+      active = false;
+    };
   }, [topicId]);
 
   const dirty = draft !== saved;
@@ -57,62 +59,92 @@ export default function TopicNotesEditor({ topicId }: { topicId: string }) {
     setSaveError("");
   }
 
-  if (loading) return <div className="p-6 text-gray-500">Loading notes...</div>;
+  if (loading) {
+    return (
+      <div className="container">
+        <p className="muted">Loading notes...</p>
+      </div>
+    );
+  }
 
   if (loadError) {
     return (
-      <div className="p-6">
-        <p className="text-red-600">{loadError}</p>
+      <div className="container">
+        <section className="panel">
+          <p className="error-message">{loadError}</p>
+        </section>
       </div>
     );
   }
 
   return (
-    <div className="mx-auto max-w-2xl p-6">
-      <h1 className="text-2xl font-semibold text-[#252B45]">Reference Notes</h1>
-      <p className="mt-1 text-sm text-gray-500">
+    <div className="container notes-editor">
+      <h1>Reference Notes</h1>
+      <p className="muted">
         These are the notes the AI checks explanations against. Markdown is supported.
       </p>
 
-      <div className="mt-4 flex items-center gap-2 border-b border-gray-300">
-        <button type="button" onClick={() => setMode("write")}>Write</button>
-        <button type="button" onClick={() => setMode("preview")}>Preview</button>
-      </div>
-
-      {mode === "write" ? (
-        <textarea
-          suppressHydrationWarning
-          value={draft}
-          onChange={(e) => setDraft(e.target.value)}
-          aria-label="Reference notes"
-          className="h-72 w-full rounded-b-lg border border-gray-300 p-3 font-mono text-sm"
-        />
-      ) : (
-        <div className="min-h-72 rounded-b-lg border border-gray-300 p-4">
-          {renderMarkdown(draft)}
+      <section className="panel">
+        <div className="notes-tabs">
+          <button
+            type="button"
+            className={mode === "write" ? "active" : ""}
+            onClick={() => setMode("write")}
+          >
+            Write
+          </button>
+          <button
+            type="button"
+            className={mode === "preview" ? "active" : ""}
+            onClick={() => setMode("preview")}
+          >
+            Preview
+          </button>
         </div>
-      )}
 
-      <div className="mt-1 text-right text-xs text-gray-400">
-        {draft.length.toLocaleString()} / {MAX_NOTES_LENGTH.toLocaleString()} characters
-      </div>
+        {mode === "write" ? (
+          <textarea
+            suppressHydrationWarning
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+            aria-label="Reference notes"
+            className="notes-textarea"
+          />
+        ) : (
+          <div className="notes-preview">{renderMarkdown(draft)}</div>
+        )}
 
-      {overLimit && (
-        <p className="mt-1 text-sm text-red-600">
-          Notes are over the {MAX_NOTES_LENGTH.toLocaleString()} character limit.
-        </p>
-      )}
-      {saveError && <p className="mt-1 text-sm text-red-600">{saveError}</p>}
+        <div className={`notes-count${overLimit ? " over" : ""}`}>
+          {draft.length.toLocaleString()} / {MAX_NOTES_LENGTH.toLocaleString()} characters
+        </div>
 
-      <div className="mt-4 flex items-center gap-3">
-        <button type="button" onClick={handleSave} disabled={saving || !dirty || overLimit}>
-          {saving ? "Saving..." : "Save notes"}
-        </button>
-        <button type="button" onClick={handleCancel} disabled={saving || !dirty}>
-          Cancel
-        </button>
-        {!dirty && !saving && <span className="text-sm text-green-700">Saved</span>}
-      </div>
+        {overLimit && (
+          <p className="error-message">
+            Notes are over the {MAX_NOTES_LENGTH.toLocaleString()} character limit.
+          </p>
+        )}
+        {saveError && <p className="error-message">{saveError}</p>}
+
+        <div className="notes-actions">
+          <button
+            type="button"
+            className="btn-primary"
+            onClick={handleSave}
+            disabled={saving || !dirty || overLimit}
+          >
+            {saving ? "Saving..." : "Save notes"}
+          </button>
+          <button
+            type="button"
+            className="btn-secondary"
+            onClick={handleCancel}
+            disabled={saving || !dirty}
+          >
+            Cancel
+          </button>
+          {!dirty && !saving && <span className="notes-saved">Saved</span>}
+        </div>
+      </section>
     </div>
   );
 }
