@@ -32,7 +32,7 @@ describe("AI Evaluation Edge Cases", () => {
     });
 
     expect(result.needsMoreContext).toBe(true);
-    expect(result.matchScore).toBe(0);
+    expect(result.matchScore).toBeNull();
     expect(result.followUpQuestion).toContain("reference notes");
     expect(EvaluationResultSchema.safeParse(result).success).toBe(true);
   });
@@ -45,7 +45,7 @@ describe("AI Evaluation Edge Cases", () => {
     });
 
     expect(result.needsMoreContext).toBe(true);
-    expect(result.matchScore).toBe(0);
+    expect(result.matchScore).toBeNull();
   });
 
   it("handles whitespace-only reference notes", async () => {
@@ -78,7 +78,7 @@ describe("AI Evaluation Edge Cases", () => {
     });
 
     expect(result.needsMoreContext).toBe(true);
-    expect(result.matchScore).toBe(0);
+    expect(result.matchScore).toBeNull();
 
     expect(result.strengths).toEqual([
       "An explanation was submitted for evaluation.",
@@ -113,145 +113,48 @@ describe("AI Evaluation Edge Cases", () => {
 });
 
 describe("Structured AI Response Processing", () => {
-  const referenceNotes =
-    "Object-oriented programming organizes software using classes and objects. Classes define properties and behaviors. Encapsulation protects internal data. Inheritance allows code reuse. Polymorphism supports different behaviors, and abstraction hides unnecessary implementation details.";
-
-  const input = {
-    topic: "Object-Oriented Programming",
-    referenceNotes,
-    explanation: "Inheritance allows classes to reuse code.",
-  };
-
-  const sampleResponse = {
-    strengths: ["Correctly explains inheritance."],
-    gaps: ["Missing encapsulation and polymorphism."],
-    matchScore: 40,
-    summary: "Demonstrates partial understanding.",
-    followUpQuestion: "What is encapsulation?",
-    needsMoreContext: false,
-  };
-
-  // Simulate an OpenAI response without using API credits.
+  const input = { topic: "Object-Oriented Programming",
+    referenceNotes: "Object-oriented programming organizes software using classes and objects. Classes define properties and behaviors. Encapsulation protects internal data. Inheritance allows code reuse. Polymorphism supports different behaviors, and abstraction hides unnecessary implementation details.",
+    explanation: "Inheritance allows classes to reuse code." };
+  const sample = { needsMoreContext: false, contextIssue: null,
+    concepts: [{ concept: "Inheritance", status: "correct", feedback: "Correctly explains inheritance." },
+      { concept: "Encapsulation", status: "missing", feedback: "Explain how encapsulation protects data." }],
+    summary: "Demonstrates partial understanding.", followUpQuestion: "What is encapsulation?" };
   function mockResponse(output: unknown) {
-    const parse = vi.fn().mockResolvedValue({
-      output_parsed: output,
-    });
-
-    vi.mocked(getOpenAIClient).mockReturnValueOnce({
-      responses: { parse },
-    } as unknown as ReturnType<typeof getOpenAIClient>);
-
+    const parse = vi.fn().mockResolvedValue({output_parsed: output});
+    vi.mocked(getOpenAIClient).mockReturnValueOnce({ responses: {parse} } as unknown as ReturnType<typeof getOpenAIClient>);
     return parse;
   }
-
   it("processes a valid structured AI response", async () => {
-    const parse = mockResponse(sampleResponse);
-
-    const result = await evaluateExplanation(input);
-
-    expect(result).toEqual(sampleResponse);
+    const parse = mockResponse(sample);
+    expect(await evaluateExplanation(input)).toEqual({strengths: [sample.concepts[0]!.feedback], gaps: [sample.concepts[1]!.feedback], matchScore: 50, needsMoreContext: false, summary: sample.summary, followUpQuestion: sample.followUpQuestion});
     expect(parse).toHaveBeenCalledTimes(1);
   });
-
   it("uses the configured AI model", async () => {
-    const parse = mockResponse(sampleResponse);
-
-    await evaluateExplanation(input);
-
-    expect(parse).toHaveBeenCalledWith(
-      expect.objectContaining({
-        model: "gpt-4o-mini",
-        store: false,
-      })
-    );
+    const parse = mockResponse(sample); await evaluateExplanation(input);
+    expect(parse).toHaveBeenCalledWith(expect.objectContaining({model: "gpt-4o-mini", temperature: 0, store: false}));
   });
-
-  it("handles an empty strengths array", async () => {
-    mockResponse({
-      ...sampleResponse,
-      strengths: [],
-    });
-
-    const result = await evaluateExplanation(input);
-
-    expect(result.strengths).toEqual([
-      "No significant strengths identified yet.",
-    ]);
+  it("preserves an empty strengths array", async () => {
+    mockResponse({...sample, concepts: [sample.concepts[1]]});
+    expect((await evaluateExplanation(input)).strengths).toEqual([]);
   });
-
-  it("handles an empty gaps array", async () => {
-    mockResponse({
-      ...sampleResponse,
-      gaps: [],
-      matchScore: 100,
-    });
-
-    const result = await evaluateExplanation(input);
-
-    expect(result.gaps).toEqual([
-      "No significant gaps identified.",
-    ]);
+  it("preserves an empty gaps array", async () => {
+    mockResponse({...sample, concepts: [sample.concepts[0]]});
+    expect((await evaluateExplanation(input)).gaps).toEqual([]);
   });
-
-  it("rejects scores greater than 100", async () => {
-    mockResponse({
-      ...sampleResponse,
-      matchScore: 150,
-    });
-
-    await expect(
-      evaluateExplanation(input)
-    ).rejects.toThrow();
+  it.each([150,-10])("rejects a provider-supplied score %s", async (matchScore) => {
+    mockResponse({...sample, matchScore}); await expect(evaluateExplanation(input)).rejects.toThrow();
   });
-
-  it("rejects negative scores", async () => {
-    mockResponse({
-      ...sampleResponse,
-      matchScore: -10,
-    });
-
-    await expect(
-      evaluateExplanation(input)
-    ).rejects.toThrow();
-  });
-
   it("handles missing AI output", async () => {
-    mockResponse(null);
-
-    await expect(
-      evaluateExplanation(input)
-    ).rejects.toThrow("No valid evaluation was returned.");
+    mockResponse(null); await expect(evaluateExplanation(input)).rejects.toThrow("No valid evaluation was returned.");
   });
-
   it("preserves clarification requests", async () => {
-    mockResponse({
-      ...sampleResponse,
-      needsMoreContext: true,
-      matchScore: 0,
-      summary: "The reference notes require clarification.",
-    });
-
-    const result = await evaluateExplanation(input);
-
-    expect(result.needsMoreContext).toBe(true);
+    mockResponse({...sample, needsMoreContext: true, contextIssue: "The reference notes require clarification.", concepts: []});
+    const result = await evaluateExplanation(input); expect(result.needsMoreContext).toBe(true); expect(result.matchScore).toBeNull();
   });
-
   it("preserves feedback about contradictory explanations", async () => {
-    mockResponse({
-      ...sampleResponse,
-      matchScore: 10,
-      strengths: [],
-      gaps: [
-        "Inheritance supports code reuse rather than preventing it.",
-      ],
-    });
-
-    const result = await evaluateExplanation({
-      ...input,
-      explanation: "Inheritance prevents code reuse.",
-    });
-
-    expect(result.matchScore).toBe(10);
-    expect(result.gaps[0]).toContain("code reuse");
+    mockResponse({...sample, concepts: [{concept: "Inheritance", status: "incorrect", feedback: "Inheritance supports code reuse rather than preventing it."}]});
+    const result = await evaluateExplanation({...input, explanation: "Inheritance prevents code reuse."});
+    expect(result.matchScore).toBe(0); expect(result.gaps[0]).toContain("code reuse");
   });
 });

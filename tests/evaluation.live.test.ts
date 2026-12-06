@@ -55,8 +55,8 @@ describe.skipIf(!runLive)("Live AI Evaluation Benchmark", () => {
 
       expect(result.matchScore).toBeGreaterThanOrEqual(0);
       expect(result.matchScore).toBeLessThanOrEqual(100);
-      expect(result.strengths.length).toBeGreaterThan(0);
-      expect(result.gaps.length).toBeGreaterThan(0);
+      expect(Array.isArray(result.strengths)).toBe(true);
+      expect(Array.isArray(result.gaps)).toBe(true);
       expect(result.summary.length).toBeGreaterThan(0);
       expect(result.followUpQuestion.length).toBeGreaterThan(0);
       expect(result.needsMoreContext).toBe(false);

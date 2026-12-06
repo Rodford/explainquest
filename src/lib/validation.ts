@@ -15,14 +15,35 @@ export const explanationSchema = z.strictObject({
   difficulty: z.enum(['beginner','intermediate']),
   priorAttemptId: uuid.nullable().default(null),
 });
-export const evaluationSchema = z.strictObject({
+
+export const evaluationProviderSchema = z.strictObject({
   strengths: z.array(z.string().min(1).max(2000)).max(20),
   gaps: z.array(z.string().min(1).max(2000)).max(20),
   summary: z.string().min(1).max(4000),
   followUpQuestion: z.string().min(1).max(2000),
-  matchScore: z.number().int().min(0).max(100),
+  matchScore: z.number().int().min(0).max(100).nullable(),
   needsMoreContext: z.boolean(),
 });
+
+export const evaluationSchema =
+  evaluationProviderSchema.superRefine((data, ctx) => {
+    if (data.needsMoreContext && data.matchScore !== null) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['matchScore'],
+        message: 'Insufficient context requires a null score.',
+      });
+    }
+
+    if (!data.needsMoreContext && data.matchScore === null) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['matchScore'],
+        message: 'Sufficient context requires a numeric score.',
+      });
+    }
+  });
+
 export type ExplanationInput = z.infer<typeof explanationSchema>;
 export type Evaluation = z.infer<typeof evaluationSchema>;
 export type SubjectInput = z.infer<typeof subjectSchema>;
