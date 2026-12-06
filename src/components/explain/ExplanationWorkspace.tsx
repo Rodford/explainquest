@@ -10,6 +10,7 @@ import {
   type SubmissionBody,
   type SubmitResult,
 } from "@/lib/submit-client";
+import EvaluationResult from "@/components/explain/EvaluationResult";
 import type { Evaluation } from "@/lib/validation";
 import { useToast } from "@/components/toast/ToastProvider";
 
@@ -17,12 +18,7 @@ type Props = {
   topicId: string;
   topicTitle: string;
   referenceNotes: string;
-  // Injectable so the demo page and tests can drive each response path without a
-  // real backend. In production this is omitted and the component calls the real
-  // /api/attempts route via submit-client.
   submit?: (body: SubmissionBody) => Promise<SubmitResult>;
-  // Seam for real auth: returns the signed-in user's access token for the
-  // Authorization header once browser login is wired. Unused by the mock.
   getAccessToken?: () => string | undefined;
 };
 
@@ -41,9 +37,6 @@ export default function ExplanationWorkspace({
   const [notesOpen, setNotesOpen] = useState(true);
   const { toast } = useToast();
 
-  // The request key makes a submission idempotent: an unedited retry reuses the
-  // same key, so the server returns the existing attempt instead of inserting a
-  // new row. Editing the input or finishing a submission starts a fresh key.
   const requestKeyRef = useRef<string>("");
   function currentRequestKey() {
     if (!requestKeyRef.current) requestKeyRef.current = newRequestKey();
@@ -55,7 +48,6 @@ export default function ExplanationWorkspace({
   const canSubmit = check.ok && !pending;
   const overLimit = trimmedLength > MAX_EXPLANATION_CHARS;
 
-  // Any edit is a new submission: drop the shown result and mint a fresh key.
   function resetForNewSubmission() {
     requestKeyRef.current = "";
     if (evaluation) setEvaluation(null);
@@ -98,8 +90,6 @@ export default function ExplanationWorkspace({
       return;
     }
 
-    // Every failure keeps the draft and restores the controls so the student can
-    // read the message and try again.
     setErrorMessage(result.message);
   }
 
@@ -112,7 +102,6 @@ export default function ExplanationWorkspace({
       </p>
 
       <section className="panel">
-        {/* Reference notes to look at while writing (EXQ-13 notes context). */}
         <button
           type="button"
           className="explain-notes-toggle"
@@ -127,7 +116,6 @@ export default function ExplanationWorkspace({
           </p>
         )}
 
-        {/* Difficulty choice (criteria 1). */}
         <span className="explain-field-label">Difficulty</span>
         <div className="explain-difficulty" role="radiogroup" aria-label="Difficulty">
           {(["beginner", "intermediate"] as const).map((level) => (
@@ -145,7 +133,6 @@ export default function ExplanationWorkspace({
           ))}
         </div>
 
-        {/* Explanation editor with the shared-max character readout. */}
         <div className="explain-field-row">
           <label htmlFor="explanation">Your explanation</label>
           <span className={`explain-count${overLimit ? " over" : ""}`} aria-live="polite">
@@ -184,54 +171,5 @@ export default function ExplanationWorkspace({
 
       {evaluation && <EvaluationResult evaluation={evaluation} />}
     </main>
-  );
-}
-
-function EvaluationResult({ evaluation }: { evaluation: Evaluation }) {
-  return (
-    <section className="panel explain-results">
-      {evaluation.needsMoreContext ? (
-        <>
-          <div className="explain-score">Not Assessed</div>
-          <div className="context-warning">
-            <strong>More context needed.</strong> Add more reference notes for this
-            topic, then submit again.
-            <p>{evaluation.followUpQuestion}</p>
-          </div>
-        </>
-      ) : (
-        <>
-          <h3>Coverage signal</h3>
-          <div className="explain-score">{evaluation.matchScore}</div>
-          <p className="explain-score-caption">
-            Out of 100. A coverage signal, not an academic grade.
-          </p>
-        </>
-      )}
-
-      <h3>Summary</h3>
-      <p>{evaluation.summary}</p>
-
-      <h3 className="strength-heading">Strengths</h3>
-      <ul>
-        {evaluation.strengths.map((item, i) => (
-          <li key={i}>{item}</li>
-        ))}
-      </ul>
-
-      <h3 className="gap-heading">Gaps</h3>
-      <ul>
-        {evaluation.gaps.map((item, i) => (
-          <li key={i}>{item}</li>
-        ))}
-      </ul>
-
-      {!evaluation.needsMoreContext && (
-        <>
-          <h3>Try next</h3>
-          <p>{evaluation.followUpQuestion}</p>
-        </>
-      )}
-    </section>
   );
 }
