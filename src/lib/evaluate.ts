@@ -1,11 +1,10 @@
-
 import { zodTextFormat } from "openai/helpers/zod";
 import { getOpenAIClient, OPENAI_MODEL } from "./openai";
 import { EVALUATION_PROMPT } from "./evaluation-prompt";
+import { conceptAssessmentProviderSchema, buildEvaluation } from "./concept-scoring";
 
 import {
   EvaluationInputSchema,
-  EvaluationOutputSchema,
   EvaluationResultSchema,
   type EvaluationInput,
   type EvaluationResult,
@@ -44,9 +43,11 @@ export async function evaluateExplanation(
   const client = getOpenAIClient();
 
   // Request structured educational feedback.
-const response = await client.responses.parse({
-  model: OPENAI_MODEL,
-  temperature: 0,
+  const response = await client.responses.parse({
+      model: OPENAI_MODEL,
+      ...(OPENAI_MODEL === "gpt-6-luna"
+        ? { reasoning: { effort: "low" as const } }
+        : { temperature: 0 }),
     instructions: EVALUATION_PROMPT,
     input: JSON.stringify({
       ...validatedInput,
@@ -55,10 +56,7 @@ const response = await client.responses.parse({
     store: false,
     max_output_tokens: 1500,
     text: {
-      format: zodTextFormat(
-        EvaluationOutputSchema,
-        "evaluation"
-      ),
+      format: zodTextFormat(conceptAssessmentProviderSchema, "evaluation"),
     },
   });
 
@@ -68,7 +66,5 @@ const response = await client.responses.parse({
 
   // Validate the result without inventing feedback
   // or silently changing invalid scores.
-  return EvaluationResultSchema.parse(
-    response.output_parsed
-  );
+  return buildEvaluation(response.output_parsed);
 }

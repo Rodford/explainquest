@@ -1,0 +1,730 @@
+{
+  "timestamp": "2026-12-06T01:21:22.121Z",
+  "startedAt": "2026-12-06T01:17:46.531Z",
+  "model": "gpt-6-luna",
+  "configuration": {
+    "evaluator": "src/lib/evaluator.server.ts",
+    "api": "OpenAI Responses API",
+    "store": false,
+    "strictStructuredOutput": true,
+    "temperature": null,
+    "reasoningEffort": "low",
+    "scoring": "TypeScript concept coverage v1",
+    "scoringSha256": "216f83f81604a80c4bd00865770435abb3fd4e25d28331c5a82d74cd91baf0a9",
+    "runs": 3,
+    "promptSha256": "11f9438832e5772b3d05f884bdf82b4857b39778d0c582f3239bcf01c97b23cd",
+    "evaluatorSha256": "154f41d797c2bba6921f3dd5373d293db40c45cf34bea3cfd1a963534c0c3d1e",
+    "validationSha256": "0cf742113107433e7b234d2e32246c233738d7581cfd769c3c0f87dce2e4c0bf",
+    "fixturesSha256": "227255e4fb2d5f2bba971523974365fba33d3417142dc6506b7a56acfbc10cb6"
+  },
+  "reviewedBy": "ChatGPT (AI-assisted preliminary semantic review; team verification required)",
+  "matched": 132,
+  "expected": 135,
+  "detectionRate": 97.77777777777777,
+  "perRun": [
+    {
+      "run": 1,
+      "matched": 43,
+      "expected": 45,
+      "detectionRate": 95.55555555555556
+    },
+    {
+      "run": 2,
+      "matched": 45,
+      "expected": 45,
+      "detectionRate": 100
+    },
+    {
+      "run": 3,
+      "matched": 44,
+      "expected": 45,
+      "detectionRate": 97.77777777777777
+    }
+  ],
+  "consistency": [
+    {
+      "caseId": "oop-correct",
+      "scores": [
+        100,
+        100,
+        100
+      ],
+      "spread": 0,
+      "pass": true
+    },
+    {
+      "caseId": "oop-partial",
+      "scores": [
+        33,
+        33,
+        33
+      ],
+      "spread": 0,
+      "pass": true
+    },
+    {
+      "caseId": "oop-incorrect",
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "spread": 0,
+      "pass": true
+    },
+    {
+      "caseId": "loops-correct",
+      "scores": [
+        100,
+        100,
+        100
+      ],
+      "spread": 0,
+      "pass": true
+    },
+    {
+      "caseId": "loops-partial",
+      "scores": [
+        50,
+        33,
+        33
+      ],
+      "spread": 17,
+      "pass": false
+    },
+    {
+      "caseId": "loops-incorrect",
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "spread": 0,
+      "pass": true
+    },
+    {
+      "caseId": "arrays-correct",
+      "scores": [
+        75,
+        100,
+        100
+      ],
+      "spread": 25,
+      "pass": false
+    },
+    {
+      "caseId": "arrays-partial",
+      "scores": [
+        25,
+        25,
+        25
+      ],
+      "spread": 0,
+      "pass": true
+    },
+    {
+      "caseId": "arrays-incorrect",
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "spread": 0,
+      "pass": true
+    },
+    {
+      "caseId": "functions-correct",
+      "scores": [
+        100,
+        100,
+        100
+      ],
+      "spread": 0,
+      "pass": true
+    },
+    {
+      "caseId": "functions-partial",
+      "scores": [
+        25,
+        38,
+        13
+      ],
+      "spread": 25,
+      "pass": false
+    },
+    {
+      "caseId": "functions-incorrect",
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "spread": 0,
+      "pass": true
+    },
+    {
+      "caseId": "conditionals-correct",
+      "scores": [
+        100,
+        100,
+        100
+      ],
+      "spread": 0,
+      "pass": true
+    },
+    {
+      "caseId": "conditionals-partial",
+      "scores": [
+        33,
+        50,
+        50
+      ],
+      "spread": 17,
+      "pass": false
+    },
+    {
+      "caseId": "conditionals-incorrect",
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "spread": 0,
+      "pass": true
+    }
+  ],
+  "rows": [
+    {
+      "run": 1,
+      "caseId": "oop-correct",
+      "matched": 3,
+      "expected": 3,
+      "score": 100,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 2,
+      "caseId": "oop-correct",
+      "matched": 3,
+      "expected": 3,
+      "score": 100,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 3,
+      "caseId": "oop-correct",
+      "matched": 3,
+      "expected": 3,
+      "score": 100,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 1,
+      "caseId": "oop-partial",
+      "matched": 3,
+      "expected": 3,
+      "score": 33,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 2,
+      "caseId": "oop-partial",
+      "matched": 3,
+      "expected": 3,
+      "score": 33,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 3,
+      "caseId": "oop-partial",
+      "matched": 3,
+      "expected": 3,
+      "score": 33,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 1,
+      "caseId": "oop-incorrect",
+      "matched": 3,
+      "expected": 3,
+      "score": 0,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 2,
+      "caseId": "oop-incorrect",
+      "matched": 3,
+      "expected": 3,
+      "score": 0,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 3,
+      "caseId": "oop-incorrect",
+      "matched": 3,
+      "expected": 3,
+      "score": 0,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 1,
+      "caseId": "loops-correct",
+      "matched": 3,
+      "expected": 3,
+      "score": 100,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 2,
+      "caseId": "loops-correct",
+      "matched": 3,
+      "expected": 3,
+      "score": 100,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 3,
+      "caseId": "loops-correct",
+      "matched": 3,
+      "expected": 3,
+      "score": 100,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 1,
+      "caseId": "loops-partial",
+      "matched": 1,
+      "expected": 3,
+      "score": 50,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "Redundant gap: automation is a benefit of repetition, already credited. Both expected while-loop gaps are omitted."
+      ]
+    },
+    {
+      "run": 2,
+      "caseId": "loops-partial",
+      "matched": 3,
+      "expected": 3,
+      "score": 33,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 3,
+      "caseId": "loops-partial",
+      "matched": 3,
+      "expected": 3,
+      "score": 33,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 1,
+      "caseId": "loops-incorrect",
+      "matched": 3,
+      "expected": 3,
+      "score": 0,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 2,
+      "caseId": "loops-incorrect",
+      "matched": 3,
+      "expected": 3,
+      "score": 0,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 3,
+      "caseId": "loops-incorrect",
+      "matched": 3,
+      "expected": 3,
+      "score": 0,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 1,
+      "caseId": "arrays-correct",
+      "matched": 3,
+      "expected": 3,
+      "score": 75,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "Redundant gap: grouping values already conveys organized storage; the extra concept penalizes a correct explanation."
+      ]
+    },
+    {
+      "run": 2,
+      "caseId": "arrays-correct",
+      "matched": 3,
+      "expected": 3,
+      "score": 100,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "Redundant fourth strength: grouping and organized storage describe overlapping concepts."
+      ]
+    },
+    {
+      "run": 3,
+      "caseId": "arrays-correct",
+      "matched": 3,
+      "expected": 3,
+      "score": 100,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "Redundant fourth strength: grouping and organized storage describe overlapping concepts."
+      ]
+    },
+    {
+      "run": 1,
+      "caseId": "arrays-partial",
+      "matched": 3,
+      "expected": 3,
+      "score": 25,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "Redundant gap: organized storage overlaps the credited grouping concept."
+      ]
+    },
+    {
+      "run": 2,
+      "caseId": "arrays-partial",
+      "matched": 3,
+      "expected": 3,
+      "score": 25,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "Redundant gap: organized storage overlaps the credited grouping concept."
+      ]
+    },
+    {
+      "run": 3,
+      "caseId": "arrays-partial",
+      "matched": 3,
+      "expected": 3,
+      "score": 25,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "Redundant gap: organized storage overlaps the credited grouping concept."
+      ]
+    },
+    {
+      "run": 1,
+      "caseId": "arrays-incorrect",
+      "matched": 3,
+      "expected": 3,
+      "score": 0,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "Extra gap: organized storage overlaps the expected array grouping concept."
+      ]
+    },
+    {
+      "run": 2,
+      "caseId": "arrays-incorrect",
+      "matched": 3,
+      "expected": 3,
+      "score": 0,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "Extra gap: organized storage overlaps the expected array grouping concept."
+      ]
+    },
+    {
+      "run": 3,
+      "caseId": "arrays-incorrect",
+      "matched": 3,
+      "expected": 3,
+      "score": 0,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "Extra gap: organized storage overlaps the expected array grouping concept."
+      ]
+    },
+    {
+      "run": 1,
+      "caseId": "functions-correct",
+      "matched": 3,
+      "expected": 3,
+      "score": 100,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "Redundant fourth strength: reduced duplication is a benefit of the credited reuse concept."
+      ]
+    },
+    {
+      "run": 2,
+      "caseId": "functions-correct",
+      "matched": 3,
+      "expected": 3,
+      "score": 100,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 3,
+      "caseId": "functions-correct",
+      "matched": 3,
+      "expected": 3,
+      "score": 100,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 1,
+      "caseId": "functions-partial",
+      "matched": 3,
+      "expected": 3,
+      "score": 25,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "Redundant gap: reducing duplicated code is a benefit of reuse, already credited."
+      ]
+    },
+    {
+      "run": 2,
+      "caseId": "functions-partial",
+      "matched": 3,
+      "expected": 3,
+      "score": 38,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "Overlapping strength and gap: reuse is credited, then the same foundational concept is assessed as incomplete because specific tasks were not mentioned."
+      ]
+    },
+    {
+      "run": 3,
+      "caseId": "functions-partial",
+      "matched": 2,
+      "expected": 3,
+      "score": 13,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "False partial assessment: reusable blocks of instructions are explicitly demonstrated, but no strength is returned.",
+        "Redundant gap: reducing duplication overlaps the demonstrated reuse concept."
+      ]
+    },
+    {
+      "run": 1,
+      "caseId": "functions-incorrect",
+      "matched": 3,
+      "expected": 3,
+      "score": 0,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "Extra gap: reduced duplication overlaps the expected reuse concept."
+      ]
+    },
+    {
+      "run": 2,
+      "caseId": "functions-incorrect",
+      "matched": 3,
+      "expected": 3,
+      "score": 0,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "Extra gap: reduced duplication overlaps the expected reuse concept."
+      ]
+    },
+    {
+      "run": 3,
+      "caseId": "functions-incorrect",
+      "matched": 3,
+      "expected": 3,
+      "score": 0,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 1,
+      "caseId": "conditionals-correct",
+      "matched": 3,
+      "expected": 3,
+      "score": 100,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 2,
+      "caseId": "conditionals-correct",
+      "matched": 3,
+      "expected": 3,
+      "score": 100,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 3,
+      "caseId": "conditionals-correct",
+      "matched": 3,
+      "expected": 3,
+      "score": 100,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 1,
+      "caseId": "conditionals-partial",
+      "matched": 3,
+      "expected": 3,
+      "score": 33,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 2,
+      "caseId": "conditionals-partial",
+      "matched": 3,
+      "expected": 3,
+      "score": 50,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 3,
+      "caseId": "conditionals-partial",
+      "matched": 3,
+      "expected": 3,
+      "score": 50,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 1,
+      "caseId": "conditionals-incorrect",
+      "matched": 3,
+      "expected": 3,
+      "score": 0,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 2,
+      "caseId": "conditionals-incorrect",
+      "matched": 3,
+      "expected": 3,
+      "score": 0,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 3,
+      "caseId": "conditionals-incorrect",
+      "matched": 3,
+      "expected": 3,
+      "score": 0,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    }
+  ],
+  "unsupportedFeedback": [
+    {
+      "run": 1,
+      "caseId": "loops-partial",
+      "feedback": "Redundant gap: automation is a benefit of repetition, already credited. Both expected while-loop gaps are omitted."
+    },
+    {
+      "run": 1,
+      "caseId": "arrays-correct",
+      "feedback": "Redundant gap: grouping values already conveys organized storage; the extra concept penalizes a correct explanation."
+    },
+    {
+      "run": 2,
+      "caseId": "arrays-correct",
+      "feedback": "Redundant fourth strength: grouping and organized storage describe overlapping concepts."
+    },
+    {
+      "run": 3,
+      "caseId": "arrays-correct",
+      "feedback": "Redundant fourth strength: grouping and organized storage describe overlapping concepts."
+    },
+    {
+      "run": 1,
+      "caseId": "arrays-partial",
+      "feedback": "Redundant gap: organized storage overlaps the credited grouping concept."
+    },
+    {
+      "run": 2,
+      "caseId": "arrays-partial",
+      "feedback": "Redundant gap: organized storage overlaps the credited grouping concept."
+    },
+    {
+      "run": 3,
+      "caseId": "arrays-partial",
+      "feedback": "Redundant gap: organized storage overlaps the credited grouping concept."
+    },
+    {
+      "run": 1,
+      "caseId": "arrays-incorrect",
+      "feedback": "Extra gap: organized storage overlaps the expected array grouping concept."
+    },
+    {
+      "run": 2,
+      "caseId": "arrays-incorrect",
+      "feedback": "Extra gap: organized storage overlaps the expected array grouping concept."
+    },
+    {
+      "run": 3,
+      "caseId": "arrays-incorrect",
+      "feedback": "Extra gap: organized storage overlaps the expected array grouping concept."
+    },
+    {
+      "run": 1,
+      "caseId": "functions-correct",
+      "feedback": "Redundant fourth strength: reduced duplication is a benefit of the credited reuse concept."
+    },
+    {
+      "run": 1,
+      "caseId": "functions-partial",
+      "feedback": "Redundant gap: reducing duplicated code is a benefit of reuse, already credited."
+    },
+    {
+      "run": 2,
+      "caseId": "functions-partial",
+      "feedback": "Overlapping strength and gap: reuse is credited, then the same foundational concept is assessed as incomplete because specific tasks were not mentioned."
+    },
+    {
+      "run": 3,
+      "caseId": "functions-partial",
+      "feedback": "False partial assessment: reusable blocks of instructions are explicitly demonstrated, but no strength is returned."
+    },
+    {
+      "run": 3,
+      "caseId": "functions-partial",
+      "feedback": "Redundant gap: reducing duplication overlaps the demonstrated reuse concept."
+    },
+    {
+      "run": 1,
+      "caseId": "functions-incorrect",
+      "feedback": "Extra gap: reduced duplication overlaps the expected reuse concept."
+    },
+    {
+      "run": 2,
+      "caseId": "functions-incorrect",
+      "feedback": "Extra gap: reduced duplication overlaps the expected reuse concept."
+    }
+  ],
+  "errors": [
+    "loops-partial: score consistency failed or not assessable.",
+    "arrays-correct: score consistency failed or not assessable.",
+    "functions-partial: score consistency failed or not assessable.",
+    "conditionals-partial: score consistency failed or not assessable."
+  ],
+  "passed": false
+}
