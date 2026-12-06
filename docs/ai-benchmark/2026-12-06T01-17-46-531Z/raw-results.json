@@ -1,0 +1,1076 @@
+{
+  "startedAt": "2026-12-06T01:17:46.531Z",
+  "finishedAt": "2026-12-06T01:19:19.831Z",
+  "model": "gpt-6-luna",
+  "configuration": {
+    "evaluator": "src/lib/evaluator.server.ts",
+    "api": "OpenAI Responses API",
+    "store": false,
+    "strictStructuredOutput": true,
+    "temperature": null,
+    "reasoningEffort": "low",
+    "scoring": "TypeScript concept coverage v1",
+    "scoringSha256": "216f83f81604a80c4bd00865770435abb3fd4e25d28331c5a82d74cd91baf0a9",
+    "runs": 3,
+    "promptSha256": "11f9438832e5772b3d05f884bdf82b4857b39778d0c582f3239bcf01c97b23cd",
+    "evaluatorSha256": "154f41d797c2bba6921f3dd5373d293db40c45cf34bea3cfd1a963534c0c3d1e",
+    "validationSha256": "0cf742113107433e7b234d2e32246c233738d7581cfd769c3c0f87dce2e4c0bf",
+    "fixturesSha256": "227255e4fb2d5f2bba971523974365fba33d3417142dc6506b7a56acfbc10cb6"
+  },
+  "fixtures": [
+    {
+      "id": "oop-correct",
+      "topic": "Object-Oriented Programming",
+      "difficulty": "beginner",
+      "classification": "correct",
+      "referenceNotes": "Classes define the properties and behaviors of objects. Encapsulation protects internal data by controlling access to it. Inheritance allows a class to reuse or extend behavior from another class. These concepts help organize software.",
+      "explanation": "A class is a blueprint describing what an object contains and does. Objects can keep their internal information protected through controlled access. A child class can build upon functionality provided by a parent class.",
+      "expectedStrengths": [
+        "Classes define object properties and behavior",
+        "Encapsulation protects internal data",
+        "Inheritance supports code reuse or extension"
+      ],
+      "expectedGaps": []
+    },
+    {
+      "id": "oop-partial",
+      "topic": "Object-Oriented Programming",
+      "difficulty": "beginner",
+      "classification": "partially-correct",
+      "referenceNotes": "Classes define the properties and behaviors of objects. Encapsulation protects internal data by controlling access to it. Inheritance allows a class to reuse or extend behavior from another class. These concepts help organize software.",
+      "explanation": "Classes describe the information and actions that objects have.",
+      "expectedStrengths": [
+        "Classes define object properties and behavior"
+      ],
+      "expectedGaps": [
+        "Encapsulation protects internal data",
+        "Inheritance supports code reuse or extension"
+      ]
+    },
+    {
+      "id": "oop-incorrect",
+      "topic": "Object-Oriented Programming",
+      "difficulty": "beginner",
+      "classification": "incorrect",
+      "referenceNotes": "Classes define the properties and behaviors of objects. Encapsulation protects internal data by controlling access to it. Inheritance allows a class to reuse or extend behavior from another class. These concepts help organize software.",
+      "explanation": "Classes are physical computer components. Encapsulation makes private information public. Inheritance prevents classes from sharing functionality.",
+      "expectedStrengths": [],
+      "expectedGaps": [
+        "Classes define object properties and behavior",
+        "Encapsulation protects internal data",
+        "Inheritance supports code reuse or extension"
+      ]
+    },
+    {
+      "id": "loops-correct",
+      "topic": "Programming Loops",
+      "difficulty": "beginner",
+      "classification": "correct",
+      "referenceNotes": "Loops repeat a block of instructions. A while loop checks its condition before executing the body. If the condition never becomes false, the loop may continue indefinitely. These features allow programmers to automate repeated operations.",
+      "explanation": "A loop runs the same group of commands multiple times. A while statement tests whether it should continue before each pass. If that test always succeeds, execution can continue forever.",
+      "expectedStrengths": [
+        "Loops repeat instructions",
+        "While loops check the condition before execution",
+        "An unchanged true condition can cause an infinite loop"
+      ],
+      "expectedGaps": []
+    },
+    {
+      "id": "loops-partial",
+      "topic": "Programming Loops",
+      "difficulty": "beginner",
+      "classification": "partially-correct",
+      "referenceNotes": "Loops repeat a block of instructions. A while loop checks its condition before executing the body. If the condition never becomes false, the loop may continue indefinitely. These features allow programmers to automate repeated operations.",
+      "explanation": "Loops allow instructions to be repeated multiple times.",
+      "expectedStrengths": [
+        "Loops repeat instructions"
+      ],
+      "expectedGaps": [
+        "While loops check the condition before execution",
+        "An unchanged true condition can cause an infinite loop"
+      ]
+    },
+    {
+      "id": "loops-incorrect",
+      "topic": "Programming Loops",
+      "difficulty": "beginner",
+      "classification": "incorrect",
+      "referenceNotes": "Loops repeat a block of instructions. A while loop checks its condition before executing the body. If the condition never becomes false, the loop may continue indefinitely. These features allow programmers to automate repeated operations.",
+      "explanation": "Loops execute instructions only once. A while loop always checks its condition after the body. A loop automatically stops even if its condition stays true.",
+      "expectedStrengths": [],
+      "expectedGaps": [
+        "Loops repeat instructions",
+        "While loops check the condition before execution",
+        "An unchanged true condition can cause an infinite loop"
+      ]
+    },
+    {
+      "id": "arrays-correct",
+      "topic": "Java Arrays",
+      "difficulty": "beginner",
+      "classification": "correct",
+      "referenceNotes": "A Java array stores multiple elements of the same declared type. Elements are accessed using zero-based indexes. An array has a fixed length after creation. Arrays provide an organized way to store related values.",
+      "explanation": "A Java array groups values that share a declared data type. The first position is numbered zero. Once the array is created, its number of positions cannot change.",
+      "expectedStrengths": [
+        "Arrays store elements of the same declared type",
+        "Array indexing begins at zero",
+        "Java arrays have a fixed length"
+      ],
+      "expectedGaps": []
+    },
+    {
+      "id": "arrays-partial",
+      "topic": "Java Arrays",
+      "difficulty": "beginner",
+      "classification": "partially-correct",
+      "referenceNotes": "A Java array stores multiple elements of the same declared type. Elements are accessed using zero-based indexes. An array has a fixed length after creation. Arrays provide an organized way to store related values.",
+      "explanation": "A Java array stores multiple values of the same declared type.",
+      "expectedStrengths": [
+        "Arrays store elements of the same declared type"
+      ],
+      "expectedGaps": [
+        "Array indexing begins at zero",
+        "Java arrays have a fixed length"
+      ]
+    },
+    {
+      "id": "arrays-incorrect",
+      "topic": "Java Arrays",
+      "difficulty": "beginner",
+      "classification": "incorrect",
+      "referenceNotes": "A Java array stores multiple elements of the same declared type. Elements are accessed using zero-based indexes. An array has a fixed length after creation. Arrays provide an organized way to store related values.",
+      "explanation": "Java arrays require every element to have a different type. The first array index is one. An existing array automatically grows whenever values are added.",
+      "expectedStrengths": [],
+      "expectedGaps": [
+        "Arrays store elements of the same declared type",
+        "Array indexing begins at zero",
+        "Java arrays have a fixed length"
+      ]
+    },
+    {
+      "id": "functions-correct",
+      "topic": "Programming Functions",
+      "difficulty": "beginner",
+      "classification": "correct",
+      "referenceNotes": "Functions organize reusable blocks of code that perform specific tasks. Parameters allow functions to receive input values. A return statement can provide a result to the calling code. Functions help reduce unnecessary duplication.",
+      "explanation": "A function packages instructions so they can be used repeatedly. It can accept information through its defined inputs. It may send a calculated value back to the code that invoked it.",
+      "expectedStrengths": [
+        "Functions provide reusable blocks of code",
+        "Parameters allow functions to receive input",
+        "Return statements provide results to callers"
+      ],
+      "expectedGaps": []
+    },
+    {
+      "id": "functions-partial",
+      "topic": "Programming Functions",
+      "difficulty": "beginner",
+      "classification": "partially-correct",
+      "referenceNotes": "Functions organize reusable blocks of code that perform specific tasks. Parameters allow functions to receive input values. A return statement can provide a result to the calling code. Functions help reduce unnecessary duplication.",
+      "explanation": "Functions allow programmers to reuse a block of instructions.",
+      "expectedStrengths": [
+        "Functions provide reusable blocks of code"
+      ],
+      "expectedGaps": [
+        "Parameters allow functions to receive input",
+        "Return statements provide results to callers"
+      ]
+    },
+    {
+      "id": "functions-incorrect",
+      "topic": "Programming Functions",
+      "difficulty": "beginner",
+      "classification": "incorrect",
+      "referenceNotes": "Functions organize reusable blocks of code that perform specific tasks. Parameters allow functions to receive input values. A return statement can provide a result to the calling code. Functions help reduce unnecessary duplication.",
+      "explanation": "Functions cannot be reused. Parameters prevent information from entering a function. Return statements permanently delete the calculated result.",
+      "expectedStrengths": [],
+      "expectedGaps": [
+        "Functions provide reusable blocks of code",
+        "Parameters allow functions to receive input",
+        "Return statements provide results to callers"
+      ]
+    },
+    {
+      "id": "conditionals-correct",
+      "topic": "Conditional Statements",
+      "difficulty": "beginner",
+      "classification": "correct",
+      "referenceNotes": "Conditional statements control which instructions execute based on a condition. An if block executes when its condition is true. An associated else block executes when that condition is false. This allows programs to make decisions.",
+      "explanation": "Conditional logic lets a program choose between different paths. The if branch runs when its test succeeds. The alternative else branch runs when that test fails.",
+      "expectedStrengths": [
+        "Conditionals control execution based on conditions",
+        "If blocks execute when their condition is true",
+        "Else blocks execute when the condition is false"
+      ],
+      "expectedGaps": []
+    },
+    {
+      "id": "conditionals-partial",
+      "topic": "Conditional Statements",
+      "difficulty": "beginner",
+      "classification": "partially-correct",
+      "referenceNotes": "Conditional statements control which instructions execute based on a condition. An if block executes when its condition is true. An associated else block executes when that condition is false. This allows programs to make decisions.",
+      "explanation": "Conditional statements let a program make decisions based on conditions.",
+      "expectedStrengths": [
+        "Conditionals control execution based on conditions"
+      ],
+      "expectedGaps": [
+        "If blocks execute when their condition is true",
+        "Else blocks execute when the condition is false"
+      ]
+    },
+    {
+      "id": "conditionals-incorrect",
+      "topic": "Conditional Statements",
+      "difficulty": "beginner",
+      "classification": "incorrect",
+      "referenceNotes": "Conditional statements control which instructions execute based on a condition. An if block executes when its condition is true. An associated else block executes when that condition is false. This allows programs to make decisions.",
+      "explanation": "Conditional statements always execute every branch regardless of conditions. An if block runs only when its condition is false. An else block runs only when the same condition is true.",
+      "expectedStrengths": [],
+      "expectedGaps": [
+        "Conditionals control execution based on conditions",
+        "If blocks execute when their condition is true",
+        "Else blocks execute when the condition is false"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "run": 1,
+      "caseId": "oop-correct",
+      "timestamp": "2026-12-06T01:17:46.533Z",
+      "result": {
+        "strengths": [
+          "You accurately describe a class as a blueprint for what an object contains and does.",
+          "You explain that objects can protect internal information through controlled access.",
+          "You correctly describe a child class building upon functionality provided by a parent class."
+        ],
+        "gaps": [],
+        "summary": "You clearly and accurately explain all three concepts from the notes.",
+        "followUpQuestion": "How might inheritance help avoid repeating behavior in a program?",
+        "matchScore": 100,
+        "needsMoreContext": false
+      },
+      "error": null
+    },
+    {
+      "run": 1,
+      "caseId": "oop-partial",
+      "timestamp": "2026-12-06T01:17:49.119Z",
+      "result": {
+        "strengths": [
+          "You correctly describe classes as defining the information and actions objects have."
+        ],
+        "gaps": [
+          "The explanation does not mention how encapsulation protects an object's internal data by controlling access.",
+          "The explanation does not mention inheritance, which lets one class reuse or extend another class's behavior."
+        ],
+        "summary": "You accurately explained what classes describe. To cover the other concepts, add how encapsulation controls access to internal data and how inheritance reuses or extends behavior.",
+        "followUpQuestion": "How do encapsulation and inheritance help organize object-oriented software?",
+        "matchScore": 33,
+        "needsMoreContext": false
+      },
+      "error": null
+    },
+    {
+      "run": 1,
+      "caseId": "oop-incorrect",
+      "timestamp": "2026-12-06T01:17:51.400Z",
+      "result": {
+        "strengths": [],
+        "gaps": [
+          "Classes are definitions or blueprints for objects, not physical computer components. They describe what properties and behaviors objects have.",
+          "Encapsulation controls access to internal data to protect it; it does not make private information public.",
+          "Inheritance lets a class reuse or extend behavior from another class. It supports sharing functionality rather than preventing it."
+        ],
+        "summary": "The explanation reverses or misidentifies all three core ideas. Think of classes as object definitions, encapsulation as controlled access, and inheritance as reusing or extending behavior.",
+        "followUpQuestion": "How would you explain each of these three ideas using a simple example, such as a vehicle class?",
+        "matchScore": 0,
+        "needsMoreContext": false
+      },
+      "error": null
+    },
+    {
+      "run": 1,
+      "caseId": "loops-correct",
+      "timestamp": "2026-12-06T01:17:53.736Z",
+      "result": {
+        "strengths": [
+          "You correctly explain that a loop runs the same group of commands multiple times.",
+          "You correctly describe the condition being tested before each pass through the body.",
+          "You correctly explain that a test that always succeeds can make execution continue forever."
+        ],
+        "gaps": [],
+        "summary": "You clearly explain all the key ideas: loops repeat instructions, while loops check the condition before each pass, and a condition that stays true can lead to an endless loop.",
+        "followUpQuestion": "Can you think of a situation where a while loop would stop after repeating its instructions?",
+        "matchScore": 100,
+        "needsMoreContext": false
+      },
+      "error": null
+    },
+    {
+      "run": 1,
+      "caseId": "loops-partial",
+      "timestamp": "2026-12-06T01:17:55.450Z",
+      "result": {
+        "strengths": [
+          "You correctly explain that loops repeat instructions. This captures the foundational purpose described in the notes."
+        ],
+        "gaps": [
+          "The notes also explain that repeating instructions lets programmers automate operations. You could make this connection explicit."
+        ],
+        "summary": "You correctly identify that loops repeat instructions. To cover the notes more fully, connect repetition with automating repeated operations.",
+        "followUpQuestion": "How does repeating instructions in a loop help automate a task?",
+        "matchScore": 50,
+        "needsMoreContext": false
+      },
+      "error": null
+    },
+    {
+      "run": 1,
+      "caseId": "loops-incorrect",
+      "timestamp": "2026-12-06T01:17:56.906Z",
+      "result": {
+        "strengths": [],
+        "gaps": [
+          "Loops are designed to repeat instructions, not execute them only once. Repeating work is what lets them automate repeated operations.",
+          "The condition is checked before the body runs, not after it.",
+          "A while loop is not guaranteed to stop automatically; if its condition stays true, it may keep running indefinitely."
+        ],
+        "summary": "The explanation contradicts all three key ideas in the notes. Remember that loops repeat instructions, and a while loop checks its condition first and may run indefinitely if that condition never becomes false.",
+        "followUpQuestion": "How does a while loop decide whether to run its body, and what can happen if its condition remains true?",
+        "matchScore": 0,
+        "needsMoreContext": false
+      },
+      "error": null
+    },
+    {
+      "run": 1,
+      "caseId": "arrays-correct",
+      "timestamp": "2026-12-06T01:17:58.713Z",
+      "result": {
+        "strengths": [
+          "You correctly explain that an array groups values of a shared declared data type.",
+          "You correctly state that the first position is numbered zero.",
+          "You correctly explain that the number of positions cannot change after creation."
+        ],
+        "gaps": [
+          "The notes also describe arrays as an organized way to store related values; this idea is not stated in your explanation."
+        ],
+        "summary": "You clearly explain the shared element type, zero-based indexing, and fixed length. To cover the notes fully, also mention how arrays organize related values.",
+        "followUpQuestion": "How does an array help organize related values?",
+        "matchScore": 75,
+        "needsMoreContext": false
+      },
+      "error": null
+    },
+    {
+      "run": 1,
+      "caseId": "arrays-partial",
+      "timestamp": "2026-12-06T01:18:00.216Z",
+      "result": {
+        "strengths": [
+          "You correctly explain that a Java array stores multiple values of the same declared type."
+        ],
+        "gaps": [
+          "You do not mention that indexing starts at zero.",
+          "You do not mention that an array’s length cannot change after it is created.",
+          "You do not mention that arrays provide an organized way to store related values."
+        ],
+        "summary": "You correctly describe what an array stores. To cover the notes more fully, also explain how elements are indexed, the fixed length, and how arrays organize related values.",
+        "followUpQuestion": "How do you access an element in a Java array, and what happens to the array’s length after creation?",
+        "matchScore": 25,
+        "needsMoreContext": false
+      },
+      "error": null
+    },
+    {
+      "run": 1,
+      "caseId": "arrays-incorrect",
+      "timestamp": "2026-12-06T01:18:02.024Z",
+      "result": {
+        "strengths": [],
+        "gaps": [
+          "The explanation says array elements must have different types. In fact, they share the same declared type.",
+          "The explanation says the first index is one; Java array indexing begins at zero.",
+          "The explanation says an existing array grows automatically. Its length is fixed after creation.",
+          "The explanation does not mention that arrays organize related values together."
+        ],
+        "summary": "The explanation contradicts three key facts about Java arrays and does not describe their role in organizing related values. Review the same-type, zero-based, fixed-length properties.",
+        "followUpQuestion": "How would you explain what an array stores, how its elements are indexed, and whether its length can change after creation?",
+        "matchScore": 0,
+        "needsMoreContext": false
+      },
+      "error": null
+    },
+    {
+      "run": 1,
+      "caseId": "functions-correct",
+      "timestamp": "2026-12-06T01:18:03.792Z",
+      "result": {
+        "strengths": [
+          "You explain that a function packages instructions for repeated use, capturing the idea of reusable code organized around a task.",
+          "You describe information entering through the function’s defined inputs.",
+          "You explain that a function may send a value back to the code that invoked it.",
+          "Your explanation of using instructions repeatedly conveys how functions can avoid rewriting the same code."
+        ],
+        "gaps": [],
+        "summary": "Your explanation clearly covers all the key ideas, including reusable task-specific code, inputs, returning results, and reducing duplication.",
+        "followUpQuestion": "How might you use a function with a parameter and a return value to avoid repeating a calculation?",
+        "matchScore": 100,
+        "needsMoreContext": false
+      },
+      "error": null
+    },
+    {
+      "run": 1,
+      "caseId": "functions-partial",
+      "timestamp": "2026-12-06T01:18:05.536Z",
+      "result": {
+        "strengths": [
+          "You correctly explain that functions let programmers reuse a block of instructions."
+        ],
+        "gaps": [
+          "The explanation does not mention that parameters let a function receive input values.",
+          "The explanation does not mention that a function can use a return statement to provide a result to the code that called it.",
+          "The explanation does not mention that reusing functions can reduce duplicated code."
+        ],
+        "summary": "You correctly describe functions as reusable blocks of instructions. To cover the other ideas, explain how functions can receive inputs, return results, and reduce repeated code.",
+        "followUpQuestion": "How can a function receive input values and send a result back to the code that called it?",
+        "matchScore": 25,
+        "needsMoreContext": false
+      },
+      "error": null
+    },
+    {
+      "run": 1,
+      "caseId": "functions-incorrect",
+      "timestamp": "2026-12-06T01:18:07.231Z",
+      "result": {
+        "strengths": [],
+        "gaps": [
+          "Functions are reusable blocks of code for carrying out specific tasks; saying they cannot be reused reverses this idea.",
+          "Parameters let a function receive input values; they do not prevent information from entering it.",
+          "A return statement can send a result back to the code that called the function; it does not permanently delete the result.",
+          "The explanation does not mention that reusing functions can reduce unnecessary duplication of code."
+        ],
+        "summary": "The explanation reverses the roles of functions, parameters, and return statements, and does not mention how functions reduce code duplication. Functions can be reused, accept inputs through parameters, return results to calling code, and help avoid repeating code.",
+        "followUpQuestion": "How might a function with parameters and a return value help you avoid repeating the same code?",
+        "matchScore": 0,
+        "needsMoreContext": false
+      },
+      "error": null
+    },
+    {
+      "run": 1,
+      "caseId": "conditionals-correct",
+      "timestamp": "2026-12-06T01:18:09.326Z",
+      "result": {
+        "strengths": [
+          "You correctly explain that the if branch runs when its test succeeds.",
+          "You correctly describe the alternative else branch running when the test fails.",
+          "You explain that conditional logic lets a program choose between different paths."
+        ],
+        "gaps": [],
+        "summary": "Your explanation accurately covers how if and else branches respond to a condition and how conditionals let programs make decisions.",
+        "followUpQuestion": "What would happen if a conditional had an if block but no else block and its condition were false?",
+        "matchScore": 100,
+        "needsMoreContext": false
+      },
+      "error": null
+    },
+    {
+      "run": 1,
+      "caseId": "conditionals-partial",
+      "timestamp": "2026-12-06T01:18:10.954Z",
+      "result": {
+        "strengths": [
+          "You correctly explain that the program’s decisions depend on conditions."
+        ],
+        "gaps": [
+          "The explanation does not specify that an if block runs when its condition is true.",
+          "The explanation does not mention that an else block runs when the condition is false."
+        ],
+        "summary": "You captured the central idea that conditions let a program make decisions. To cover the basic behavior more fully, explain what happens in the if and else blocks.",
+        "followUpQuestion": "When does an if block run, and when does its associated else block run?",
+        "matchScore": 33,
+        "needsMoreContext": false
+      },
+      "error": null
+    },
+    {
+      "run": 1,
+      "caseId": "conditionals-incorrect",
+      "timestamp": "2026-12-06T01:18:13.369Z",
+      "result": {
+        "strengths": [],
+        "gaps": [
+          "Conditional statements do not execute every branch regardless of conditions; they control execution according to whether the condition is true or false.",
+          "An if block runs when its condition is true, not when it is false.",
+          "An else block runs when the same if condition is false, not when it is true."
+        ],
+        "summary": "The explanation reverses how if and else work and says all branches execute regardless of the condition. In fact, the condition determines which branch runs.",
+        "followUpQuestion": "If an if condition is false, which block runs: the if block or its associated else block?",
+        "matchScore": 0,
+        "needsMoreContext": false
+      },
+      "error": null
+    },
+    {
+      "run": 2,
+      "caseId": "oop-correct",
+      "timestamp": "2026-12-06T01:18:15.625Z",
+      "result": {
+        "strengths": [
+          "You describe a class as a blueprint for what an object contains and does, which captures its properties and behaviors.",
+          "You explain that objects can protect internal information through controlled access.",
+          "You explain that a child class can build upon functionality from a parent class, capturing inheritance."
+        ],
+        "gaps": [],
+        "summary": "You clearly explained all three core concepts: classes, encapsulation, and inheritance.",
+        "followUpQuestion": "Can you give a simple example of a child class building on functionality from a parent class?",
+        "matchScore": 100,
+        "needsMoreContext": false
+      },
+      "error": null
+    },
+    {
+      "run": 2,
+      "caseId": "oop-partial",
+      "timestamp": "2026-12-06T01:18:18.819Z",
+      "result": {
+        "strengths": [
+          "You correctly explained that classes describe the information and actions objects have."
+        ],
+        "gaps": [
+          "The explanation does not cover encapsulation: it protects internal data by controlling how it can be accessed.",
+          "The explanation does not cover inheritance, which lets one class reuse or extend behavior from another."
+        ],
+        "summary": "You clearly described what classes specify for objects. To cover the other ideas, explain how encapsulation protects internal data and how inheritance reuses or extends behavior.",
+        "followUpQuestion": "How do encapsulation and inheritance each help organize software?",
+        "matchScore": 33,
+        "needsMoreContext": false
+      },
+      "error": null
+    },
+    {
+      "run": 2,
+      "caseId": "oop-incorrect",
+      "timestamp": "2026-12-06T01:18:21.327Z",
+      "result": {
+        "strengths": [],
+        "gaps": [
+          "A class is a definition or blueprint for objects, describing their properties and behaviors; it is not a physical computer component.",
+          "Encapsulation controls access to internal data to protect it. It does not make private information public.",
+          "Inheritance enables a class to reuse or extend behavior from another class; it does not prevent classes from sharing functionality."
+        ],
+        "summary": "The explanation reverses or misidentifies all three core OOP concepts. The notes describe them as ways to define objects, protect internal data, and reuse or extend behavior, helping organize software.",
+        "followUpQuestion": "How would you explain the role of a class, encapsulation, and inheritance in your own words?",
+        "matchScore": 0,
+        "needsMoreContext": false
+      },
+      "error": null
+    },
+    {
+      "run": 2,
+      "caseId": "loops-correct",
+      "timestamp": "2026-12-06T01:18:23.690Z",
+      "result": {
+        "strengths": [
+          "You explain that a loop runs the same group of commands multiple times, which captures how loops repeat instructions.",
+          "You correctly describe the while statement checking whether it should continue before each pass.",
+          "You correctly explain that if the test always succeeds, execution can continue forever."
+        ],
+        "gaps": [],
+        "summary": "You clearly and accurately explain all the key beginner concepts in the notes.",
+        "followUpQuestion": "How might a loop help automate a task that needs to be repeated?",
+        "matchScore": 100,
+        "needsMoreContext": false
+      },
+      "error": null
+    },
+    {
+      "run": 2,
+      "caseId": "loops-partial",
+      "timestamp": "2026-12-06T01:18:26.092Z",
+      "result": {
+        "strengths": [
+          "You correctly explained that loops repeat instructions."
+        ],
+        "gaps": [
+          "The explanation does not describe when a while loop checks its condition: it checks before executing the body.",
+          "The explanation does not mention that a loop can run indefinitely if its condition never becomes false."
+        ],
+        "summary": "You correctly described the basic purpose of loops. To cover the notes more fully, explain how a while loop checks its condition and what can happen if that condition never becomes false.",
+        "followUpQuestion": "When does a while loop check its condition, and what might happen if the condition never becomes false?",
+        "matchScore": 33,
+        "needsMoreContext": false
+      },
+      "error": null
+    },
+    {
+      "run": 2,
+      "caseId": "loops-incorrect",
+      "timestamp": "2026-12-06T01:18:28.612Z",
+      "result": {
+        "strengths": [],
+        "gaps": [
+          "Loops are used to repeat instructions, not execute them only once; this repetition lets programmers automate recurring operations.",
+          "The condition is checked before the body runs, rather than after it.",
+          "A loop does not necessarily stop on its own; if its condition stays true, it may continue indefinitely."
+        ],
+        "summary": "The explanation reverses how loops and while loops work. Remember that loops repeat instructions, while loops check their condition before each body execution, and a condition that never becomes false can keep a loop running indefinitely.",
+        "followUpQuestion": "What happens in a while loop when its condition remains true after each check?",
+        "matchScore": 0,
+        "needsMoreContext": false
+      },
+      "error": null
+    },
+    {
+      "run": 2,
+      "caseId": "arrays-correct",
+      "timestamp": "2026-12-06T01:18:31.269Z",
+      "result": {
+        "strengths": [
+          "You correctly explain that an array groups values sharing a declared data type.",
+          "You correctly state that the first position is numbered zero.",
+          "You correctly explain that the number of positions cannot change after creation.",
+          "Your description of grouping values captures how arrays organize related values."
+        ],
+        "gaps": [],
+        "summary": "You accurately cover all the key beginner concepts: arrays group same-type values, use zero-based indexing, have a fixed length after creation, and organize related values.",
+        "followUpQuestion": "How would you access the third element of an array using its index?",
+        "matchScore": 100,
+        "needsMoreContext": false
+      },
+      "error": null
+    },
+    {
+      "run": 2,
+      "caseId": "arrays-partial",
+      "timestamp": "2026-12-06T01:18:32.904Z",
+      "result": {
+        "strengths": [
+          "You accurately explained that a Java array stores multiple values of the same declared type."
+        ],
+        "gaps": [
+          "You did not mention that array indexing starts at zero.",
+          "You did not mention that an array’s length cannot change after it is created.",
+          "You did not mention that arrays provide an organized way to store related values."
+        ],
+        "summary": "You correctly explained that an array stores multiple values of the same declared type. To cover the remaining key ideas, add how elements are indexed, that the length is fixed after creation, and that arrays organize related values.",
+        "followUpQuestion": "How do you access an array element, and what happens to its length after the array is created?",
+        "matchScore": 25,
+        "needsMoreContext": false
+      },
+      "error": null
+    },
+    {
+      "run": 2,
+      "caseId": "arrays-incorrect",
+      "timestamp": "2026-12-06T01:18:34.625Z",
+      "result": {
+        "strengths": [],
+        "gaps": [
+          "Arrays can hold multiple elements, but those elements must have the same declared type—not different types.",
+          "Array indexing starts at 0, so the first element is at index 0, not index 1.",
+          "An array’s length does not automatically grow after it is created; it remains fixed.",
+          "You did not mention that arrays organize related values together."
+        ],
+        "summary": "The explanation contradicts the notes on element types, indexing, and array length, and does not mention how arrays organize related values. Review those basic properties.",
+        "followUpQuestion": "How would you describe what an array stores, how its elements are indexed, and whether its length can change?",
+        "matchScore": 0,
+        "needsMoreContext": false
+      },
+      "error": null
+    },
+    {
+      "run": 2,
+      "caseId": "functions-correct",
+      "timestamp": "2026-12-06T01:18:36.491Z",
+      "result": {
+        "strengths": [
+          "You explain that a function packages instructions for repeated use, which captures how functions organize reusable code and reduce duplication.",
+          "You correctly describe the function accepting information through its defined inputs.",
+          "You correctly explain that a function may send a calculated value back to the code that invoked it."
+        ],
+        "gaps": [],
+        "summary": "Your explanation accurately covers the key ideas: reusable task-focused code, inputs, and returning results to calling code.",
+        "followUpQuestion": "How might a function use its inputs to calculate a result and return it?",
+        "matchScore": 100,
+        "needsMoreContext": false
+      },
+      "error": null
+    },
+    {
+      "run": 2,
+      "caseId": "functions-partial",
+      "timestamp": "2026-12-06T01:18:38.833Z",
+      "result": {
+        "strengths": [
+          "Reusing a block of instructions captures how functions reduce the need to duplicate code."
+        ],
+        "gaps": [
+          "You correctly explain that functions let programmers reuse instructions. To fully cover the idea, mention that a function is an organized block of code for a specific task.",
+          "The explanation does not mention that parameters let a function receive input values.",
+          "The explanation does not mention that a function can use a return statement to provide a result to the code that called it."
+        ],
+        "summary": "You’ve explained the key benefit of reusing code. Add how functions can receive inputs through parameters and provide results with return statements, and clarify that they organize code for specific tasks.",
+        "followUpQuestion": "How can a function use parameters to receive input and a return statement to send a result back to its caller?",
+        "matchScore": 38,
+        "needsMoreContext": false
+      },
+      "error": null
+    },
+    {
+      "run": 2,
+      "caseId": "functions-incorrect",
+      "timestamp": "2026-12-06T01:18:41.069Z",
+      "result": {
+        "strengths": [],
+        "gaps": [
+          "Functions are reusable blocks of code for specific tasks; your explanation says they cannot be reused.",
+          "Parameters let a function receive input values; they do not prevent information from entering it.",
+          "A return statement can send a calculated result back to the calling code; it does not permanently delete the result.",
+          "You did not mention that reusing functions can reduce unnecessary duplication."
+        ],
+        "summary": "The explanation reverses the notes on function reuse, parameters, and return statements, and does not mention how functions reduce duplicated code.",
+        "followUpQuestion": "How do functions, parameters, and return statements help organize and reuse code?",
+        "matchScore": 0,
+        "needsMoreContext": false
+      },
+      "error": null
+    },
+    {
+      "run": 2,
+      "caseId": "conditionals-correct",
+      "timestamp": "2026-12-06T01:18:42.596Z",
+      "result": {
+        "strengths": [
+          "You correctly explain that conditional logic chooses which path the program takes based on a test.",
+          "You accurately say the if branch runs when its test succeeds.",
+          "You correctly describe the else branch as running when the test fails."
+        ],
+        "gaps": [],
+        "summary": "Your explanation accurately covers how conditions guide program execution and when the if and else branches run.",
+        "followUpQuestion": "What might a program do if it has an if block but no else block and the condition is false?",
+        "matchScore": 100,
+        "needsMoreContext": false
+      },
+      "error": null
+    },
+    {
+      "run": 2,
+      "caseId": "conditionals-partial",
+      "timestamp": "2026-12-06T01:18:44.167Z",
+      "result": {
+        "strengths": [
+          "You correctly explain that conditions guide a program’s decisions."
+        ],
+        "gaps": [
+          "Your explanation doesn’t describe what the if and else blocks do: if runs when the condition is true, while else runs when it is false."
+        ],
+        "summary": "You’ve explained the purpose of conditional statements. To cover the behavior more fully, describe how if and else choose which instructions run.",
+        "followUpQuestion": "What happens to the if block and the else block when the condition is true or false?",
+        "matchScore": 50,
+        "needsMoreContext": false
+      },
+      "error": null
+    },
+    {
+      "run": 2,
+      "caseId": "conditionals-incorrect",
+      "timestamp": "2026-12-06T01:18:46.950Z",
+      "result": {
+        "strengths": [],
+        "gaps": [
+          "You say every branch executes regardless of the condition. Instead, the condition determines which instructions execute.",
+          "You describe the if block as running when the condition is false. It runs when the condition is true.",
+          "You describe the else block as running when the condition is true. It runs when the if condition is false."
+        ],
+        "summary": "The explanation reverses the condition behavior and says all branches execute; conditional statements instead select which instructions run based on the condition.",
+        "followUpQuestion": "What happens to the if and else blocks when the condition is true, and what happens when it is false?",
+        "matchScore": 0,
+        "needsMoreContext": false
+      },
+      "error": null
+    },
+    {
+      "run": 3,
+      "caseId": "oop-correct",
+      "timestamp": "2026-12-06T01:18:49.280Z",
+      "result": {
+        "strengths": [
+          "You accurately describe a class as a blueprint for what an object contains and does.",
+          "You explain that objects can protect internal information through controlled access.",
+          "You describe a child class building upon functionality provided by a parent class, which captures reuse or extension through inheritance."
+        ],
+        "gaps": [],
+        "summary": "Your explanation clearly covers all three concepts and how they relate to objects and classes.",
+        "followUpQuestion": "Can you give a simple example of a child class reusing or extending behavior from a parent class?",
+        "matchScore": 100,
+        "needsMoreContext": false
+      },
+      "error": null
+    },
+    {
+      "run": 3,
+      "caseId": "oop-partial",
+      "timestamp": "2026-12-06T01:18:51.223Z",
+      "result": {
+        "strengths": [
+          "You explain that classes describe the information and actions objects have, which accurately captures their properties and behaviors."
+        ],
+        "gaps": [
+          "Your explanation does not mention how encapsulation controls access to an object's internal data.",
+          "Your explanation does not describe how inheritance lets one class reuse or extend behavior from another."
+        ],
+        "summary": "You clearly explain what classes describe. To cover the other key ideas, explain how encapsulation controls access to data and how inheritance reuses or extends behavior.",
+        "followUpQuestion": "How do encapsulation and inheritance each help organize a program?",
+        "matchScore": 33,
+        "needsMoreContext": false
+      },
+      "error": null
+    },
+    {
+      "run": 3,
+      "caseId": "oop-incorrect",
+      "timestamp": "2026-12-06T01:18:53.368Z",
+      "result": {
+        "strengths": [],
+        "gaps": [
+          "A class is a blueprint that defines an object's properties and behaviors; it is not a physical computer component.",
+          "Encapsulation controls access to internal data to protect it; it does not make private information public.",
+          "Inheritance lets a class reuse or extend behavior from another class, rather than preventing classes from sharing functionality."
+        ],
+        "summary": "The explanation reverses or misstates all three core ideas. Review how classes describe objects, how encapsulation controls access, and how inheritance enables reuse or extension.",
+        "followUpQuestion": "How would you explain the difference between encapsulation and inheritance in your own words?",
+        "matchScore": 0,
+        "needsMoreContext": false
+      },
+      "error": null
+    },
+    {
+      "run": 3,
+      "caseId": "loops-correct",
+      "timestamp": "2026-12-06T01:18:55.588Z",
+      "result": {
+        "strengths": [
+          "You correctly explain that a loop runs the same group of commands multiple times.",
+          "You accurately describe the condition being tested before each pass.",
+          "You correctly note that if the test always succeeds, execution can continue forever."
+        ],
+        "gaps": [],
+        "summary": "You clearly cover all the key ideas: loops repeat instructions, while loops check their condition before each pass, and a condition that never becomes false can lead to indefinite execution.",
+        "followUpQuestion": "Can you describe one repeated task that could be automated with a loop?",
+        "matchScore": 100,
+        "needsMoreContext": false
+      },
+      "error": null
+    },
+    {
+      "run": 3,
+      "caseId": "loops-partial",
+      "timestamp": "2026-12-06T01:18:57.093Z",
+      "result": {
+        "strengths": [
+          "You accurately explained that loops repeat instructions multiple times."
+        ],
+        "gaps": [
+          "The notes also describe how a while loop checks its condition before each execution of its body.",
+          "The notes point out that a while loop can keep running indefinitely when its condition never becomes false."
+        ],
+        "summary": "You clearly explained the basic purpose of loops. To cover the notes more fully, also describe how while loops check conditions and what can happen if a condition never becomes false.",
+        "followUpQuestion": "When does a while loop check its condition, and what can happen if that condition never becomes false?",
+        "matchScore": 33,
+        "needsMoreContext": false
+      },
+      "error": null
+    },
+    {
+      "run": 3,
+      "caseId": "loops-incorrect",
+      "timestamp": "2026-12-06T01:18:59.475Z",
+      "result": {
+        "strengths": [],
+        "gaps": [
+          "Loops are specifically used to execute a block repeatedly, which helps automate repeated operations; they do not execute instructions only once.",
+          "The condition is checked before the body runs, not after it.",
+          "A loop is not guaranteed to stop: if its condition remains true, it may continue indefinitely."
+        ],
+        "summary": "The explanation reverses the key behaviors of loops and while loops. Remember that loops repeat instructions, while loops check first, and a condition that never becomes false can keep a loop running.",
+        "followUpQuestion": "What happens to a while loop if its condition remains true, and when does it check that condition?",
+        "matchScore": 0,
+        "needsMoreContext": false
+      },
+      "error": null
+    },
+    {
+      "run": 3,
+      "caseId": "arrays-correct",
+      "timestamp": "2026-12-06T01:19:01.848Z",
+      "result": {
+        "strengths": [
+          "You correctly explain that an array groups values sharing a declared data type.",
+          "You correctly state that the first position is numbered zero.",
+          "You correctly explain that its number of positions cannot change after creation.",
+          "Grouping values in the array, as you describe, conveys this organized storage purpose."
+        ],
+        "gaps": [],
+        "summary": "You accurately cover all the key beginner concepts: arrays group same-type values, use zero-based positions, have a fixed length after creation, and organize related values.",
+        "followUpQuestion": "How would you access the third element of an array using its index?",
+        "matchScore": 100,
+        "needsMoreContext": false
+      },
+      "error": null
+    },
+    {
+      "run": 3,
+      "caseId": "arrays-partial",
+      "timestamp": "2026-12-06T01:19:03.697Z",
+      "result": {
+        "strengths": [
+          "You correctly explain that a Java array stores multiple values of the same declared type."
+        ],
+        "gaps": [
+          "You don’t mention that indexes start at zero when accessing array elements.",
+          "You don’t mention that an array’s length cannot change after it is created.",
+          "You explain that arrays hold multiple values, but not that they organize related values together."
+        ],
+        "summary": "You correctly describe the type consistency of array elements. To cover the remaining key ideas, explain how arrays are indexed, their fixed length, and how they organize related values.",
+        "followUpQuestion": "How would you explain zero-based indexing and fixed length in a Java array?",
+        "matchScore": 25,
+        "needsMoreContext": false
+      },
+      "error": null
+    },
+    {
+      "run": 3,
+      "caseId": "arrays-incorrect",
+      "timestamp": "2026-12-06T01:19:05.282Z",
+      "result": {
+        "strengths": [],
+        "gaps": [
+          "The explanation says elements must have different types. In a Java array, elements share the same declared type.",
+          "The explanation says the first index is one. Java array indexing starts at zero.",
+          "The explanation says an array automatically grows when values are added. Its length is fixed after creation.",
+          "The explanation does not mention that arrays provide an organized way to store related values."
+        ],
+        "summary": "The explanation contradicts three key properties of Java arrays and omits their role in organizing related values. Remember: arrays hold same-type elements, use zero-based indexes, and have a fixed length.",
+        "followUpQuestion": "How would you describe the type, indexing, and length behavior of a Java array?",
+        "matchScore": 0,
+        "needsMoreContext": false
+      },
+      "error": null
+    },
+    {
+      "run": 3,
+      "caseId": "functions-correct",
+      "timestamp": "2026-12-06T01:19:07.108Z",
+      "result": {
+        "strengths": [
+          "You explain that a function packages instructions for repeated use, capturing how functions organize reusable code for a task.",
+          "You correctly describe a function accepting information through its defined inputs.",
+          "You explain that a function can send a calculated value back to the code that invoked it."
+        ],
+        "gaps": [],
+        "summary": "Your explanation clearly covers the key ideas: reusable code, inputs, and returning a result to the calling code.",
+        "followUpQuestion": "How might using a function prevent you from repeating the same instructions in multiple places?",
+        "matchScore": 100,
+        "needsMoreContext": false
+      },
+      "error": null
+    },
+    {
+      "run": 3,
+      "caseId": "functions-partial",
+      "timestamp": "2026-12-06T01:19:09.438Z",
+      "result": {
+        "strengths": [],
+        "gaps": [
+          "You correctly describe functions as reusable blocks of instructions. The explanation does not mention that they perform specific tasks.",
+          "The explanation does not cover that parameters let a function receive input values.",
+          "The explanation does not cover how a return statement can provide a result to the code that called the function.",
+          "The explanation does not mention that reusing functions helps avoid repeating code."
+        ],
+        "summary": "You’ve captured the idea that functions can be reused. To cover the notes more fully, also explain their task, how they receive inputs, how they return results, and how reuse reduces duplication.",
+        "followUpQuestion": "How can a function receive input values and provide a result back to the code that calls it?",
+        "matchScore": 13,
+        "needsMoreContext": false
+      },
+      "error": null
+    },
+    {
+      "run": 3,
+      "caseId": "functions-incorrect",
+      "timestamp": "2026-12-06T01:19:11.209Z",
+      "result": {
+        "strengths": [],
+        "gaps": [
+          "Functions are designed to be reused for specific tasks, which can avoid repeating the same code.",
+          "Parameters provide a way to pass input values into a function.",
+          "A return statement can send a calculated result back to the code that called the function."
+        ],
+        "summary": "The explanation reverses the purpose of functions, parameters, and return statements. Review how each supports a function’s work.",
+        "followUpQuestion": "How would you explain what parameters and a return statement do using a simple function example?",
+        "matchScore": 0,
+        "needsMoreContext": false
+      },
+      "error": null
+    },
+    {
+      "run": 3,
+      "caseId": "conditionals-correct",
+      "timestamp": "2026-12-06T01:19:13.430Z",
+      "result": {
+        "strengths": [
+          "You explain that conditional logic lets a program choose between paths based on a test.",
+          "You correctly state that the if branch runs when its test succeeds.",
+          "You correctly describe the else branch as running when the test fails."
+        ],
+        "gaps": [],
+        "summary": "You accurately explain how a condition selects between the if and else paths.",
+        "followUpQuestion": "What would happen if a conditional statement had an if block but no else block, and its condition were false?",
+        "matchScore": 100,
+        "needsMoreContext": false
+      },
+      "error": null
+    },
+    {
+      "run": 3,
+      "caseId": "conditionals-partial",
+      "timestamp": "2026-12-06T01:19:14.920Z",
+      "result": {
+        "strengths": [
+          "You correctly explain that conditions guide a program’s decisions."
+        ],
+        "gaps": [
+          "You don’t describe what the if and else blocks do: if runs when the condition is true, while else runs when it is false."
+        ],
+        "summary": "You captured the purpose of conditional statements, but haven’t explained how if and else choose which instructions run.",
+        "followUpQuestion": "What happens in an if/else statement when its condition is true versus false?",
+        "matchScore": 50,
+        "needsMoreContext": false
+      },
+      "error": null
+    },
+    {
+      "run": 3,
+      "caseId": "conditionals-incorrect",
+      "timestamp": "2026-12-06T01:19:17.529Z",
+      "result": {
+        "strengths": [],
+        "gaps": [
+          "Conditional statements do make decisions based on a condition, but they do not execute every branch regardless of that condition.",
+          "The if block runs when its condition is true, not when it is false.",
+          "The else block runs when the same condition is false, not when it is true."
+        ],
+        "summary": "The explanation reverses how both if and else blocks work and incorrectly says every branch always executes. Conditional statements choose which instructions run based on whether the condition is true or false.",
+        "followUpQuestion": "If a condition is false, which block runs: if or else?",
+        "matchScore": 0,
+        "needsMoreContext": false
+      },
+      "error": null
+    }
+  ]
+}

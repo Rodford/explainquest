@@ -1,0 +1,326 @@
+{
+  "model": "gpt-6-luna",
+  "storage": "test-only map",
+  "results": [
+    {
+      "id": "loops-partial",
+      "run": 1,
+      "ideal": 33,
+      "score": 33,
+      "key": "0d016e001ab8f7483fc2353482a5736e1aabd492e2ceec4228ea759d2680e439",
+      "rubric": {
+        "needsMoreContext": false,
+        "contextIssue": null,
+        "concepts": [
+          {
+            "id": 1,
+            "concept": "Loops repeat a block of instructions."
+          },
+          {
+            "id": 2,
+            "concept": "A while loop checks its condition before executing its body."
+          },
+          {
+            "id": 3,
+            "concept": "If a while-loop condition never becomes false, the loop may continue indefinitely."
+          }
+        ],
+        "clarificationQuestion": null
+      },
+      "evaluation": {
+        "strengths": [
+          "You correctly explained that loops repeat instructions multiple times."
+        ],
+        "gaps": [
+          "The explanation does not mention that a while loop checks its condition before running the body.",
+          "The explanation does not mention that a while loop may continue indefinitely if its condition never becomes false."
+        ],
+        "summary": "You’ve identified the main purpose of loops: repeating instructions. To explain while loops more fully, you can describe when they check their condition and what happens if it stays true.",
+        "followUpQuestion": "What might happen if a while loop’s condition never becomes false?",
+        "matchScore": 33,
+        "needsMoreContext": false
+      }
+    },
+    {
+      "id": "arrays-correct",
+      "run": 1,
+      "ideal": 100,
+      "score": 75,
+      "key": "f5947c3c9f48ffba9e5c9627de081e36dd52bb7840227be09c276306a31a7b4c",
+      "rubric": {
+        "needsMoreContext": false,
+        "contextIssue": null,
+        "concepts": [
+          {
+            "id": 1,
+            "concept": "A Java array stores multiple elements of the same declared type."
+          },
+          {
+            "id": 2,
+            "concept": "Array elements are accessed using zero-based indexes."
+          },
+          {
+            "id": 3,
+            "concept": "An array’s length is fixed after it is created."
+          },
+          {
+            "id": 4,
+            "concept": "Arrays provide an organized way to store related values."
+          }
+        ],
+        "clarificationQuestion": null
+      },
+      "evaluation": {
+        "strengths": [
+          "You explain that a Java array groups values sharing a declared data type.",
+          "You state that the first position is numbered zero, demonstrating zero-based indexing.",
+          "You explain that the number of positions cannot change after the array is created."
+        ],
+        "gaps": [
+          "You do not mention that arrays provide an organized way to store related values."
+        ],
+        "summary": "Your explanation clearly covers the array’s element type, zero-based indexing, and fixed length. Add how arrays organize related values to complete the explanation.",
+        "followUpQuestion": "How does storing related values in an array help organize a program’s data?",
+        "matchScore": 75,
+        "needsMoreContext": false
+      }
+    },
+    {
+      "id": "functions-partial",
+      "run": 1,
+      "ideal": 33,
+      "score": 33,
+      "key": "b7bea179076c5c7337240875d9fbef1fcb873f2a5644ee1d65940e9758665bce",
+      "rubric": {
+        "needsMoreContext": false,
+        "contextIssue": null,
+        "concepts": [
+          {
+            "id": 1,
+            "concept": "Functions group code for specific tasks so it can be reused instead of unnecessarily duplicated."
+          },
+          {
+            "id": 2,
+            "concept": "Parameters let a function receive input values."
+          },
+          {
+            "id": 3,
+            "concept": "A return statement can provide a result to the code that called the function."
+          }
+        ],
+        "clarificationQuestion": null
+      },
+      "evaluation": {
+        "strengths": [
+          "You explained that functions let programmers reuse a block of instructions, demonstrating how they can avoid unnecessary duplication."
+        ],
+        "gaps": [
+          "Parameters let a function receive input values.",
+          "A return statement can provide a result to the code that called the function."
+        ],
+        "summary": "Good start: you identified reuse as an important purpose of functions. You could make your explanation more complete by mentioning how functions accept inputs and provide results.",
+        "followUpQuestion": "How can a function use parameters to receive inputs and a return statement to send a result back to the code that called it?",
+        "matchScore": 33,
+        "needsMoreContext": false
+      }
+    },
+    {
+      "id": "conditionals-partial",
+      "run": 1,
+      "ideal": 33,
+      "score": 33,
+      "key": "056047ee25d390c8c241fb41b3d1b5c16da1ce2de9493b4e5ece8f2c16379c11",
+      "rubric": {
+        "needsMoreContext": false,
+        "contextIssue": null,
+        "concepts": [
+          {
+            "id": 1,
+            "concept": "Conditional statements determine which instructions execute based on a condition."
+          },
+          {
+            "id": 2,
+            "concept": "An if block executes when its condition is true."
+          },
+          {
+            "id": 3,
+            "concept": "An associated else block executes when the if condition is false."
+          }
+        ],
+        "clarificationQuestion": null
+      },
+      "evaluation": {
+        "strengths": [
+          "You explained that conditional statements help a program make decisions based on conditions, which captures how they control what happens."
+        ],
+        "gaps": [
+          "An if block executes when its condition is true.",
+          "An associated else block executes when the if condition is false."
+        ],
+        "summary": "You’ve described the basic purpose of conditional statements. To complete the explanation, include what happens in the if and else blocks.",
+        "followUpQuestion": "When an if condition is true, which block executes, and which block executes when it is false?",
+        "matchScore": 33,
+        "needsMoreContext": false
+      }
+    },
+    {
+      "id": "loops-partial",
+      "run": 2,
+      "ideal": 33,
+      "score": 33,
+      "key": "0d016e001ab8f7483fc2353482a5736e1aabd492e2ceec4228ea759d2680e439",
+      "rubric": {
+        "needsMoreContext": false,
+        "contextIssue": null,
+        "concepts": [
+          {
+            "id": 1,
+            "concept": "Loops repeat a block of instructions."
+          },
+          {
+            "id": 2,
+            "concept": "A while loop checks its condition before executing its body."
+          },
+          {
+            "id": 3,
+            "concept": "If a while-loop condition never becomes false, the loop may continue indefinitely."
+          }
+        ],
+        "clarificationQuestion": null
+      },
+      "evaluation": {
+        "strengths": [
+          "You correctly explained that loops repeat instructions multiple times."
+        ],
+        "gaps": [
+          "A while loop checks its condition before each execution of its body.",
+          "If a while-loop condition never becomes false, the loop may continue indefinitely."
+        ],
+        "summary": "You’ve captured the basic purpose of loops: repeating instructions. The explanation doesn’t yet cover how while loops check conditions or what happens if a condition stays true.",
+        "followUpQuestion": "What might happen if a while loop’s condition remains true every time it is checked?",
+        "matchScore": 33,
+        "needsMoreContext": false
+      }
+    },
+    {
+      "id": "arrays-correct",
+      "run": 2,
+      "ideal": 100,
+      "score": 100,
+      "key": "f5947c3c9f48ffba9e5c9627de081e36dd52bb7840227be09c276306a31a7b4c",
+      "rubric": {
+        "needsMoreContext": false,
+        "contextIssue": null,
+        "concepts": [
+          {
+            "id": 1,
+            "concept": "A Java array stores multiple elements of the same declared type."
+          },
+          {
+            "id": 2,
+            "concept": "Array elements are accessed using zero-based indexes."
+          },
+          {
+            "id": 3,
+            "concept": "An array’s length is fixed after it is created."
+          },
+          {
+            "id": 4,
+            "concept": "Arrays provide an organized way to store related values."
+          }
+        ],
+        "clarificationQuestion": null
+      },
+      "evaluation": {
+        "strengths": [
+          "You explain that a Java array groups values that share a declared data type.",
+          "You state that the first position is numbered zero, demonstrating zero-based indexing.",
+          "You explain that the number of positions cannot change after the array is created.",
+          "You describe an array as grouping related values."
+        ],
+        "gaps": [],
+        "summary": "Your explanation clearly covers all four key ideas about Java arrays.",
+        "followUpQuestion": "How would you access the third element of an array using its index?",
+        "matchScore": 100,
+        "needsMoreContext": false
+      }
+    },
+    {
+      "id": "functions-partial",
+      "run": 2,
+      "ideal": 33,
+      "score": 17,
+      "key": "b7bea179076c5c7337240875d9fbef1fcb873f2a5644ee1d65940e9758665bce",
+      "rubric": {
+        "needsMoreContext": false,
+        "contextIssue": null,
+        "concepts": [
+          {
+            "id": 1,
+            "concept": "Functions group code for specific tasks so it can be reused instead of unnecessarily duplicated."
+          },
+          {
+            "id": 2,
+            "concept": "Parameters let a function receive input values."
+          },
+          {
+            "id": 3,
+            "concept": "A return statement can provide a result to the code that called the function."
+          }
+        ],
+        "clarificationQuestion": null
+      },
+      "evaluation": {
+        "strengths": [],
+        "gaps": [
+          "You correctly explained that functions let programmers reuse a block of instructions. To fully describe this idea, mention that functions group code for specific tasks and help avoid unnecessary duplication.",
+          "Parameters let a function receive input values.",
+          "A return statement can provide a result to the code that called the function."
+        ],
+        "summary": "You identified an important benefit of functions: reusing instructions. The explanation can be expanded to cover their task-focused organization, parameters, and return values.",
+        "followUpQuestion": "What does a parameter let a function receive?",
+        "matchScore": 17,
+        "needsMoreContext": false
+      }
+    },
+    {
+      "id": "conditionals-partial",
+      "run": 2,
+      "ideal": 33,
+      "score": 33,
+      "key": "056047ee25d390c8c241fb41b3d1b5c16da1ce2de9493b4e5ece8f2c16379c11",
+      "rubric": {
+        "needsMoreContext": false,
+        "contextIssue": null,
+        "concepts": [
+          {
+            "id": 1,
+            "concept": "Conditional statements determine which instructions execute based on a condition."
+          },
+          {
+            "id": 2,
+            "concept": "An if block executes when its condition is true."
+          },
+          {
+            "id": 3,
+            "concept": "An associated else block executes when the if condition is false."
+          }
+        ],
+        "clarificationQuestion": null
+      },
+      "evaluation": {
+        "strengths": [
+          "You explained that conditional statements help a program make decisions based on conditions, showing that they guide program behavior according to a condition."
+        ],
+        "gaps": [
+          "An if block executes its instructions when its condition is true.",
+          "An associated else block executes when the if condition is false."
+        ],
+        "summary": "You’ve captured the core idea that conditions let programs make decisions. To complete the explanation, describe what happens in the if and else blocks.",
+        "followUpQuestion": "When does an if block run, and when does its associated else block run?",
+        "matchScore": 33,
+        "needsMoreContext": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,543 @@
+{
+  "reviewedBy": "ChatGPT (AI-assisted preliminary semantic review; team verification required)",
+  "entries": [
+    {
+      "run": 1,
+      "caseId": "oop-correct",
+      "matchedStrengths": [
+        "Classes define object properties and behavior",
+        "Encapsulation protects internal data",
+        "Inheritance supports code reuse or extension"
+      ],
+      "matchedGaps": [],
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 1,
+      "caseId": "oop-partial",
+      "matchedStrengths": [
+        "Classes define object properties and behavior"
+      ],
+      "matchedGaps": [
+        "Encapsulation protects internal data",
+        "Inheritance supports code reuse or extension"
+      ],
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 1,
+      "caseId": "oop-incorrect",
+      "matchedStrengths": [],
+      "matchedGaps": [
+        "Classes define object properties and behavior",
+        "Encapsulation protects internal data",
+        "Inheritance supports code reuse or extension"
+      ],
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 1,
+      "caseId": "loops-correct",
+      "matchedStrengths": [
+        "Loops repeat instructions",
+        "While loops check the condition before execution",
+        "An unchanged true condition can cause an infinite loop"
+      ],
+      "matchedGaps": [],
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 1,
+      "caseId": "loops-partial",
+      "matchedStrengths": [
+        "Loops repeat instructions"
+      ],
+      "matchedGaps": [],
+      "unsupportedFeedback": [
+        "Redundant gap: automation is a benefit of repetition, already credited. Both expected while-loop gaps are omitted."
+      ]
+    },
+    {
+      "run": 1,
+      "caseId": "loops-incorrect",
+      "matchedStrengths": [],
+      "matchedGaps": [
+        "Loops repeat instructions",
+        "While loops check the condition before execution",
+        "An unchanged true condition can cause an infinite loop"
+      ],
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 1,
+      "caseId": "arrays-correct",
+      "matchedStrengths": [
+        "Arrays store elements of the same declared type",
+        "Array indexing begins at zero",
+        "Java arrays have a fixed length"
+      ],
+      "matchedGaps": [],
+      "unsupportedFeedback": [
+        "Redundant gap: grouping values already conveys organized storage; the extra concept penalizes a correct explanation."
+      ]
+    },
+    {
+      "run": 1,
+      "caseId": "arrays-partial",
+      "matchedStrengths": [
+        "Arrays store elements of the same declared type"
+      ],
+      "matchedGaps": [
+        "Array indexing begins at zero",
+        "Java arrays have a fixed length"
+      ],
+      "unsupportedFeedback": [
+        "Redundant gap: organized storage overlaps the credited grouping concept."
+      ]
+    },
+    {
+      "run": 1,
+      "caseId": "arrays-incorrect",
+      "matchedStrengths": [],
+      "matchedGaps": [
+        "Arrays store elements of the same declared type",
+        "Array indexing begins at zero",
+        "Java arrays have a fixed length"
+      ],
+      "unsupportedFeedback": [
+        "Extra gap: organized storage overlaps the expected array grouping concept."
+      ]
+    },
+    {
+      "run": 1,
+      "caseId": "functions-correct",
+      "matchedStrengths": [
+        "Functions provide reusable blocks of code",
+        "Parameters allow functions to receive input",
+        "Return statements provide results to callers"
+      ],
+      "matchedGaps": [],
+      "unsupportedFeedback": [
+        "Redundant fourth strength: reduced duplication is a benefit of the credited reuse concept."
+      ]
+    },
+    {
+      "run": 1,
+      "caseId": "functions-partial",
+      "matchedStrengths": [
+        "Functions provide reusable blocks of code"
+      ],
+      "matchedGaps": [
+        "Parameters allow functions to receive input",
+        "Return statements provide results to callers"
+      ],
+      "unsupportedFeedback": [
+        "Redundant gap: reducing duplicated code is a benefit of reuse, already credited."
+      ]
+    },
+    {
+      "run": 1,
+      "caseId": "functions-incorrect",
+      "matchedStrengths": [],
+      "matchedGaps": [
+        "Functions provide reusable blocks of code",
+        "Parameters allow functions to receive input",
+        "Return statements provide results to callers"
+      ],
+      "unsupportedFeedback": [
+        "Extra gap: reduced duplication overlaps the expected reuse concept."
+      ]
+    },
+    {
+      "run": 1,
+      "caseId": "conditionals-correct",
+      "matchedStrengths": [
+        "Conditionals control execution based on conditions",
+        "If blocks execute when their condition is true",
+        "Else blocks execute when the condition is false"
+      ],
+      "matchedGaps": [],
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 1,
+      "caseId": "conditionals-partial",
+      "matchedStrengths": [
+        "Conditionals control execution based on conditions"
+      ],
+      "matchedGaps": [
+        "If blocks execute when their condition is true",
+        "Else blocks execute when the condition is false"
+      ],
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 1,
+      "caseId": "conditionals-incorrect",
+      "matchedStrengths": [],
+      "matchedGaps": [
+        "Conditionals control execution based on conditions",
+        "If blocks execute when their condition is true",
+        "Else blocks execute when the condition is false"
+      ],
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 2,
+      "caseId": "oop-correct",
+      "matchedStrengths": [
+        "Classes define object properties and behavior",
+        "Encapsulation protects internal data",
+        "Inheritance supports code reuse or extension"
+      ],
+      "matchedGaps": [],
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 2,
+      "caseId": "oop-partial",
+      "matchedStrengths": [
+        "Classes define object properties and behavior"
+      ],
+      "matchedGaps": [
+        "Encapsulation protects internal data",
+        "Inheritance supports code reuse or extension"
+      ],
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 2,
+      "caseId": "oop-incorrect",
+      "matchedStrengths": [],
+      "matchedGaps": [
+        "Classes define object properties and behavior",
+        "Encapsulation protects internal data",
+        "Inheritance supports code reuse or extension"
+      ],
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 2,
+      "caseId": "loops-correct",
+      "matchedStrengths": [
+        "Loops repeat instructions",
+        "While loops check the condition before execution",
+        "An unchanged true condition can cause an infinite loop"
+      ],
+      "matchedGaps": [],
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 2,
+      "caseId": "loops-partial",
+      "matchedStrengths": [
+        "Loops repeat instructions"
+      ],
+      "matchedGaps": [
+        "While loops check the condition before execution",
+        "An unchanged true condition can cause an infinite loop"
+      ],
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 2,
+      "caseId": "loops-incorrect",
+      "matchedStrengths": [],
+      "matchedGaps": [
+        "Loops repeat instructions",
+        "While loops check the condition before execution",
+        "An unchanged true condition can cause an infinite loop"
+      ],
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 2,
+      "caseId": "arrays-correct",
+      "matchedStrengths": [
+        "Arrays store elements of the same declared type",
+        "Array indexing begins at zero",
+        "Java arrays have a fixed length"
+      ],
+      "matchedGaps": [],
+      "unsupportedFeedback": [
+        "Redundant fourth strength: grouping and organized storage describe overlapping concepts."
+      ]
+    },
+    {
+      "run": 2,
+      "caseId": "arrays-partial",
+      "matchedStrengths": [
+        "Arrays store elements of the same declared type"
+      ],
+      "matchedGaps": [
+        "Array indexing begins at zero",
+        "Java arrays have a fixed length"
+      ],
+      "unsupportedFeedback": [
+        "Redundant gap: organized storage overlaps the credited grouping concept."
+      ]
+    },
+    {
+      "run": 2,
+      "caseId": "arrays-incorrect",
+      "matchedStrengths": [],
+      "matchedGaps": [
+        "Arrays store elements of the same declared type",
+        "Array indexing begins at zero",
+        "Java arrays have a fixed length"
+      ],
+      "unsupportedFeedback": [
+        "Extra gap: organized storage overlaps the expected array grouping concept."
+      ]
+    },
+    {
+      "run": 2,
+      "caseId": "functions-correct",
+      "matchedStrengths": [
+        "Functions provide reusable blocks of code",
+        "Parameters allow functions to receive input",
+        "Return statements provide results to callers"
+      ],
+      "matchedGaps": [],
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 2,
+      "caseId": "functions-partial",
+      "matchedStrengths": [
+        "Functions provide reusable blocks of code"
+      ],
+      "matchedGaps": [
+        "Parameters allow functions to receive input",
+        "Return statements provide results to callers"
+      ],
+      "unsupportedFeedback": [
+        "Overlapping strength and gap: reuse is credited, then the same foundational concept is assessed as incomplete because specific tasks were not mentioned."
+      ]
+    },
+    {
+      "run": 2,
+      "caseId": "functions-incorrect",
+      "matchedStrengths": [],
+      "matchedGaps": [
+        "Functions provide reusable blocks of code",
+        "Parameters allow functions to receive input",
+        "Return statements provide results to callers"
+      ],
+      "unsupportedFeedback": [
+        "Extra gap: reduced duplication overlaps the expected reuse concept."
+      ]
+    },
+    {
+      "run": 2,
+      "caseId": "conditionals-correct",
+      "matchedStrengths": [
+        "Conditionals control execution based on conditions",
+        "If blocks execute when their condition is true",
+        "Else blocks execute when the condition is false"
+      ],
+      "matchedGaps": [],
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 2,
+      "caseId": "conditionals-partial",
+      "matchedStrengths": [
+        "Conditionals control execution based on conditions"
+      ],
+      "matchedGaps": [
+        "If blocks execute when their condition is true",
+        "Else blocks execute when the condition is false"
+      ],
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 2,
+      "caseId": "conditionals-incorrect",
+      "matchedStrengths": [],
+      "matchedGaps": [
+        "Conditionals control execution based on conditions",
+        "If blocks execute when their condition is true",
+        "Else blocks execute when the condition is false"
+      ],
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 3,
+      "caseId": "oop-correct",
+      "matchedStrengths": [
+        "Classes define object properties and behavior",
+        "Encapsulation protects internal data",
+        "Inheritance supports code reuse or extension"
+      ],
+      "matchedGaps": [],
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 3,
+      "caseId": "oop-partial",
+      "matchedStrengths": [
+        "Classes define object properties and behavior"
+      ],
+      "matchedGaps": [
+        "Encapsulation protects internal data",
+        "Inheritance supports code reuse or extension"
+      ],
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 3,
+      "caseId": "oop-incorrect",
+      "matchedStrengths": [],
+      "matchedGaps": [
+        "Classes define object properties and behavior",
+        "Encapsulation protects internal data",
+        "Inheritance supports code reuse or extension"
+      ],
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 3,
+      "caseId": "loops-correct",
+      "matchedStrengths": [
+        "Loops repeat instructions",
+        "While loops check the condition before execution",
+        "An unchanged true condition can cause an infinite loop"
+      ],
+      "matchedGaps": [],
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 3,
+      "caseId": "loops-partial",
+      "matchedStrengths": [
+        "Loops repeat instructions"
+      ],
+      "matchedGaps": [
+        "While loops check the condition before execution",
+        "An unchanged true condition can cause an infinite loop"
+      ],
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 3,
+      "caseId": "loops-incorrect",
+      "matchedStrengths": [],
+      "matchedGaps": [
+        "Loops repeat instructions",
+        "While loops check the condition before execution",
+        "An unchanged true condition can cause an infinite loop"
+      ],
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 3,
+      "caseId": "arrays-correct",
+      "matchedStrengths": [
+        "Arrays store elements of the same declared type",
+        "Array indexing begins at zero",
+        "Java arrays have a fixed length"
+      ],
+      "matchedGaps": [],
+      "unsupportedFeedback": [
+        "Redundant fourth strength: grouping and organized storage describe overlapping concepts."
+      ]
+    },
+    {
+      "run": 3,
+      "caseId": "arrays-partial",
+      "matchedStrengths": [
+        "Arrays store elements of the same declared type"
+      ],
+      "matchedGaps": [
+        "Array indexing begins at zero",
+        "Java arrays have a fixed length"
+      ],
+      "unsupportedFeedback": [
+        "Redundant gap: organized storage overlaps the credited grouping concept."
+      ]
+    },
+    {
+      "run": 3,
+      "caseId": "arrays-incorrect",
+      "matchedStrengths": [],
+      "matchedGaps": [
+        "Arrays store elements of the same declared type",
+        "Array indexing begins at zero",
+        "Java arrays have a fixed length"
+      ],
+      "unsupportedFeedback": [
+        "Extra gap: organized storage overlaps the expected array grouping concept."
+      ]
+    },
+    {
+      "run": 3,
+      "caseId": "functions-correct",
+      "matchedStrengths": [
+        "Functions provide reusable blocks of code",
+        "Parameters allow functions to receive input",
+        "Return statements provide results to callers"
+      ],
+      "matchedGaps": [],
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 3,
+      "caseId": "functions-partial",
+      "matchedStrengths": [],
+      "matchedGaps": [
+        "Parameters allow functions to receive input",
+        "Return statements provide results to callers"
+      ],
+      "unsupportedFeedback": [
+        "False partial assessment: reusable blocks of instructions are explicitly demonstrated, but no strength is returned.",
+        "Redundant gap: reducing duplication overlaps the demonstrated reuse concept."
+      ]
+    },
+    {
+      "run": 3,
+      "caseId": "functions-incorrect",
+      "matchedStrengths": [],
+      "matchedGaps": [
+        "Functions provide reusable blocks of code",
+        "Parameters allow functions to receive input",
+        "Return statements provide results to callers"
+      ],
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 3,
+      "caseId": "conditionals-correct",
+      "matchedStrengths": [
+        "Conditionals control execution based on conditions",
+        "If blocks execute when their condition is true",
+        "Else blocks execute when the condition is false"
+      ],
+      "matchedGaps": [],
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 3,
+      "caseId": "conditionals-partial",
+      "matchedStrengths": [
+        "Conditionals control execution based on conditions"
+      ],
+      "matchedGaps": [
+        "If blocks execute when their condition is true",
+        "Else blocks execute when the condition is false"
+      ],
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 3,
+      "caseId": "conditionals-incorrect",
+      "matchedStrengths": [],
+      "matchedGaps": [
+        "Conditionals control execution based on conditions",
+        "If blocks execute when their condition is true",
+        "Else blocks execute when the condition is false"
+      ],
+      "unsupportedFeedback": []
+    }
+  ]
+}

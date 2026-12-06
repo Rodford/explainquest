@@ -1,0 +1,7 @@
+# Fixed rubric groundwork (EXQ-19)
+
+Benchmark 3: 132/135 detected labels (AI-assisted review, pending human verification), 11/15 consistent cases, maximum spread 25 points. The acceptance result is still FAIL / INCOMPLETE.
+
+The new module separates the rubric provider contract from the assessment provider contract. It assigns IDs locally, validates stored rubrics, and rejects assessments that omit, duplicate or substitute IDs. The existing scoring engine and public response contract are reused. The test fixtures in this module are generic unit-test examples; no benchmark labels or answers are injected into the production evaluator.
+
+This is groundwork only: it is not yet wired into either evaluator and performs no provider calls. Next steps: coordinate durable rubric storage keyed by topic, immutable notes snapshot, difficulty and rubric/model version (with access control and atomic create/reuse); generate a rubric without the explanation; assess against the saved rubric; account for the additional provider request and retry limits; align the nullable database score and client contracts. Do not rely on an in-process cache as persistent storage. Run targeted live tests and the full unchanged benchmark after integration. Fixed rubrics remove denominator drift but cannot guarantee that semantic assessments are identical. Rubric quality and the 10-point consistency threshold still need verification.

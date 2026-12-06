@@ -1,4 +1,4 @@
-﻿import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 vi.mock('server-only', () => ({}));
 
@@ -35,114 +35,74 @@ const hooks = {
 };
 
 const feedback = {
-  strengths: ['Understands repetition'],
-  gaps: ['Explain termination conditions'],
-  summary: 'Good basic understanding.',
-  followUpQuestion: 'When does a loop stop?',
-  matchScore: 80,
-  needsMoreContext: false,
+  concepts: [
+    {concept: 'Repetition', status: 'correct', feedback: 'Understands repetition'},
+    {concept: 'Termination', status: 'missing', feedback: 'Explain termination conditions'},
+  ],
+  summary: 'Good basic understanding.', followUpQuestion: 'When does a loop stop?',
+  needsMoreContext: false, contextIssue: null,
 };
-
 function providerResponse(data: object) {
-  return new Response(JSON.stringify({
-    status: 'completed',
-    output: [{
-      content: [{
-        type: 'output_text',
-        text: JSON.stringify(data),
-      }],
-    }],
-  }));
+  return new Response(JSON.stringify({status: 'completed', output: [{content: [{type: 'output_text', text: JSON.stringify(data)}]}]}));
 }
-
-describe('EXQ-83 and EXQ-84 backend integration', () => {
-  beforeEach(() => {
-    vi.resetAllMocks();
-  });
-
-  it('handles missing notes without calling OpenAI', async () => {
-    const result = await evaluate(
-      input,
-      { ...context, notes: '' },
-      hooks
-    );
-
-    expect(result.needsMoreContext).toBe(true);
-    expect(result.matchScore).toBe(0);
+beforeEach(() => { vi.resetAllMocks(); });
+describe('Production evaluator integration', () => {
+  it.each(['', 'A loop repeats.'])('handles sparse or missing notes without OpenAI: %s', async (notes) => {
+    const result = await evaluate(input, {...context, notes}, hooks);
+    expect(result.needsMoreContext).toBe(true); expect(result.matchScore).toBeNull();
     expect(providerRequest).not.toHaveBeenCalled();
   });
-
-  it('handles sparse notes without calling OpenAI', async () => {
-    const result = await evaluate(
-      input,
-      { ...context, notes: 'A loop repeats.' },
-      hooks
-    );
-
-    expect(result.needsMoreContext).toBe(true);
-    expect(providerRequest).not.toHaveBeenCalled();
-  });
-
-  it('uses the detailed rubric and preserves retry hooks', async () => {
-    vi.mocked(providerRequest).mockResolvedValue(
-      providerResponse(feedback)
-    );
-
+  it('sends the correct input and preserves retry hooks', async () => {
+    vi.mocked(providerRequest).mockResolvedValue(providerResponse(feedback));
     const result = await evaluate(input, context, hooks);
-
-    expect(result.matchScore).toBe(80);
-
-    const [, request, passedHooks] =
-      vi.mocked(providerRequest).mock.calls[0]!;
-
+    expect(result.matchScore).toBe(50);
+    const [url, request, passedHooks] = vi.mocked(providerRequest).mock.calls[0]!;
+    expect(url).toBe('https://api.openai.com/v1/responses');
     const body = JSON.parse(request.body as string);
-
-    expect(body.instructions).toContain('Conceptual accuracy: 40 points');
-    expect(body.store).toBe(false);
-    expect(body.text.format.strict).toBe(true);
+    expect(JSON.parse(body.input)).toEqual({topic: context.topic, referenceNotes: context.notes, priorExplanation: context.priorExplanation, explanation: input.explanation, difficulty: input.difficulty});
+    expect(body.instructions).toContain('Accept accurate paraphrases');
+    expect(body.instructions).toContain('Give each expected concept equal weight.');
+    expect(body.store).toBe(false); expect(body.temperature).toBe(0); expect(body.text.format.strict).toBe(true);
+    expect(body.text.format.schema.properties).toHaveProperty('concepts');
+    expect(body.text.format.schema.properties).not.toHaveProperty('matchScore');
     expect(passedHooks).toBe(hooks);
   });
-
-  it('normalizes conflicting context to an unassessed score', async () => {
-    vi.mocked(providerRequest).mockResolvedValue(
-      providerResponse({
-        ...feedback,
-        matchScore: 90,
-        needsMoreContext: true,
-      })
-    );
-
-    const result = await evaluate(input, context, hooks);
-
-    expect(result.needsMoreContext).toBe(true);
-    expect(result.matchScore).toBe(0);
+  it('accepts a null score for insufficient context', async () => {
+    vi.mocked(providerRequest).mockResolvedValue(providerResponse({...feedback, needsMoreContext: true, contextIssue: 'Notes conflict.', concepts: []}));
+    const result = await evaluate(input, context, hooks); expect(result.matchScore).toBeNull(); expect(result.needsMoreContext).toBe(true);
   });
-
-  it('provides nonempty strengths and gaps', async () => {
-    vi.mocked(providerRequest).mockResolvedValue(
-      providerResponse({
-        ...feedback,
-        strengths: [],
-        gaps: [],
-      })
-    );
-
+  it.each(['correct', 'incorrect'])('preserves empty feedback arrays for %s concepts', async (status) => {
+    vi.mocked(providerRequest).mockResolvedValue(providerResponse({...feedback, concepts: [{...feedback.concepts[0], status}]}));
     const result = await evaluate(input, context, hooks);
-
-    expect(result.strengths.length).toBeGreaterThan(0);
-    expect(result.gaps.length).toBeGreaterThan(0);
+    expect(status === 'correct' ? result.gaps : result.strengths).toEqual([]);
+    expect(result.matchScore).toBe(status === 'correct' ? 100 : 0);
   });
-
-  it('rejects invalid evaluation scores', async () => {
-    vi.mocked(providerRequest).mockResolvedValue(
-      providerResponse({
-        ...feedback,
-        matchScore: 101,
-      })
-    );
-
-    await expect(
-      evaluate(input, context, hooks)
-    ).rejects.toThrow();
+  it.each([undefined, 'invalid', [], [{concept: 'A', status: 'unknown', feedback: 'A'}], [{concept: 'A', status: 'correct'}]].map(concepts => ({concepts})))('rejects invalid concepts: $concepts', async ({concepts}) => {
+    vi.mocked(providerRequest).mockResolvedValue(providerResponse({...feedback, concepts}));
+    await expect(evaluate(input, context, hooks)).rejects.toThrow();
+  });
+  it.each([0, 50, 100, -1, 101, '80', null])('rejects unexpected provider score %s', async (matchScore) => {
+    vi.mocked(providerRequest).mockResolvedValue(providerResponse({...feedback, matchScore}));
+    await expect(evaluate(input, context, hooks)).rejects.toThrow();
+  });
+  it('rejects malformed JSON', async () => {
+    vi.mocked(providerRequest).mockResolvedValue(new Response(JSON.stringify({status: 'completed', output: [{content: [{type: 'output_text', text: 'invalid JSON'}]}]})));
+    await expect(evaluate(input, context, hooks)).rejects.toThrow();
+  });
+  it('handles provider failure', async () => {
+    vi.mocked(providerRequest).mockResolvedValue(new Response('Unavailable', {status:503}));
+    await expect(evaluate(input, context, hooks)).rejects.toThrow('Evaluation provider unavailable');
+  });
+  it('rejects incomplete provider responses', async () => {
+    vi.mocked(providerRequest).mockResolvedValue(new Response(JSON.stringify({status:'incomplete'})));
+    await expect(evaluate(input, context, hooks)).rejects.toThrow('Incomplete evaluation');
+  });
+  it('rejects insufficient context with assessed concepts', async () => {
+    vi.mocked(providerRequest).mockResolvedValue(providerResponse({...feedback, needsMoreContext: true, contextIssue: 'Notes conflict.'}));
+    await expect(evaluate(input, context, hooks)).rejects.toThrow();
+  });
+  it('rejects insufficient context with no clarification', async () => {
+    vi.mocked(providerRequest).mockResolvedValue(providerResponse({...feedback, needsMoreContext: true, concepts: []}));
+    await expect(evaluate(input, context, hooks)).rejects.toThrow();
   });
 });
