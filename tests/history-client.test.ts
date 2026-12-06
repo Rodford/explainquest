@@ -92,6 +92,17 @@ describe("fetchAttemptDetail", () => {
     expect(res.ok && res.attempt.evaluation).toBeNull();
   });
 
+  it("preserves a null score when context was insufficient", async () => {
+    const res = await fetchAttemptDetail("a1", jsonFetch(200, {
+      ...raw,
+      evaluation: { ...raw.evaluation, match_score: null, needs_more_context: true },
+    }));
+    expect(res.ok).toBe(true);
+    if (!res.ok) return;
+    expect(res.attempt.evaluation?.matchScore).toBeNull();
+    expect(res.attempt.evaluation?.needsMoreContext).toBe(true);
+  });
+
   it("maps 404 to notFound", async () => {
     const res = await fetchAttemptDetail("missing", jsonFetch(404, { error: "Attempt not found." }));
     expect(res).toMatchObject({ ok: false, kind: "notFound" });

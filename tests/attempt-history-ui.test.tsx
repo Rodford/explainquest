@@ -80,7 +80,7 @@ describe("AttemptHistory", () => {
 
   it("shows a context request and no score for a needs-more-context attempt", async () => {
     const loadHistory = async (): Promise<HistoryResult> => ({ ok: true, nextOffset: null, items: [oneItem] });
-    const nmc = { ...scored, matchScore: 0, needsMoreContext: true, summary: "Need more notes.", followUpQuestion: "Add more notes." };
+    const nmc = { ...scored, matchScore: null, needsMoreContext: true, summary: "Need more notes.", followUpQuestion: "Add more notes." };
     const loadAttempt = async (): Promise<AttemptResult> => ({ ok: true, attempt: { ...oneItem, explanation: "Short.", evaluation: nmc } });
     renderHistory(loadHistory, loadAttempt);
     fireEvent.click(await screen.findByRole("button"));

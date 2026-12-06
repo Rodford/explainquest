@@ -41,7 +41,7 @@ type RawEvaluation =
       gaps?: string[];
       feedback_text?: string;
       follow_up_question?: string;
-      match_score?: number;
+      match_score?: number | null;
       needs_more_context?: boolean;
     }
   | null
@@ -57,7 +57,7 @@ function toEvaluation(raw: RawEvaluation): Evaluation | null {
     gaps: raw.gaps ?? [],
     summary: raw.feedback_text ?? "",
     followUpQuestion: raw.follow_up_question ?? "",
-    matchScore: raw.match_score ?? 0,
+    matchScore: raw.match_score ?? null,
     needsMoreContext: Boolean(raw.needs_more_context),
   };
 }
@@ -180,7 +180,7 @@ export function makeMockHistory(scenario: HistoryScenario, delayMs = 500) {
     gaps: ["There are not enough reference notes to assess understanding."],
     summary: "More reference notes are needed before an accurate evaluation can be completed.",
     followUpQuestion: "Can you add more detailed reference notes about this topic?",
-    matchScore: 0,
+    matchScore: null,
     needsMoreContext: true,
   };
 
