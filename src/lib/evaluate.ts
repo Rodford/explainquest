@@ -1,3 +1,4 @@
+
 import { zodTextFormat } from "openai/helpers/zod";
 import { getOpenAIClient, OPENAI_MODEL } from "./openai";
 import { EVALUATION_PROMPT } from "./evaluation-prompt";
@@ -30,7 +31,7 @@ export async function evaluateExplanation(
       gaps: [
         "There are not enough reference notes to assess understanding.",
       ],
-      matchScore: 0,
+      matchScore: null,
       summary:
         "More reference notes are needed before an accurate evaluation can be completed. The score has not been assessed.",
       followUpQuestion:
@@ -43,10 +44,14 @@ export async function evaluateExplanation(
   const client = getOpenAIClient();
 
   // Request structured educational feedback.
-  const response = await client.responses.parse({
-    model: OPENAI_MODEL,
+const response = await client.responses.parse({
+  model: OPENAI_MODEL,
+  temperature: 0,
     instructions: EVALUATION_PROMPT,
-    input: JSON.stringify(validatedInput),
+    input: JSON.stringify({
+      ...validatedInput,
+      difficulty: validatedInput.difficulty ?? "beginner",
+    }),
     store: false,
     max_output_tokens: 1500,
     text: {
@@ -61,15 +66,9 @@ export async function evaluateExplanation(
     throw new Error("No valid evaluation was returned.");
   }
 
-const evaluation = response.output_parsed;
-
-return EvaluationResultSchema.parse({
-  ...evaluation,
-  strengths: evaluation.strengths.length > 0
-    ? evaluation.strengths
-    : ["No significant strengths identified yet."],
-  gaps: evaluation.gaps.length > 0
-    ? evaluation.gaps
-    : ["No significant gaps identified."],
-});
+  // Validate the result without inventing feedback
+  // or silently changing invalid scores.
+  return EvaluationResultSchema.parse(
+    response.output_parsed
+  );
 }

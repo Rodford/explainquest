@@ -32,7 +32,7 @@ describe("AI Evaluation Edge Cases", () => {
     });
 
     expect(result.needsMoreContext).toBe(true);
-    expect(result.matchScore).toBe(0);
+    expect(result.matchScore).toBeNull();
     expect(result.followUpQuestion).toContain("reference notes");
     expect(EvaluationResultSchema.safeParse(result).success).toBe(true);
   });
@@ -45,7 +45,7 @@ describe("AI Evaluation Edge Cases", () => {
     });
 
     expect(result.needsMoreContext).toBe(true);
-    expect(result.matchScore).toBe(0);
+    expect(result.matchScore).toBeNull();
   });
 
   it("handles whitespace-only reference notes", async () => {
@@ -78,7 +78,7 @@ describe("AI Evaluation Edge Cases", () => {
     });
 
     expect(result.needsMoreContext).toBe(true);
-    expect(result.matchScore).toBe(0);
+    expect(result.matchScore).toBeNull();
 
     expect(result.strengths).toEqual([
       "An explanation was submitted for evaluation.",
@@ -174,9 +174,7 @@ describe("Structured AI Response Processing", () => {
 
     const result = await evaluateExplanation(input);
 
-    expect(result.strengths).toEqual([
-      "No significant strengths identified yet.",
-    ]);
+    expect(result.strengths).toEqual([]);
   });
 
   it("handles an empty gaps array", async () => {
@@ -188,9 +186,7 @@ describe("Structured AI Response Processing", () => {
 
     const result = await evaluateExplanation(input);
 
-    expect(result.gaps).toEqual([
-      "No significant gaps identified.",
-    ]);
+    expect(result.gaps).toEqual([]);
   });
 
   it("rejects scores greater than 100", async () => {
@@ -223,18 +219,21 @@ describe("Structured AI Response Processing", () => {
     ).rejects.toThrow("No valid evaluation was returned.");
   });
 
+
   it("preserves clarification requests", async () => {
     mockResponse({
       ...sampleResponse,
       needsMoreContext: true,
-      matchScore: 0,
+      matchScore: null,
       summary: "The reference notes require clarification.",
     });
 
     const result = await evaluateExplanation(input);
 
     expect(result.needsMoreContext).toBe(true);
+    expect(result.matchScore).toBeNull();
   });
+
 
   it("preserves feedback about contradictory explanations", async () => {
     mockResponse({

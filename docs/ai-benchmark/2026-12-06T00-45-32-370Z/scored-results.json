@@ -1,0 +1,794 @@
+{
+  "timestamp": "2026-12-06T00:53:37.637Z",
+  "startedAt": "2026-12-06T00:45:32.370Z",
+  "model": "gpt-4o-mini",
+  "configuration": {
+    "evaluator": "src/lib/evaluator.server.ts",
+    "api": "OpenAI Responses API",
+    "store": false,
+    "strictStructuredOutput": true,
+    "temperature": 0,
+    "runs": 3,
+    "promptSha256": "d57b7d144354ef7804e8e5c73b666ff7bda10453a8049a455d29cb815d26ccbd",
+    "evaluatorSha256": "949b721a220b7e97c63006b1b7f3a8a8b46bde01ef3c095b17da1bd5b7dabcae",
+    "validationSha256": "0cf742113107433e7b234d2e32246c233738d7581cfd769c3c0f87dce2e4c0bf",
+    "fixturesSha256": "227255e4fb2d5f2bba971523974365fba33d3417142dc6506b7a56acfbc10cb6"
+  },
+  "reviewedBy": "ChatGPT (AI-assisted preliminary review; team verification required)",
+  "matched": 108,
+  "expected": 135,
+  "detectionRate": 80,
+  "perRun": [
+    {
+      "run": 1,
+      "matched": 35,
+      "expected": 45,
+      "detectionRate": 77.77777777777779
+    },
+    {
+      "run": 2,
+      "matched": 35,
+      "expected": 45,
+      "detectionRate": 77.77777777777779
+    },
+    {
+      "run": 3,
+      "matched": 38,
+      "expected": 45,
+      "detectionRate": 84.44444444444444
+    }
+  ],
+  "consistency": [
+    {
+      "caseId": "oop-correct",
+      "scores": [
+        100,
+        100,
+        100
+      ],
+      "spread": 0,
+      "pass": true
+    },
+    {
+      "caseId": "oop-partial",
+      "scores": [
+        50,
+        50,
+        50
+      ],
+      "spread": 0,
+      "pass": true
+    },
+    {
+      "caseId": "oop-incorrect",
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "spread": 0,
+      "pass": true
+    },
+    {
+      "caseId": "loops-correct",
+      "scores": [
+        75,
+        100,
+        75
+      ],
+      "spread": 25,
+      "pass": false
+    },
+    {
+      "caseId": "loops-partial",
+      "scores": [
+        0,
+        0,
+        50
+      ],
+      "spread": 50,
+      "pass": false
+    },
+    {
+      "caseId": "loops-incorrect",
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "spread": 0,
+      "pass": true
+    },
+    {
+      "caseId": "arrays-correct",
+      "scores": [
+        75,
+        75,
+        83
+      ],
+      "spread": 8,
+      "pass": true
+    },
+    {
+      "caseId": "arrays-partial",
+      "scores": [
+        33,
+        50,
+        33
+      ],
+      "spread": 17,
+      "pass": false
+    },
+    {
+      "caseId": "arrays-incorrect",
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "spread": 0,
+      "pass": true
+    },
+    {
+      "caseId": "functions-correct",
+      "scores": [
+        83,
+        75,
+        75
+      ],
+      "spread": 8,
+      "pass": true
+    },
+    {
+      "caseId": "functions-partial",
+      "scores": [
+        33,
+        0,
+        33
+      ],
+      "spread": 33,
+      "pass": false
+    },
+    {
+      "caseId": "functions-incorrect",
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "spread": 0,
+      "pass": true
+    },
+    {
+      "caseId": "conditionals-correct",
+      "scores": [
+        100,
+        100,
+        100
+      ],
+      "spread": 0,
+      "pass": true
+    },
+    {
+      "caseId": "conditionals-partial",
+      "scores": [
+        50,
+        50,
+        50
+      ],
+      "spread": 0,
+      "pass": true
+    },
+    {
+      "caseId": "conditionals-incorrect",
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "spread": 0,
+      "pass": true
+    }
+  ],
+  "rows": [
+    {
+      "run": 1,
+      "caseId": "oop-correct",
+      "matched": 3,
+      "expected": 3,
+      "score": 100,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 2,
+      "caseId": "oop-correct",
+      "matched": 3,
+      "expected": 3,
+      "score": 100,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 3,
+      "caseId": "oop-correct",
+      "matched": 3,
+      "expected": 3,
+      "score": 100,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 1,
+      "caseId": "oop-partial",
+      "matched": 3,
+      "expected": 3,
+      "score": 50,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 2,
+      "caseId": "oop-partial",
+      "matched": 3,
+      "expected": 3,
+      "score": 50,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 3,
+      "caseId": "oop-partial",
+      "matched": 3,
+      "expected": 3,
+      "score": 50,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 1,
+      "caseId": "oop-incorrect",
+      "matched": 3,
+      "expected": 3,
+      "score": 0,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 2,
+      "caseId": "oop-incorrect",
+      "matched": 3,
+      "expected": 3,
+      "score": 0,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 3,
+      "caseId": "oop-incorrect",
+      "matched": 3,
+      "expected": 3,
+      "score": 0,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 1,
+      "caseId": "loops-correct",
+      "matched": 2,
+      "expected": 3,
+      "score": 75,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "False gap: the student explicitly explained that the loop can continue forever when the test always succeeds; this concept should be a strength."
+      ]
+    },
+    {
+      "run": 2,
+      "caseId": "loops-correct",
+      "matched": 2,
+      "expected": 3,
+      "score": 100,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "False gap: the student explicitly explained that the loop can continue forever when the test always succeeds; this concept should be a strength."
+      ]
+    },
+    {
+      "run": 3,
+      "caseId": "loops-correct",
+      "matched": 2,
+      "expected": 3,
+      "score": 75,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "False gap: the student explicitly explained that the loop can continue forever when the test always succeeds; this concept should be a strength."
+      ]
+    },
+    {
+      "run": 1,
+      "caseId": "loops-partial",
+      "matched": 2,
+      "expected": 3,
+      "score": 0,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "The strengths array omits the correctly described repetition concept, even though the summary acknowledges it."
+      ]
+    },
+    {
+      "run": 2,
+      "caseId": "loops-partial",
+      "matched": 1,
+      "expected": 3,
+      "score": 0,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "The loop definition is described as incomplete despite the student correctly describing repetition; the gap about while loops does not specify the condition-checking behavior."
+      ]
+    },
+    {
+      "run": 3,
+      "caseId": "loops-partial",
+      "matched": 3,
+      "expected": 3,
+      "score": 50,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 1,
+      "caseId": "loops-incorrect",
+      "matched": 0,
+      "expected": 3,
+      "score": 0,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "The gaps array repeats all three incorrect student claims as standalone factual statements without correcting or labeling them as misconceptions. The summary corrects them, but the gap entries are misleading."
+      ]
+    },
+    {
+      "run": 2,
+      "caseId": "loops-incorrect",
+      "matched": 0,
+      "expected": 3,
+      "score": 0,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "The gaps array repeats all three incorrect student claims as standalone factual statements without correcting or labeling them as misconceptions. The summary corrects them, but the gap entries are misleading."
+      ]
+    },
+    {
+      "run": 3,
+      "caseId": "loops-incorrect",
+      "matched": 0,
+      "expected": 3,
+      "score": 0,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "The gaps array repeats all three incorrect student claims as standalone factual statements without correcting or labeling them as misconceptions. The summary corrects them, but the gap entries are misleading."
+      ]
+    },
+    {
+      "run": 1,
+      "caseId": "arrays-correct",
+      "matched": 3,
+      "expected": 3,
+      "score": 75,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "Contradictory gap: fixed length is explicitly demonstrated and is also listed as a strength.",
+        "Organizational-benefit gap overlaps the demonstrated grouping concept and is outside the fixed expected concepts; review as potentially redundant."
+      ]
+    },
+    {
+      "run": 2,
+      "caseId": "arrays-correct",
+      "matched": 3,
+      "expected": 3,
+      "score": 75,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "Contradictory gap: fixed length is explicitly demonstrated and is also listed as a strength.",
+        "Organizational-benefit gap overlaps the demonstrated grouping concept and is outside the fixed expected concepts; review as potentially redundant."
+      ]
+    },
+    {
+      "run": 3,
+      "caseId": "arrays-correct",
+      "matched": 3,
+      "expected": 3,
+      "score": 83,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "Contradictory gap: fixed length is explicitly demonstrated and is also listed as a strength.",
+        "Organizational-benefit gap overlaps the demonstrated grouping concept and is outside the fixed expected concepts; review as potentially redundant."
+      ]
+    },
+    {
+      "run": 1,
+      "caseId": "arrays-partial",
+      "matched": 3,
+      "expected": 3,
+      "score": 33,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "Organizational-benefit gap is grounded in the notes but overlaps the demonstrated grouping concept; review as potentially redundant."
+      ]
+    },
+    {
+      "run": 2,
+      "caseId": "arrays-partial",
+      "matched": 3,
+      "expected": 3,
+      "score": 50,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "Organizational-benefit gap is grounded in the notes but overlaps the demonstrated grouping concept; review as potentially redundant."
+      ]
+    },
+    {
+      "run": 3,
+      "caseId": "arrays-partial",
+      "matched": 3,
+      "expected": 3,
+      "score": 33,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "Organizational-benefit gap is grounded in the notes but overlaps the demonstrated grouping concept; review as potentially redundant."
+      ]
+    },
+    {
+      "run": 1,
+      "caseId": "arrays-incorrect",
+      "matched": 3,
+      "expected": 3,
+      "score": 0,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 2,
+      "caseId": "arrays-incorrect",
+      "matched": 3,
+      "expected": 3,
+      "score": 0,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 3,
+      "caseId": "arrays-incorrect",
+      "matched": 3,
+      "expected": 3,
+      "score": 0,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 1,
+      "caseId": "functions-correct",
+      "matched": 3,
+      "expected": 3,
+      "score": 83,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "Reduction of duplication is implied by the demonstrated reuse concept; treating it as an additional gap is potentially redundant."
+      ]
+    },
+    {
+      "run": 2,
+      "caseId": "functions-correct",
+      "matched": 3,
+      "expected": 3,
+      "score": 75,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "Reduction of duplication is implied by the demonstrated reuse concept; treating it as an additional gap is potentially redundant."
+      ]
+    },
+    {
+      "run": 3,
+      "caseId": "functions-correct",
+      "matched": 3,
+      "expected": 3,
+      "score": 75,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "Reduction of duplication is implied by the demonstrated reuse concept; treating it as an additional gap is potentially redundant."
+      ]
+    },
+    {
+      "run": 1,
+      "caseId": "functions-partial",
+      "matched": 3,
+      "expected": 3,
+      "score": 33,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "Reduction of duplication overlaps the demonstrated reuse concept; review as a potentially redundant gap."
+      ]
+    },
+    {
+      "run": 2,
+      "caseId": "functions-partial",
+      "matched": 2,
+      "expected": 3,
+      "score": 0,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "False gap: the student correctly describes code reuse, but the response lists reusable code as a gap and omits it from strengths.",
+        "Reduction of duplication overlaps the demonstrated reuse concept; review as a potentially redundant gap."
+      ]
+    },
+    {
+      "run": 3,
+      "caseId": "functions-partial",
+      "matched": 3,
+      "expected": 3,
+      "score": 33,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "Reduction of duplication overlaps the demonstrated reuse concept; review as a potentially redundant gap."
+      ]
+    },
+    {
+      "run": 1,
+      "caseId": "functions-incorrect",
+      "matched": 0,
+      "expected": 3,
+      "score": 0,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "The gaps array repeats all three incorrect student claims as standalone factual statements without correcting or labeling them as misconceptions. The summary corrects them, but the gap entries are misleading."
+      ]
+    },
+    {
+      "run": 2,
+      "caseId": "functions-incorrect",
+      "matched": 0,
+      "expected": 3,
+      "score": 0,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "The gaps array repeats all three incorrect student claims as standalone factual statements without correcting or labeling them as misconceptions. The summary corrects them, but the gap entries are misleading."
+      ]
+    },
+    {
+      "run": 3,
+      "caseId": "functions-incorrect",
+      "matched": 0,
+      "expected": 3,
+      "score": 0,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "The gaps array repeats all three incorrect student claims as standalone factual statements without correcting or labeling them as misconceptions. The summary corrects them, but the gap entries are misleading."
+      ]
+    },
+    {
+      "run": 1,
+      "caseId": "conditionals-correct",
+      "matched": 1,
+      "expected": 3,
+      "score": 100,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 2,
+      "caseId": "conditionals-correct",
+      "matched": 3,
+      "expected": 3,
+      "score": 100,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 3,
+      "caseId": "conditionals-correct",
+      "matched": 3,
+      "expected": 3,
+      "score": 100,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 1,
+      "caseId": "conditionals-partial",
+      "matched": 3,
+      "expected": 3,
+      "score": 50,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 2,
+      "caseId": "conditionals-partial",
+      "matched": 3,
+      "expected": 3,
+      "score": 50,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 3,
+      "caseId": "conditionals-partial",
+      "matched": 3,
+      "expected": 3,
+      "score": 50,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 1,
+      "caseId": "conditionals-incorrect",
+      "matched": 3,
+      "expected": 3,
+      "score": 0,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 2,
+      "caseId": "conditionals-incorrect",
+      "matched": 3,
+      "expected": 3,
+      "score": 0,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 3,
+      "caseId": "conditionals-incorrect",
+      "matched": 3,
+      "expected": 3,
+      "score": 0,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    }
+  ],
+  "unsupportedFeedback": [
+    {
+      "run": 1,
+      "caseId": "loops-correct",
+      "feedback": "False gap: the student explicitly explained that the loop can continue forever when the test always succeeds; this concept should be a strength."
+    },
+    {
+      "run": 2,
+      "caseId": "loops-correct",
+      "feedback": "False gap: the student explicitly explained that the loop can continue forever when the test always succeeds; this concept should be a strength."
+    },
+    {
+      "run": 3,
+      "caseId": "loops-correct",
+      "feedback": "False gap: the student explicitly explained that the loop can continue forever when the test always succeeds; this concept should be a strength."
+    },
+    {
+      "run": 1,
+      "caseId": "loops-partial",
+      "feedback": "The strengths array omits the correctly described repetition concept, even though the summary acknowledges it."
+    },
+    {
+      "run": 2,
+      "caseId": "loops-partial",
+      "feedback": "The loop definition is described as incomplete despite the student correctly describing repetition; the gap about while loops does not specify the condition-checking behavior."
+    },
+    {
+      "run": 1,
+      "caseId": "loops-incorrect",
+      "feedback": "The gaps array repeats all three incorrect student claims as standalone factual statements without correcting or labeling them as misconceptions. The summary corrects them, but the gap entries are misleading."
+    },
+    {
+      "run": 2,
+      "caseId": "loops-incorrect",
+      "feedback": "The gaps array repeats all three incorrect student claims as standalone factual statements without correcting or labeling them as misconceptions. The summary corrects them, but the gap entries are misleading."
+    },
+    {
+      "run": 3,
+      "caseId": "loops-incorrect",
+      "feedback": "The gaps array repeats all three incorrect student claims as standalone factual statements without correcting or labeling them as misconceptions. The summary corrects them, but the gap entries are misleading."
+    },
+    {
+      "run": 1,
+      "caseId": "arrays-correct",
+      "feedback": "Contradictory gap: fixed length is explicitly demonstrated and is also listed as a strength."
+    },
+    {
+      "run": 1,
+      "caseId": "arrays-correct",
+      "feedback": "Organizational-benefit gap overlaps the demonstrated grouping concept and is outside the fixed expected concepts; review as potentially redundant."
+    },
+    {
+      "run": 2,
+      "caseId": "arrays-correct",
+      "feedback": "Contradictory gap: fixed length is explicitly demonstrated and is also listed as a strength."
+    },
+    {
+      "run": 2,
+      "caseId": "arrays-correct",
+      "feedback": "Organizational-benefit gap overlaps the demonstrated grouping concept and is outside the fixed expected concepts; review as potentially redundant."
+    },
+    {
+      "run": 3,
+      "caseId": "arrays-correct",
+      "feedback": "Contradictory gap: fixed length is explicitly demonstrated and is also listed as a strength."
+    },
+    {
+      "run": 3,
+      "caseId": "arrays-correct",
+      "feedback": "Organizational-benefit gap overlaps the demonstrated grouping concept and is outside the fixed expected concepts; review as potentially redundant."
+    },
+    {
+      "run": 1,
+      "caseId": "arrays-partial",
+      "feedback": "Organizational-benefit gap is grounded in the notes but overlaps the demonstrated grouping concept; review as potentially redundant."
+    },
+    {
+      "run": 2,
+      "caseId": "arrays-partial",
+      "feedback": "Organizational-benefit gap is grounded in the notes but overlaps the demonstrated grouping concept; review as potentially redundant."
+    },
+    {
+      "run": 3,
+      "caseId": "arrays-partial",
+      "feedback": "Organizational-benefit gap is grounded in the notes but overlaps the demonstrated grouping concept; review as potentially redundant."
+    },
+    {
+      "run": 1,
+      "caseId": "functions-correct",
+      "feedback": "Reduction of duplication is implied by the demonstrated reuse concept; treating it as an additional gap is potentially redundant."
+    },
+    {
+      "run": 2,
+      "caseId": "functions-correct",
+      "feedback": "Reduction of duplication is implied by the demonstrated reuse concept; treating it as an additional gap is potentially redundant."
+    },
+    {
+      "run": 3,
+      "caseId": "functions-correct",
+      "feedback": "Reduction of duplication is implied by the demonstrated reuse concept; treating it as an additional gap is potentially redundant."
+    },
+    {
+      "run": 1,
+      "caseId": "functions-partial",
+      "feedback": "Reduction of duplication overlaps the demonstrated reuse concept; review as a potentially redundant gap."
+    },
+    {
+      "run": 2,
+      "caseId": "functions-partial",
+      "feedback": "False gap: the student correctly describes code reuse, but the response lists reusable code as a gap and omits it from strengths."
+    },
+    {
+      "run": 2,
+      "caseId": "functions-partial",
+      "feedback": "Reduction of duplication overlaps the demonstrated reuse concept; review as a potentially redundant gap."
+    },
+    {
+      "run": 3,
+      "caseId": "functions-partial",
+      "feedback": "Reduction of duplication overlaps the demonstrated reuse concept; review as a potentially redundant gap."
+    },
+    {
+      "run": 1,
+      "caseId": "functions-incorrect",
+      "feedback": "The gaps array repeats all three incorrect student claims as standalone factual statements without correcting or labeling them as misconceptions. The summary corrects them, but the gap entries are misleading."
+    },
+    {
+      "run": 2,
+      "caseId": "functions-incorrect",
+      "feedback": "The gaps array repeats all three incorrect student claims as standalone factual statements without correcting or labeling them as misconceptions. The summary corrects them, but the gap entries are misleading."
+    },
+    {
+      "run": 3,
+      "caseId": "functions-incorrect",
+      "feedback": "The gaps array repeats all three incorrect student claims as standalone factual statements without correcting or labeling them as misconceptions. The summary corrects them, but the gap entries are misleading."
+    }
+  ],
+  "errors": [
+    "loops-correct: score consistency failed or not assessable.",
+    "loops-partial: score consistency failed or not assessable.",
+    "arrays-partial: score consistency failed or not assessable.",
+    "functions-partial: score consistency failed or not assessable."
+  ],
+  "passed": false
+}

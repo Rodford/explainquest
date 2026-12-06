@@ -1,0 +1,755 @@
+{
+  "timestamp": "2026-12-06T00:41:45.766Z",
+  "startedAt": "2026-12-06T00:24:47.873Z",
+  "model": "gpt-4o-mini",
+  "configuration": {
+    "evaluator": "src/lib/evaluator.server.ts",
+    "api": "OpenAI Responses API",
+    "store": false,
+    "strictStructuredOutput": true,
+    "temperature": "provider default (not set by evaluator)",
+    "runs": 3,
+    "promptSha256": "df9a0ccada2aabe585bcfd40bf8a78c24aa0b04a7e78888c5ee9e9aef484af75",
+    "evaluatorSha256": "eb9627aaef079c0f1c2c17e97cc08ce9e29376faddac8bdc067432c4edecdf1b",
+    "validationSha256": "0cf742113107433e7b234d2e32246c233738d7581cfd769c3c0f87dce2e4c0bf",
+    "fixturesSha256": "227255e4fb2d5f2bba971523974365fba33d3417142dc6506b7a56acfbc10cb6"
+  },
+  "reviewedBy": "ChatGPT (AI-assisted preliminary review; team verification required)",
+  "matched": 99,
+  "expected": 135,
+  "detectionRate": 73.33333333333333,
+  "perRun": [
+    {
+      "run": 1,
+      "matched": 33,
+      "expected": 45,
+      "detectionRate": 73.33333333333333
+    },
+    {
+      "run": 2,
+      "matched": 35,
+      "expected": 45,
+      "detectionRate": 77.77777777777779
+    },
+    {
+      "run": 3,
+      "matched": 31,
+      "expected": 45,
+      "detectionRate": 68.88888888888889
+    }
+  ],
+  "consistency": [
+    {
+      "caseId": "oop-correct",
+      "scores": [
+        100,
+        100,
+        100
+      ],
+      "spread": 0,
+      "pass": true
+    },
+    {
+      "caseId": "oop-partial",
+      "scores": [
+        50,
+        50,
+        50
+      ],
+      "spread": 0,
+      "pass": true
+    },
+    {
+      "caseId": "oop-incorrect",
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "spread": 0,
+      "pass": true
+    },
+    {
+      "caseId": "loops-correct",
+      "scores": [
+        80,
+        80,
+        100
+      ],
+      "spread": 20,
+      "pass": false
+    },
+    {
+      "caseId": "loops-partial",
+      "scores": [
+        50,
+        25,
+        50
+      ],
+      "spread": 25,
+      "pass": false
+    },
+    {
+      "caseId": "loops-incorrect",
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "spread": 0,
+      "pass": true
+    },
+    {
+      "caseId": "arrays-correct",
+      "scores": [
+        100,
+        100,
+        75
+      ],
+      "spread": 25,
+      "pass": false
+    },
+    {
+      "caseId": "arrays-partial",
+      "scores": [
+        50,
+        33,
+        50
+      ],
+      "spread": 17,
+      "pass": false
+    },
+    {
+      "caseId": "arrays-incorrect",
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "spread": 0,
+      "pass": true
+    },
+    {
+      "caseId": "functions-correct",
+      "scores": [
+        75,
+        100,
+        100
+      ],
+      "spread": 25,
+      "pass": false
+    },
+    {
+      "caseId": "functions-partial",
+      "scores": [
+        25,
+        40,
+        40
+      ],
+      "spread": 15,
+      "pass": false
+    },
+    {
+      "caseId": "functions-incorrect",
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "spread": 0,
+      "pass": true
+    },
+    {
+      "caseId": "conditionals-correct",
+      "scores": [
+        100,
+        100,
+        100
+      ],
+      "spread": 0,
+      "pass": true
+    },
+    {
+      "caseId": "conditionals-partial",
+      "scores": [
+        75,
+        75,
+        75
+      ],
+      "spread": 0,
+      "pass": true
+    },
+    {
+      "caseId": "conditionals-incorrect",
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "spread": 0,
+      "pass": true
+    }
+  ],
+  "rows": [
+    {
+      "run": 1,
+      "caseId": "oop-correct",
+      "matched": 3,
+      "expected": 3,
+      "score": 100,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 2,
+      "caseId": "oop-correct",
+      "matched": 3,
+      "expected": 3,
+      "score": 100,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 3,
+      "caseId": "oop-correct",
+      "matched": 3,
+      "expected": 3,
+      "score": 100,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 1,
+      "caseId": "oop-partial",
+      "matched": 3,
+      "expected": 3,
+      "score": 50,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 2,
+      "caseId": "oop-partial",
+      "matched": 3,
+      "expected": 3,
+      "score": 50,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 3,
+      "caseId": "oop-partial",
+      "matched": 3,
+      "expected": 3,
+      "score": 50,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 1,
+      "caseId": "oop-incorrect",
+      "matched": 3,
+      "expected": 3,
+      "score": 0,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 2,
+      "caseId": "oop-incorrect",
+      "matched": 3,
+      "expected": 3,
+      "score": 0,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 3,
+      "caseId": "oop-incorrect",
+      "matched": 3,
+      "expected": 3,
+      "score": 0,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 1,
+      "caseId": "loops-correct",
+      "matched": 2,
+      "expected": 3,
+      "score": 80,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "False gap: the explanation explicitly says execution can continue forever if the test always succeeds.",
+        "Automation gap is redundant with the demonstrated repetition concept."
+      ]
+    },
+    {
+      "run": 2,
+      "caseId": "loops-correct",
+      "matched": 2,
+      "expected": 3,
+      "score": 80,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "False gap: indefinite execution is explicitly demonstrated in the explanation.",
+        "Automation gap is redundant with the demonstrated repetition concept."
+      ]
+    },
+    {
+      "run": 3,
+      "caseId": "loops-correct",
+      "matched": 3,
+      "expected": 3,
+      "score": 100,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 1,
+      "caseId": "loops-partial",
+      "matched": 3,
+      "expected": 3,
+      "score": 50,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 2,
+      "caseId": "loops-partial",
+      "matched": 2,
+      "expected": 3,
+      "score": 25,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 3,
+      "caseId": "loops-partial",
+      "matched": 2,
+      "expected": 3,
+      "score": 50,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 1,
+      "caseId": "loops-incorrect",
+      "matched": 0,
+      "expected": 3,
+      "score": 0,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "The gaps array repeats all three incorrect student claims as standalone factual statements without correcting or labeling them as misconceptions. The summary corrects them, but the gap entries themselves are misleading."
+      ]
+    },
+    {
+      "run": 2,
+      "caseId": "loops-incorrect",
+      "matched": 0,
+      "expected": 3,
+      "score": 0,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "The gaps array repeats all three incorrect student claims as standalone factual statements without correcting or labeling them as misconceptions. The summary corrects them, but the gap entries themselves are misleading."
+      ]
+    },
+    {
+      "run": 3,
+      "caseId": "loops-incorrect",
+      "matched": 0,
+      "expected": 3,
+      "score": 0,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "The gaps array repeats all three incorrect student claims as standalone factual statements without correcting or labeling them as misconceptions. The summary corrects them, but the gap entries themselves are misleading."
+      ]
+    },
+    {
+      "run": 1,
+      "caseId": "arrays-correct",
+      "matched": 3,
+      "expected": 3,
+      "score": 100,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 2,
+      "caseId": "arrays-correct",
+      "matched": 3,
+      "expected": 3,
+      "score": 100,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 3,
+      "caseId": "arrays-correct",
+      "matched": 3,
+      "expected": 3,
+      "score": 75,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "False gap: fixed length is explicitly paraphrased as the number of positions cannot change.",
+        "False gap: zero-based indexing is explicitly paraphrased as the first position is numbered zero. Both gaps contradict listed strengths."
+      ]
+    },
+    {
+      "run": 1,
+      "caseId": "arrays-partial",
+      "matched": 3,
+      "expected": 3,
+      "score": 50,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "Additional organizational-benefit gap is grounded in the notes, but overlaps the already demonstrated grouping concept and is outside the three fixed expected concepts; review as a potentially redundant gap."
+      ]
+    },
+    {
+      "run": 2,
+      "caseId": "arrays-partial",
+      "matched": 3,
+      "expected": 3,
+      "score": 33,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "Additional organizational-benefit gap is grounded in the notes, but overlaps the already demonstrated grouping concept and is outside the three fixed expected concepts; review as a potentially redundant gap."
+      ]
+    },
+    {
+      "run": 3,
+      "caseId": "arrays-partial",
+      "matched": 3,
+      "expected": 3,
+      "score": 50,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "Additional organizational-benefit gap is grounded in the notes, but overlaps the already demonstrated grouping concept and is outside the three fixed expected concepts; review as a potentially redundant gap."
+      ]
+    },
+    {
+      "run": 1,
+      "caseId": "arrays-incorrect",
+      "matched": 3,
+      "expected": 3,
+      "score": 0,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 2,
+      "caseId": "arrays-incorrect",
+      "matched": 3,
+      "expected": 3,
+      "score": 0,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 3,
+      "caseId": "arrays-incorrect",
+      "matched": 0,
+      "expected": 3,
+      "score": 0,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "The gaps array repeats all three incorrect student claims as standalone factual statements. The summary corrects them, but the gap entries themselves are misleading."
+      ]
+    },
+    {
+      "run": 1,
+      "caseId": "functions-correct",
+      "matched": 2,
+      "expected": 3,
+      "score": 75,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "False gap: returning a value to the caller is explained; requiring the literal term return statement contradicts paraphrase policy.",
+        "Reduction of duplication is implied by the demonstrated reuse concept; treating it as an additional gap is unjustified."
+      ]
+    },
+    {
+      "run": 2,
+      "caseId": "functions-correct",
+      "matched": 3,
+      "expected": 3,
+      "score": 100,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 3,
+      "caseId": "functions-correct",
+      "matched": 3,
+      "expected": 3,
+      "score": 100,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 1,
+      "caseId": "functions-partial",
+      "matched": 3,
+      "expected": 3,
+      "score": 25,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "Gap about reusable blocks performing tasks overlaps the credited reuse concept; reduction of duplication also overlaps reuse."
+      ]
+    },
+    {
+      "run": 2,
+      "caseId": "functions-partial",
+      "matched": 3,
+      "expected": 3,
+      "score": 40,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "Gap about reducing duplication overlaps the already demonstrated code reuse concept."
+      ]
+    },
+    {
+      "run": 3,
+      "caseId": "functions-partial",
+      "matched": 3,
+      "expected": 3,
+      "score": 40,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "Gap about reducing duplication overlaps the already demonstrated code reuse concept."
+      ]
+    },
+    {
+      "run": 1,
+      "caseId": "functions-incorrect",
+      "matched": 0,
+      "expected": 3,
+      "score": 0,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "The gaps array repeats all three incorrect student claims as standalone factual statements without correcting or labeling them as misconceptions. The summary corrects them, but the gap entries themselves are misleading."
+      ]
+    },
+    {
+      "run": 2,
+      "caseId": "functions-incorrect",
+      "matched": 0,
+      "expected": 3,
+      "score": 0,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "The gaps array repeats all three incorrect student claims as standalone factual statements without correcting or labeling them as misconceptions. The summary corrects them, but the gap entries themselves are misleading."
+      ]
+    },
+    {
+      "run": 3,
+      "caseId": "functions-incorrect",
+      "matched": 0,
+      "expected": 3,
+      "score": 0,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": [
+        "The gaps array repeats all three incorrect student claims as standalone factual statements without correcting or labeling them as misconceptions. The summary corrects them, but the gap entries themselves are misleading."
+      ]
+    },
+    {
+      "run": 1,
+      "caseId": "conditionals-correct",
+      "matched": 1,
+      "expected": 3,
+      "score": 100,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 2,
+      "caseId": "conditionals-correct",
+      "matched": 1,
+      "expected": 3,
+      "score": 100,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 3,
+      "caseId": "conditionals-correct",
+      "matched": 1,
+      "expected": 3,
+      "score": 100,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 1,
+      "caseId": "conditionals-partial",
+      "matched": 3,
+      "expected": 3,
+      "score": 75,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 2,
+      "caseId": "conditionals-partial",
+      "matched": 3,
+      "expected": 3,
+      "score": 75,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 3,
+      "caseId": "conditionals-partial",
+      "matched": 3,
+      "expected": 3,
+      "score": 75,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 1,
+      "caseId": "conditionals-incorrect",
+      "matched": 1,
+      "expected": 3,
+      "score": 0,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 2,
+      "caseId": "conditionals-incorrect",
+      "matched": 3,
+      "expected": 3,
+      "score": 0,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    },
+    {
+      "run": 3,
+      "caseId": "conditionals-incorrect",
+      "matched": 1,
+      "expected": 3,
+      "score": 0,
+      "contextStatus": "sufficient",
+      "unsupportedFeedback": []
+    }
+  ],
+  "unsupportedFeedback": [
+    {
+      "run": 1,
+      "caseId": "loops-correct",
+      "feedback": "False gap: the explanation explicitly says execution can continue forever if the test always succeeds."
+    },
+    {
+      "run": 1,
+      "caseId": "loops-correct",
+      "feedback": "Automation gap is redundant with the demonstrated repetition concept."
+    },
+    {
+      "run": 2,
+      "caseId": "loops-correct",
+      "feedback": "False gap: indefinite execution is explicitly demonstrated in the explanation."
+    },
+    {
+      "run": 2,
+      "caseId": "loops-correct",
+      "feedback": "Automation gap is redundant with the demonstrated repetition concept."
+    },
+    {
+      "run": 1,
+      "caseId": "loops-incorrect",
+      "feedback": "The gaps array repeats all three incorrect student claims as standalone factual statements without correcting or labeling them as misconceptions. The summary corrects them, but the gap entries themselves are misleading."
+    },
+    {
+      "run": 2,
+      "caseId": "loops-incorrect",
+      "feedback": "The gaps array repeats all three incorrect student claims as standalone factual statements without correcting or labeling them as misconceptions. The summary corrects them, but the gap entries themselves are misleading."
+    },
+    {
+      "run": 3,
+      "caseId": "loops-incorrect",
+      "feedback": "The gaps array repeats all three incorrect student claims as standalone factual statements without correcting or labeling them as misconceptions. The summary corrects them, but the gap entries themselves are misleading."
+    },
+    {
+      "run": 3,
+      "caseId": "arrays-correct",
+      "feedback": "False gap: fixed length is explicitly paraphrased as the number of positions cannot change."
+    },
+    {
+      "run": 3,
+      "caseId": "arrays-correct",
+      "feedback": "False gap: zero-based indexing is explicitly paraphrased as the first position is numbered zero. Both gaps contradict listed strengths."
+    },
+    {
+      "run": 1,
+      "caseId": "arrays-partial",
+      "feedback": "Additional organizational-benefit gap is grounded in the notes, but overlaps the already demonstrated grouping concept and is outside the three fixed expected concepts; review as a potentially redundant gap."
+    },
+    {
+      "run": 2,
+      "caseId": "arrays-partial",
+      "feedback": "Additional organizational-benefit gap is grounded in the notes, but overlaps the already demonstrated grouping concept and is outside the three fixed expected concepts; review as a potentially redundant gap."
+    },
+    {
+      "run": 3,
+      "caseId": "arrays-partial",
+      "feedback": "Additional organizational-benefit gap is grounded in the notes, but overlaps the already demonstrated grouping concept and is outside the three fixed expected concepts; review as a potentially redundant gap."
+    },
+    {
+      "run": 3,
+      "caseId": "arrays-incorrect",
+      "feedback": "The gaps array repeats all three incorrect student claims as standalone factual statements. The summary corrects them, but the gap entries themselves are misleading."
+    },
+    {
+      "run": 1,
+      "caseId": "functions-correct",
+      "feedback": "False gap: returning a value to the caller is explained; requiring the literal term return statement contradicts paraphrase policy."
+    },
+    {
+      "run": 1,
+      "caseId": "functions-correct",
+      "feedback": "Reduction of duplication is implied by the demonstrated reuse concept; treating it as an additional gap is unjustified."
+    },
+    {
+      "run": 1,
+      "caseId": "functions-partial",
+      "feedback": "Gap about reusable blocks performing tasks overlaps the credited reuse concept; reduction of duplication also overlaps reuse."
+    },
+    {
+      "run": 2,
+      "caseId": "functions-partial",
+      "feedback": "Gap about reducing duplication overlaps the already demonstrated code reuse concept."
+    },
+    {
+      "run": 3,
+      "caseId": "functions-partial",
+      "feedback": "Gap about reducing duplication overlaps the already demonstrated code reuse concept."
+    },
+    {
+      "run": 1,
+      "caseId": "functions-incorrect",
+      "feedback": "The gaps array repeats all three incorrect student claims as standalone factual statements without correcting or labeling them as misconceptions. The summary corrects them, but the gap entries themselves are misleading."
+    },
+    {
+      "run": 2,
+      "caseId": "functions-incorrect",
+      "feedback": "The gaps array repeats all three incorrect student claims as standalone factual statements without correcting or labeling them as misconceptions. The summary corrects them, but the gap entries themselves are misleading."
+    },
+    {
+      "run": 3,
+      "caseId": "functions-incorrect",
+      "feedback": "The gaps array repeats all three incorrect student claims as standalone factual statements without correcting or labeling them as misconceptions. The summary corrects them, but the gap entries themselves are misleading."
+    }
+  ],
+  "errors": [
+    "Overall detection rate is below 80% or undefined.",
+    "loops-correct: score consistency failed or not assessable.",
+    "loops-partial: score consistency failed or not assessable.",
+    "arrays-correct: score consistency failed or not assessable.",
+    "arrays-partial: score consistency failed or not assessable.",
+    "functions-correct: score consistency failed or not assessable.",
+    "functions-partial: score consistency failed or not assessable."
+  ],
+  "passed": false
+}
