@@ -574,3 +574,82 @@ h1 {
   gap: 12px;
   margin-top: 24px;
 }
+
+
+/* ============================================================
+   Attempt history (EXQ-21)
+   ============================================================ */
+
+.history-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+@media (min-width: 820px) {
+  .history-layout { grid-template-columns: 280px 1fr; }
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.history-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 12px 14px;
+  color: #f8fafc;
+}
+.history-item:hover { border-color: #7c3aed; }
+.history-item.selected { border-color: #7c3aed; background: #273449; }
+
+.history-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.history-item-title {
+  font-size: 14px;
+  font-weight: bold;
+}
+.history-time {
+  display: block;
+  color: #94a3b8;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.history-status {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: bold;
+  border-radius: 999px;
+  padding: 2px 8px;
+  background: rgba(148, 163, 184, 0.15);
+  color: #cbd5e1;
+}
+.history-status.completed { background: rgba(74, 222, 128, 0.15); color: #4ade80; }
+.history-status.processing { background: rgba(251, 191, 36, 0.15); color: #fbbf24; }
+.history-status.failed { background: rgba(248, 113, 113, 0.15); color: #f87171; }
+
+.history-empty,
+.history-detail-empty {
+  color: #94a3b8;
+}
+
+.attempt-explanation {
+  white-space: pre-wrap;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 14px;
+  color: #f8fafc;
+  line-height: 1.5;
+}
