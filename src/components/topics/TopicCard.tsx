@@ -1,5 +1,6 @@
 "use client";
 
+import ScreenLinks from "@/components/ScreenLinks";
 import type { Topic } from "@/lib/types";
 
 // A single topic tile.
@@ -11,6 +12,7 @@ export default function TopicCard({ topic }: { topic: Topic }) {
         {topic.hasActiveQuest && <span className="topic-quest-badge">Active quest</span>}
       </div>
       {topic.referenceNotes && <p className="topic-card-notes">{topic.referenceNotes}</p>}
+      <ScreenLinks topicId={topic.id} />
     </div>
   );
 }

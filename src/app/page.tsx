@@ -1,6 +1,9 @@
+import ScreenLinks from "@/components/ScreenLinks";
+
 export default function Home() {
   return (
     <main className="container">
+      <ScreenLinks />
       <h1>ExplainQuest</h1>
       <p>Learn it. Explain it. Master it.</p>
 

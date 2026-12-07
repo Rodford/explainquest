@@ -5,11 +5,14 @@ import { mockSubjects, mockTopics } from "@/lib/mock-data";
 import TopicCard from "@/components/topics/TopicCard";
 import NewTopicModal from "@/components/topics/NewTopicModal";
 
+import ScreenLinks from "@/components/ScreenLinks";
+
 export default function TopicsPage() {
   const [modalOpen, setModalOpen] = useState(false);
 
   return (
     <div className="container topics-page">
+      <ScreenLinks />
       <div className="topics-header">
         <h1>My Subjects</h1>
         <button type="button" className="btn-primary" onClick={() => setModalOpen(true)}>

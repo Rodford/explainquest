@@ -17,6 +17,7 @@
 //     ? { ok: false, error: "Could not save notes. Please try again." }
 //     : { ok: true, notes: { topicId, content } };
 
+import { mockTopics } from "./mock-data";
 import { MAX_NOTES_LENGTH } from "./notes-contract";
 import type { LoadResult, SaveResult } from "./notes-contract";
 
@@ -28,6 +29,7 @@ type StoredTopic = { ownerId: string; content: string };
 // An owned topic with notes, an owned topic with none, and one owned by someone
 // else to exercise the ownership rejection RLS will enforce for real.
 const seed: Record<string, StoredTopic> = {
+  ...Object.fromEntries(mockTopics.map(t => [t.id, { ownerId: "user-1", content: t.referenceNotes }])),
   t1: { ownerId: "user-1", content: "# Loops\n\nA loop runs a block of code more than once." },
   t2: { ownerId: "user-1", content: "" },
   t9: { ownerId: "user-2", content: "Another student's private notes" },
@@ -42,7 +44,7 @@ function getState(): Record<string, StoredTopic> {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (raw) {
       try {
-        state = JSON.parse(raw) as Record<string, StoredTopic>;
+        state = { ...structuredClone(seed), ...JSON.parse(raw) } as Record<string, StoredTopic>;
         return state;
       } catch {
         // fall through to seed
