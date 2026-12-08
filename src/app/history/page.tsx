@@ -1,6 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import ScreenLinks from "@/components/ScreenLinks";
+import { mockTopics } from "@/lib/mock-data";
 import AttemptHistory from "@/components/history/AttemptHistory";
 import { makeMockHistory, type HistoryScenario } from "@/lib/history-client";
 
@@ -13,16 +16,22 @@ const SCENARIOS: { id: HistoryScenario; label: string }[] = [
   { id: "readFailure", label: "History read failure" },
 ];
 
-export default function HistoryPage() {
+function HistoryPageContent() {
+  const params = useSearchParams();
+  const requestedTopic = params.get("topic") ?? "t1";
   const [scenario, setScenario] = useState<HistoryScenario>("twoAttempts");
-  const mock = makeMockHistory(scenario);
+  const topic = mockTopics.find(t => t.id === requestedTopic);
+  const mock = makeMockHistory(requestedTopic === "t1" ? scenario : "empty");
+  if (!topic) return <div className="container"><ScreenLinks /><p>Topic not found. Choose a topic from Topics.</p></div>;
 
   return (
     <div>
       <div className="explain-demo-bar">
+        <ScreenLinks topicId={topic.id} />
+        <p>Sample history only. Loops has example attempts; other topics have none. Demo submissions are not added here.</p>
         <label>
           Demo scenario:
-          <select value={scenario} onChange={(e) => setScenario(e.target.value as HistoryScenario)}>
+          <select disabled={topic.id !== "t1"} value={scenario} onChange={(e) => setScenario(e.target.value as HistoryScenario)}>
             {SCENARIOS.map((s) => (
               <option key={s.id} value={s.id}>
                 {s.label}
@@ -33,12 +42,15 @@ export default function HistoryPage() {
       </div>
 
       <AttemptHistory
-        key={scenario}
-        topicId="t1"
-        topicTitle="Loops"
+        key={`${scenario}:${topic.id}`}
+        topicId={topic.id}
+        topicTitle={topic.title}
         loadHistory={mock.loadHistory}
         loadAttempt={mock.loadAttempt}
       />
     </div>
   );
+}
+export default function HistoryPage() {
+  return <Suspense fallback={<p>Loading screen...</p>}><HistoryPageContent /></Suspense>;
 }
