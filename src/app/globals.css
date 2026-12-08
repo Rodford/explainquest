@@ -653,3 +653,62 @@ h1 {
   color: #f8fafc;
   line-height: 1.5;
 }
+
+
+/* ============================================================
+   PDF import (EXQ-40 integration)
+   ============================================================ */
+
+.pdf-import h2 {
+  margin: 0 0 4px;
+  font-size: 20px;
+  color: #f8fafc;
+}
+
+.pdf-dropzone {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pdf-choose {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+.pdf-choose input {
+  display: none;
+}
+
+.pdf-filename {
+  font-size: 14px;
+}
+
+.pdf-preview {
+  margin-top: 20px;
+}
+
+.pdf-preview textarea {
+  width: 100%;
+  min-height: 240px;
+  padding: 12px;
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  resize: vertical;
+}
+.pdf-preview textarea:focus {
+  outline: none;
+  border-color: #7c3aed;
+}
+
+.pdf-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
