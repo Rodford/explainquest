@@ -6,7 +6,9 @@ export default function ScreenLinks({ topicId }: { topicId?: string }) {
     <Link href="/">Home</Link>{' · '}
     <Link href="/topics">Topics</Link>{' · '}
     <Link href={`/notes${query}`}>Notes</Link>{' · '}
+    <Link href="/import">Import</Link>{' · '}
     <Link href={`/explain${query}`}>Explain</Link>{' · '}
-    <Link href={`/history${query}`}>History</Link>
+    <Link href={`/history${query}`}>History</Link>{' · '}
+    <Link href="/account">Account</Link>
   </nav>;
 }

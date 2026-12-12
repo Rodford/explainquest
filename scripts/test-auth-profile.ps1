@@ -6,8 +6,18 @@ $previous = @{}
 foreach ($name in $names) { $previous[$name] = [Environment]::GetEnvironmentVariable($name, 'Process') }
 Push-Location $repoRoot
 try {
+    $savedPreference = $ErrorActionPreference
+try {
+    $ErrorActionPreference = 'Continue'
     $statusText = & '.\node_modules\.bin\supabase.cmd' status -o json 2>$null
-    if ($LASTEXITCODE -ne 0) { throw 'Start the local Supabase stack before running this check.' }
+    $statusExitCode = $LASTEXITCODE
+} finally {
+    $ErrorActionPreference = $savedPreference
+}
+
+if ($statusExitCode -ne 0) {
+    throw 'Start the local Supabase stack before running this check.'
+}
     $localStatus = ($statusText -join "`n") | ConvertFrom-Json
     if ($localStatus.API_URL -notin @('http://127.0.0.1:54321','http://localhost:54321')) {
         throw 'This runner only accepts the local ExplainQuest Supabase API.'
