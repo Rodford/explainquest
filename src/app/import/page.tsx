@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import ScreenLinks from "@/components/ScreenLinks";
 import PdfImport from "@/components/notes/PdfImport";
 import { makeMockExtract, type PdfScenario } from "@/lib/pdf-import-client";
 
@@ -19,6 +20,7 @@ export default function ImportPage() {
   return (
     <div>
       <div className="explain-demo-bar">
+        <ScreenLinks topicId="t1" />
         <label>
           Demo scenario:
           <select value={scenario} onChange={(e) => setScenario(e.target.value as PdfScenario)}>

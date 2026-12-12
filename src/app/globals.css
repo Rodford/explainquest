@@ -712,3 +712,39 @@ h1 {
   gap: 12px;
   margin-top: 16px;
 }
+
+/* ---- Auth screens (EXQ-105) ---- */
+.auth-form { max-width: 420px; }
+.auth-form h1 { margin-top: 0; }
+.auth-form form { display: flex; flex-direction: column; gap: 6px; }
+.auth-form label { font-weight: 600; margin-top: 10px; }
+.auth-form input {
+  padding: 10px 12px;
+  background: #0f172a;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  font-size: 15px;
+}
+.auth-form input:focus { outline: none; border-color: #7c3aed; }
+.auth-form input[aria-invalid="true"] { border-color: #ef4444; }
+.auth-form .btn-primary { margin-top: 16px; align-self: flex-start; }
+.auth-pending {
+  margin-top: 14px;
+  padding: 10px 12px;
+  background: #064e3b;
+  color: #d1fae5;
+  border-radius: 8px;
+}
+.auth-switch { margin-top: 16px; color: #94a3b8; }
+.auth-link {
+  background: none;
+  border: none;
+  color: #a78bfa;
+  cursor: pointer;
+  padding: 0;
+  font: inherit;
+  text-decoration: underline;
+}
+.auth-link:disabled { opacity: 0.5; cursor: not-allowed; }
+.auth-account p { color: #cbd5e1; }
