@@ -1,4 +1,4 @@
-param([string]$NodePath = 'node')
+param([string]$NodePath = 'node', [ValidateSet('tests/auth-profile.local.test.ts','tests/materials.local.test.ts')][string]$TestFile = 'tests/auth-profile.local.test.ts')
 $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path $PSScriptRoot -Parent
 $names = @('EXQ_LOCAL_AUTH','EXQ_LOCAL_URL','EXQ_LOCAL_ANON_KEY','EXQ_LOCAL_SERVICE_KEY')
@@ -27,8 +27,8 @@ if ($statusExitCode -ne 0) {
     $env:EXQ_LOCAL_URL = $localStatus.API_URL
     $env:EXQ_LOCAL_ANON_KEY = $localStatus.ANON_KEY
     $env:EXQ_LOCAL_SERVICE_KEY = $localStatus.SERVICE_ROLE_KEY
-    Write-Host 'Testing local signup, profiles and identity. Only disposable test accounts are created.'
-    & $NodePath node_modules/vitest/vitest.mjs run tests/auth-profile.local.test.ts --reporter=verbose
+    Write-Host 'Testing local account or material operations. Only disposable test accounts are created.'
+    & $NodePath node_modules/vitest/vitest.mjs run $TestFile --reporter=verbose
     if ($LASTEXITCODE -ne 0) { throw 'Local account/profile verification failed. Review the test output.' }
 } finally {
     foreach ($name in $names) { [Environment]::SetEnvironmentVariable($name, $previous[$name], 'Process') }
