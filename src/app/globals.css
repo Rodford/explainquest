@@ -748,3 +748,18 @@ h1 {
 }
 .auth-link:disabled { opacity: 0.5; cursor: not-allowed; }
 .auth-account p { color: #cbd5e1; }
+
+/* ---- Review queue (EXQ-110) ---- */
+.review-queue-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.review-queue-item h2 { margin: 0 0 4px; font-size: 18px; }
+.review-queue-item p { margin: 0; }
+.review-queue-item .btn-primary {
+  text-decoration: none;
+  display: inline-block;
+  white-space: nowrap;
+}
