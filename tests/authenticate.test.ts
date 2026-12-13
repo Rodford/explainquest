@@ -1,57 +1,49 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
-
-// Test the real authenticate() guard, with supabase-js and env mocked so no
-// network or real keys are needed. This proves two EXQ-104 "Done when" rules:
-// protected requests reject missing/invalid sessions, and identity comes from
-// the validated token.
-
-const { getUser } = vi.hoisted(() => ({ getUser: vi.fn() }));
-
-vi.mock("server-only", () => ({}));
-vi.mock("@/lib/env.server", () => ({
-  env: {
-    NEXT_PUBLIC_SUPABASE_URL: "http://localhost",
-    NEXT_PUBLIC_SUPABASE_ANON_KEY: "anon-key",
-    SUPABASE_SERVICE_ROLE_KEY: "service-key",
-  },
-}));
-vi.mock("@supabase/supabase-js", () => ({
-  createClient: () => ({ auth: { getUser } }),
-}));
-
-import { authenticate } from "@/lib/supabase.server";
-
-const withAuth = (value?: string) =>
-  new Request("http://localhost/api/attempts", {
-    method: "POST",
-    headers: value ? { authorization: value } : {},
-  });
-
-beforeEach(() => {
-  getUser.mockReset();
+﻿import { beforeEach, expect, it, vi } from 'vitest';
+const mocks = vi.hoisted(() => ({ getUser: vi.fn(), createClient: vi.fn() }));
+vi.mock('server-only', () => ({}));
+vi.mock('@/lib/env.server', () => ({ env: {
+  NEXT_PUBLIC_SUPABASE_URL: 'https://example.supabase.co',
+  NEXT_PUBLIC_SUPABASE_ANON_KEY: 'public-test-key', SUPABASE_SERVICE_ROLE_KEY: 'unused-admin-key',
+} }));
+vi.mock('@supabase/supabase-js', () => ({ createClient: mocks.createClient }));
+import { authenticate } from '../src/lib/supabase.server';
+import { errorResponse } from '../src/lib/http';
+const client = { auth: { getUser: mocks.getUser } };
+const request = (authorization?: string) => new Request('http://localhost/api?user_id=attacker', {
+  method: 'POST', headers: authorization ? { authorization } : {},
+  body: JSON.stringify({ userId: 'attacker', user_id: 'attacker' }),
 });
-
-describe("authenticate()", () => {
-  it("rejects a request with no Authorization header (401) and never calls Supabase", async () => {
-    await expect(authenticate(withAuth())).rejects.toMatchObject({ status: 401 });
-    expect(getUser).not.toHaveBeenCalled();
+beforeEach(() => {
+  vi.resetAllMocks(); mocks.createClient.mockReturnValue(client);
+  mocks.getUser.mockResolvedValue({ data: { user: { id: 'verified-student' } }, error: null });
+});
+it.each([undefined, '', 'Basic abc', 'Bearer ', 'Bearer one two'])('rejects malformed credentials (%s) before contacting Auth', async header => {
+  await expect(authenticate(request(header))).rejects.toMatchObject({ status: 401 });
+  expect(mocks.createClient).not.toHaveBeenCalled();
+});
+it('uses the verified identity and a student-scoped client, ignoring submitted IDs', async () => {
+  const result = await authenticate(request('bearer valid-token'));
+  expect(result).toEqual({ userId: 'verified-student', client });
+  expect(mocks.getUser).toHaveBeenCalledWith('valid-token');
+  expect(mocks.createClient).toHaveBeenCalledWith('https://example.supabase.co', 'public-test-key', {
+    auth: { persistSession: false, autoRefreshToken: false }, global: { headers: { Authorization: 'Bearer valid-token' } },
   });
-
-  it("rejects a non-Bearer Authorization header (401)", async () => {
-    await expect(authenticate(withAuth("Basic abc123"))).rejects.toMatchObject({ status: 401 });
-    expect(getUser).not.toHaveBeenCalled();
-  });
-
-  it("rejects an invalid or expired token (401)", async () => {
-    getUser.mockResolvedValue({ data: { user: null }, error: { message: "bad jwt" } });
-    await expect(authenticate(withAuth("Bearer expired-token"))).rejects.toMatchObject({ status: 401 });
-    expect(getUser).toHaveBeenCalledWith("expired-token");
-  });
-
-  it("returns the userId from the validated token on success", async () => {
-    getUser.mockResolvedValue({ data: { user: { id: "user-123" } }, error: null });
-    const result = await authenticate(withAuth("Bearer good-token"));
-    expect(result.userId).toBe("user-123");
-    expect(getUser).toHaveBeenCalledWith("good-token");
-  });
+});
+it.each(['invalid token', 'expired token'])('rejects %s without returning an identity', async message => {
+  mocks.getUser.mockResolvedValue({ data: { user: null }, error: { status: 401, message } });
+  await expect(authenticate(request('Bearer bad-token'))).rejects.toMatchObject({ status: 401, message: 'Your session is invalid or expired.' });
+});
+it.each([null, { id: '' }, { id: 'guest', is_anonymous: true }])('rejects missing identity or anonymous guest (%j)', async user => {
+  mocks.getUser.mockResolvedValue({ data: { user }, error: null });
+  await expect(authenticate(request('Bearer token'))).rejects.toMatchObject({ status: 401 });
+});
+it.each(['throw', 'response'])('maps Auth outages to a safe 503 (%s)', async mode => {
+  if (mode === 'throw') mocks.getUser.mockRejectedValue(new Error('sensitive provider diagnostics'));
+  else mocks.getUser.mockResolvedValue({ data: { user: null }, error: { status: 503, message: 'sensitive provider diagnostics' } });
+  try { await authenticate(request('Bearer private-token')); throw new Error('Expected failure'); }
+  catch (error) {
+    const response = errorResponse(error);
+    expect(response.status).toBe(503);
+    expect(await response.json()).toEqual({ error: 'Sign-in verification is temporarily unavailable.' });
+  }
 });
