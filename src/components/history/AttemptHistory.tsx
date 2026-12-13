@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import EvaluationResult from "@/components/explain/EvaluationResult";
+import RetryPanel from "@/components/explain/RetryPanel";
+import RevisionEditor from "@/components/explain/RevisionEditor";
 import {
   fetchAttemptDetail,
   fetchAttemptHistory,
@@ -10,6 +12,8 @@ import {
   type HistoryItem,
   type HistoryResult,
 } from "@/lib/history-client";
+import type { RetryResult } from "@/lib/retry-client";
+import type { RevisionBody, RevisionResult } from "@/lib/revision-client";
 
 type Props = {
   topicId: string;
@@ -18,6 +22,10 @@ type Props = {
   // without a real backend. Omitted in production -> real /api/attempts reads.
   loadHistory?: (topicId: string) => Promise<HistoryResult>;
   loadAttempt?: (attemptId: string) => Promise<AttemptResult>;
+  // Injectable recovery/revision actions (EXQ-108/109). Omitted in production ->
+  // the panels call the real retry/revision routes themselves.
+  retry?: (attemptId: string, retryKey: string) => Promise<RetryResult>;
+  submitRevision?: (originalAttemptId: string, body: RevisionBody) => Promise<RevisionResult>;
   getAccessToken?: () => string | undefined;
 };
 
@@ -41,6 +49,8 @@ export default function AttemptHistory({
   topicTitle,
   loadHistory,
   loadAttempt,
+  retry,
+  submitRevision,
   getAccessToken,
 }: Props) {
   const [listState, setListState] = useState<ListState>("loading");
@@ -52,6 +62,7 @@ export default function AttemptHistory({
   const [detailState, setDetailState] = useState<DetailState>("idle");
   const [detail, setDetail] = useState<AttemptDetail | null>(null);
   const [detailError, setDetailError] = useState("");
+  const [revising, setRevising] = useState(false);
   const detailReq = useRef(0);
 
   const runLoadHistory =
@@ -66,6 +77,7 @@ export default function AttemptHistory({
     setSelectedId(null);
     setDetail(null);
     setDetailState("idle");
+    setRevising(false);
     runLoadHistory(topicId).then((res) => {
       if (!active) return;
       if (res.ok) {
@@ -88,6 +100,7 @@ export default function AttemptHistory({
     setDetailState("loading");
     setDetail(null);
     setDetailError("");
+    setRevising(false);
     const res = await runLoadAttempt(id);
     if (detailReq.current !== reqId) return;
     if (res.ok) {
@@ -162,20 +175,48 @@ export default function AttemptHistory({
           )}
 
           {detailState === "ready" && detail && (
-            <>
-              <section className="panel">
-                <h2>Your explanation</h2>
-                <div className="attempt-explanation">{detail.explanation}</div>
-              </section>
-              {detail.evaluation ? (
-                <EvaluationResult evaluation={detail.evaluation} />
-              ) : (
-                <p className="muted">
-                  This attempt doesn&apos;t have saved feedback
-                  {detail.status === "failed" ? " (its evaluation failed)." : " yet."}
-                </p>
-              )}
-            </>
+            detail.status === "failed" ? (
+              // Failed attempt: the recovery panel shows the saved explanation and
+              // a Retry action (EXQ-108).
+              <RetryPanel
+                attemptId={detail.id}
+                explanation={detail.explanation}
+                topicTitle={detail.topicTitle || topicTitle}
+                retry={retry}
+                getAccessToken={getAccessToken}
+              />
+            ) : (
+              <>
+                <section className="panel">
+                  <h2>Your explanation</h2>
+                  <div className="attempt-explanation">{detail.explanation}</div>
+                </section>
+                {detail.evaluation ? (
+                  <>
+                    <EvaluationResult evaluation={detail.evaluation} />
+                    {revising ? (
+                      // Prior feedback is already shown above, so pass null to avoid
+                      // duplicating it (EXQ-109).
+                      <RevisionEditor
+                        originalAttemptId={detail.id}
+                        topicTitle={detail.topicTitle || topicTitle}
+                        originalExplanation={detail.explanation}
+                        originalDifficulty={detail.difficulty}
+                        priorEvaluation={null}
+                        submitRevision={submitRevision}
+                        getAccessToken={getAccessToken}
+                      />
+                    ) : (
+                      <button type="button" className="btn-secondary" onClick={() => setRevising(true)}>
+                        Revise this attempt
+                      </button>
+                    )}
+                  </>
+                ) : (
+                  <p className="muted">This attempt doesn&apos;t have saved feedback yet.</p>
+                )}
+              </>
+            )
           )}
         </div>
       </div>

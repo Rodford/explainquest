@@ -6,10 +6,12 @@ import ScreenLinks from "@/components/ScreenLinks";
 import { mockTopics } from "@/lib/mock-data";
 import AttemptHistory from "@/components/history/AttemptHistory";
 import { makeMockHistory, type HistoryScenario } from "@/lib/history-client";
+import { makeMockRetry } from "@/lib/retry-client";
+import { makeMockRevision } from "@/lib/revision-client";
 
 // Demo-only. The scenario switcher drives mock reads so the UI can be built and
-// recorded before real auth is wired. Real integration = remove the loader props
-// and pass a real topic id; the component falls back to the real /api endpoints.
+// recorded before real auth is wired. Real integration = remove the loader/action
+// props and pass a real topic id; the component falls back to the real /api endpoints.
 const SCENARIOS: { id: HistoryScenario; label: string }[] = [
   { id: "twoAttempts", label: "Topic with two attempts" },
   { id: "empty", label: "Empty topic (no attempts)" },
@@ -47,6 +49,8 @@ function HistoryPageContent() {
         topicTitle={topic.title}
         loadHistory={mock.loadHistory}
         loadAttempt={mock.loadAttempt}
+        retry={makeMockRetry("success")}
+        submitRevision={makeMockRevision("success")}
       />
     </div>
   );
