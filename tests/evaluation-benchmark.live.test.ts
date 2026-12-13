@@ -95,7 +95,8 @@ reasoningEffort: env.OPENAI_MODEL === "gpt-6-luna" ? "low" : null,
             { topic: c.topic, notes: c.referenceNotes, priorExplanation: null },
             { beforeRetry: async () => {} },
           );
-          observation.result = evaluationSchema.parse(result);
+          const { persistence: _persistence, ...publicResult } = result;
+          observation.result = evaluationSchema.parse(publicResult);
         } catch (error) {
           // Record failure without copying headers, credentials, or provider payloads.
           const known = ["Evaluation provider unavailable", "Incomplete evaluation"];

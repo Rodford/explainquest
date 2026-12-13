@@ -38,8 +38,8 @@ export function submissionStore(): SubmissionStore {
       if(error) throw error;
       return data?evaluationSchema.parse({strengths:data.strengths,gaps:data.gaps,summary:data.feedback_text,followUpQuestion:data.follow_up_question,matchScore:data.match_score,needsMoreContext:data.needs_more_context}):null;
     },
-    async complete(id,evaluation,token) {
-      const {error}=await db.rpc('complete_attempt',{p_attempt_id:id,p_result:evaluation,p_model:env.OPENAI_MODEL,p_token:token});
+    async complete(id,evaluation,token,persistence) {
+      const {error}=await db.rpc('complete_attempt',{p_attempt_id:id,p_result:persistence ? {...evaluation,persistence} : evaluation,p_model:persistence?.modelIdentifier ?? env.OPENAI_MODEL,p_token:token});
       if(error) throw error;
     },
     async fail(id,token) {

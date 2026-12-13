@@ -1,3 +1,4 @@
+import type { EvaluationPersistence } from './evaluation-persistence';
 import { createHash } from 'node:crypto';
 import type { z } from 'zod';
 import {
@@ -43,8 +44,13 @@ export function createFixedRubricPipeline(repository: RubricRepository, request:
       rubric = parseFixedRubric(await repository.putIfAbsent(key, createFixedRubric(raw)));
       generated = true;
     }
+    const persistence = (criterionResults: EvaluationPersistence['criterionResults']): EvaluationPersistence => ({
+      rubricVersion: 'fixed-rubric-v1:' + key,
+      promptVersion: 'sha256:' + createHash('sha256').update(RUBRIC_PROMPT + '\n' + FIXED_ASSESSMENT_PROMPT).digest('hex'),
+      modelIdentifier: model, criterionResults,
+    });
     if (rubric.needsMoreContext) {
-      return { key, rubric, generated, evaluation: buildUnassessedRubricEvaluation(rubric) };
+      return { key, rubric, generated, evaluation: {...buildUnassessedRubricEvaluation(rubric),persistence:persistence([])} };
     }
     // The initial submission reservation covers the first provider call.
     // Charge the second call separately if this attempt generated a rubric.
@@ -55,6 +61,12 @@ export function createFixedRubricPipeline(repository: RubricRepository, request:
       input: { topic: input.topic, referenceNotes: input.notes, difficulty: input.difficulty,
         rubric: rubric.concepts, explanation: input.explanation },
     }, hooks);
-    return { key, rubric, generated, evaluation: buildFixedEvaluation(rubric, raw) };
+    const evaluation=buildFixedEvaluation(rubric, raw);
+    const assessment=fixedAssessmentProviderSchema.parse(raw);
+    const criteria=rubric.concepts.map(concept=>{
+      const item=assessment.assessments.find(item=>item.id===concept.id)!;
+      return {concept:concept.concept,status:item.status,feedback:item.feedback};
+    });
+    return { key, rubric, generated, evaluation:{...evaluation,persistence:persistence(criteria)} };
   };
 }

@@ -1,3 +1,4 @@
+import { persistenceSchema, type EvaluationPersistence } from './evaluation-persistence';
 import { HttpError } from './http';
 import { evaluationSchema, type Evaluation, type ExplanationInput } from './validation';
 export interface Attempt { id: string; status: string; token: string; }
@@ -5,12 +6,12 @@ export interface SubmissionStore {
   reserve(userId: string, input: ExplanationInput): Promise<{created: boolean; attempt: Attempt}>;
   context(id: string): Promise<{ topic: string; notes: string; priorExplanation: string | null }>;
   cached(id: string): Promise<Evaluation | null>;
-  complete(id: string, evaluation: Evaluation, token: string): Promise<void>;
+  complete(id: string, evaluation: Evaluation, token: string, persistence?: EvaluationPersistence): Promise<void>;
   fail(id: string, token: string): Promise<void>;
   charge(userId: string): Promise<void>;
   retry(userId: string, attemptId: string, retryKey: string): Promise<{created:boolean;attempt:Attempt;input:ExplanationInput}>;
 }
-export type Evaluator = (input: ExplanationInput, context: Awaited<ReturnType<SubmissionStore['context']>>, hooks: {beforeRetry:()=>Promise<void>}) => Promise<Evaluation>;
+export type Evaluator = (input: ExplanationInput, context: Awaited<ReturnType<SubmissionStore['context']>>, hooks: {beforeRetry:()=>Promise<void>}) => Promise<Evaluation & { persistence?: EvaluationPersistence }>;
 export async function submitExplanation(userId: string, input: ExplanationInput, store: SubmissionStore, evaluate: Evaluator) {
   // Only the winner of the database insert can invoke the provider. There is no in-memory lock.
   const reserved = await store.reserve(userId, input);
@@ -33,8 +34,11 @@ export async function retryEvaluation(userId:string,attemptId:string,retryKey:st
 async function runEvaluation(userId:string,input:ExplanationInput,attempt:Attempt,store:SubmissionStore,evaluate:Evaluator){
   try {
     const context = await store.context(attempt.id);
-    const evaluation = evaluationSchema.parse(await evaluate(input, context,{beforeRetry:()=>store.charge(userId)}));
-    await store.complete(attempt.id, evaluation,attempt.token);
+    const output = await evaluate(input, context,{beforeRetry:()=>store.charge(userId)});
+    const { persistence: rawPersistence, ...publicResult } = output;
+    const evaluation = evaluationSchema.parse(publicResult);
+    const persistence = rawPersistence === undefined ? undefined : persistenceSchema.parse(rawPersistence);
+    await store.complete(attempt.id, evaluation,attempt.token,persistence);
     return { attemptId: attempt.id, evaluation, cached: false };
   } catch(e) {
     await store.fail(attempt.id,attempt.token).catch(() => undefined);

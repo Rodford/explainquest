@@ -23,3 +23,11 @@ it('maps retry conflicts and inaccessible records without revealing provider err
  await expect(store.retry('owner','attempt','key')).rejects.toMatchObject({status:404});
  expect(m.rpc).toHaveBeenCalledWith('reserve_evaluation_retry',{p_user_id:'owner',p_attempt_id:'attempt',p_retry_key:'key'});
 });
+
+it('EXQ-103: forwards server metadata in the atomic completion call',async()=>{
+ m.rpc.mockResolvedValue({error:null});
+ const evaluation={strengths:[],gaps:[],summary:'Saved',followUpQuestion:'Next?',matchScore:null,needsMoreContext:true};
+ const persistence={rubricVersion:'context-v1',promptVersion:'context-prompt-v1',modelIdentifier:'local-context-guard',criterionResults:[]};
+ await submissionStore().complete('attempt',evaluation,'worker',persistence);
+ expect(m.rpc).toHaveBeenCalledWith('complete_attempt',{p_attempt_id:'attempt',p_result:{...evaluation,persistence},p_model:'local-context-guard',p_token:'worker'});
+});
