@@ -106,3 +106,15 @@ describe('Production evaluator integration', () => {
     await expect(evaluate(input, context, hooks)).rejects.toThrow();
   });
 });
+
+it('EXQ-103: production evaluator retains assessed criteria and a prompt fingerprint',async()=>{
+ vi.mocked(providerRequest).mockResolvedValue(providerResponse(feedback));
+ const output=await evaluate(input,context,hooks);
+ expect(output.persistence).toMatchObject({rubricVersion:'equal-weight-concepts-v1',modelIdentifier:'gpt-4o-mini',criterionResults:feedback.concepts});
+ expect(output.persistence?.promptVersion).toMatch(/^sha256:[a-f0-9]{64}$/);
+});
+it('EXQ-103: context guard records that no model assessed the answer',async()=>{
+ const output=await evaluate(input,{...context,notes:''},hooks);
+ expect(output.persistence).toMatchObject({modelIdentifier:'local-context-guard',criterionResults:[]});
+ expect(providerRequest).not.toHaveBeenCalled();
+});

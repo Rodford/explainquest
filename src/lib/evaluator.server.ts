@@ -1,3 +1,4 @@
+import { conceptPersistence } from './evaluation-persistence';
 import 'server-only';
 import { z } from 'zod';
 import { env } from './env.server';
@@ -19,7 +20,7 @@ export const evaluate: Evaluator = async (
     .filter(Boolean).length;
 
   if (wordCount < 30) {
-    return evaluationSchema.parse({
+    const evaluation = evaluationSchema.parse({
       strengths: [
         'An explanation was submitted for evaluation.',
       ],
@@ -33,6 +34,7 @@ export const evaluate: Evaluator = async (
         'Can you provide more detailed reference notes about this topic?',
       needsMoreContext: true,
     });
+    return {...evaluation, persistence:{rubricVersion:'sparse-context-guard-v1',promptVersion:'sparse-context-guard-v1',modelIdentifier:'local-context-guard',criterionResults:[]}};
   }
 
   // Structured OpenAI evaluation.
@@ -107,5 +109,6 @@ export const evaluate: Evaluator = async (
 
   // Reject invalid responses instead of silently
   // changing scores or inventing feedback.
-  return buildEvaluation(JSON.parse(text));
+  const raw = JSON.parse(text);
+  return {...buildEvaluation(raw), persistence:conceptPersistence(raw,env.OPENAI_MODEL)};
 };

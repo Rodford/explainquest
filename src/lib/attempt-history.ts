@@ -7,7 +7,7 @@ export const historyQuerySchema=z.strictObject({
  offset:z.coerce.number().int().min(0).max(10000).default(0),
 });
 export function checkedId(value:string){const r=attemptIdSchema.safeParse(value);if(!r.success)throw new HttpError(400,'Invalid attempt ID.');return r.data;}
-const evaluationFields='id,strengths,gaps,feedback_text,follow_up_question,match_score,needs_more_context,criterion_results,rubric_version,created_at';
+const evaluationFields='id,strengths,gaps,feedback_text,follow_up_question,match_score,needs_more_context,criterion_results,rubric_version,prompt_version,model_identifier,created_at';
 const fields='id,topic_id,explanation_text,difficulty,prior_attempt_id,topic_title_snapshot,status,created_at,updated_at';
 export async function readAttempt(client:SupabaseClient,userId:string,id:string){
  const {data,error}=await client.from('attempts').select(fields).eq('user_id',userId).eq('id',id).maybeSingle();

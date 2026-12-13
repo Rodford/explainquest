@@ -107,7 +107,7 @@ const store:SubmissionStore={
  async reserve(userId,payload){try{const r=await db.query<{r:any}>('select public.reserve_attempt($1,$2::jsonb) r',[userId,JSON.stringify(payload)]);return r.rows[0].r;}catch(e:any){dbError(e);}},
  async context(id){const r=await db.query<any>('select * from attempts where id=$1',[id]);return {topic:r.rows[0].topic_title_snapshot,notes:r.rows[0].reference_notes_snapshot,priorExplanation:r.rows[0].prior_attempt_id ? (await db.query<any>('select explanation_text from attempts where id=$1',[r.rows[0].prior_attempt_id])).rows[0].explanation_text : null};},
  async cached(id){const r=await db.query<any>('select * from evaluations where attempt_id=$1',[id]);const e=r.rows[0];return e?{strengths:e.strengths,gaps:e.gaps,summary:e.feedback_text,followUpQuestion:e.follow_up_question,matchScore:e.match_score,needsMoreContext:e.needs_more_context}:null;},
- async complete(id,e,token){await db.query('select public.complete_attempt($1,$2::jsonb,$3,$4)',[id,JSON.stringify(e),'test-provider',token]);},
+ async complete(id,e,token,persistence){await db.query('select public.complete_attempt($1,$2::jsonb,$3,$4)',[id,JSON.stringify(persistence?{...e,persistence}:e),'test-provider',token]);},
  async fail(id,token){await db.query('select public.fail_evaluation($1,$2)',[id,token]);},
  async charge(userId){try{await db.query('select public.consume_evaluation_quota($1)',[userId]);}catch(e){dbError(e);}},
  async retry(userId,id,key){try{const r=await db.query<any>('select public.reserve_evaluation_retry($1,$2,$3) r',[userId,id,key]);return r.rows[0].r;}catch(e){dbError(e);}},
@@ -372,4 +372,55 @@ it('EXQ-101: original cannot be deleted alone while linked revision exists; topi
  await db.query('delete from topics where id=$1',[tid]);
  expect((await db.query<any>('select count(*)::int n from attempts where id in ($1,$2)',[original.attemptId,revision.attemptId])).rows[0].n).toBe(0);
  expect((await db.query<any>('select count(*)::int n from evaluations where attempt_id in ($1,$2)',[original.attemptId,revision.attemptId])).rows[0].n).toBe(0);
+});
+
+// EXQ-102/103: persisted score contract, metadata, and reusable rubrics.
+it('EXQ-102: null context score completes, caches, and is not a low-score review topic',async()=>{
+ const p=input(),unassessed={...result,matchScore:null,needsMoreContext:true};
+ const evaluate=vi.fn(async()=>unassessed);
+ const first=await submitExplanation(user,p,store,evaluate);
+ const saved=await historySnapshot(first.attemptId);
+ expect(saved.attempt.status).toBe('completed');
+ expect(saved.evaluation).toMatchObject({match_score:null,needs_more_context:true});
+ expect(await submitExplanation(user,p,store,evaluate)).toEqual({...first,cached:true});
+ expect(evaluate).toHaveBeenCalledTimes(1);
+ // Restrict this view query to the owner, just as the authenticated API does.
+ await db.query("select set_config('request.jwt.claim.sub',$1,false)",[user]);
+ expect((await db.query<any>('select * from review_queue where topic_id=$1',[topic])).rows).toEqual([]);
+ await db.query("select set_config('request.jwt.claim.sub','',false)");
+});
+it.each([[true,0],[false,null],[false,-1],[false,101]])('EXQ-102: database rejects inconsistent/out-of-range context=%s score=%s atomically',async(needsMoreContext,matchScore)=>{
+ const reserved=await store.reserve(user,input());
+ await expect(store.complete(reserved.attempt.id,{...result,needsMoreContext,matchScore} as Evaluation,reserved.attempt.token)).rejects.toMatchObject({code:'23514'});
+ expect(await store.cached(reserved.attempt.id)).toBeNull();
+ expect((await historySnapshot(reserved.attempt.id)).attempt.status).toBe('processing');
+});
+it.each([0,100])('EXQ-102: legitimate numeric score %s remains supported',async matchScore=>{
+ const saved=await submitExplanation(user,input(),store,async()=>({...result,matchScore}));
+ expect((await store.cached(saved.attemptId))?.matchScore).toBe(matchScore);
+});
+it('EXQ-103: stores exact rubric criteria and versions without leaking internal metadata in submission response',async()=>{
+ const persistence={rubricVersion:'fixture-rubric-v2',promptVersion:'fixture-prompt-v3',modelIdentifier:'fixture-model',criterionResults:[{concept:'Loops repeat',status:'correct' as const,feedback:'Explained repetition'}]};
+ const p=input(),saved=await submitExplanation(user,p,store,async()=>({...result,persistence}));
+ expect(saved.evaluation).toEqual(result);
+ const before=await historySnapshot(saved.attemptId);
+ expect(before.evaluation).toMatchObject({rubric_version:persistence.rubricVersion,prompt_version:persistence.promptVersion,model_identifier:persistence.modelIdentifier,criterion_results:persistence.criterionResults});
+ expect(await submitExplanation(user,p,store,async()=>{throw Error('must not call');})).toEqual({...saved,cached:true});
+ expect(await historySnapshot(saved.attemptId)).toEqual(before);
+});
+it('EXQ-103: malformed metadata cannot partially complete an attempt',async()=>{
+ const reserved=await store.reserve(user,input());
+ await expect(db.query('select complete_attempt($1,$2::jsonb,$3,$4)',[reserved.attempt.id,JSON.stringify({...result,persistence:{rubricVersion:'',criterionResults:{}}}),'fixture',reserved.attempt.token])).rejects.toMatchObject({code:'23514'});
+ expect(await store.cached(reserved.attempt.id)).toBeNull();
+ expect((await historySnapshot(reserved.attempt.id)).attempt.status).toBe('processing');
+});
+it('EXQ-103: canonical rubric survives repeated writers and is scoped to an owned topic',async()=>{
+ const key='a'.repeat(64),rubric={needsMoreContext:false,contextIssue:null,clarificationQuestion:null,concepts:[{id:1,concept:'Loops repeat'}]};
+ const save=async(payload:unknown)=>(await db.query<any>('select put_evaluation_rubric($1,$2,$3,$4::jsonb) rubric',[user,topic,key,JSON.stringify(payload)])).rows[0].rubric;
+ expect(await save(rubric)).toEqual(rubric);
+ expect(await save({...rubric,concepts:[{id:1,concept:'Different competing rubric'}]})).toEqual(rubric);
+ expect((await db.query<any>('select rubric from evaluation_rubrics where user_id=$1 and topic_id=$2 and rubric_key=$3',[user,topic,key])).rows[0].rubric).toEqual(rubric);
+ await expect(db.query('select put_evaluation_rubric($1,$2,$3,$4::jsonb)',[other,topic,key,JSON.stringify(rubric)])).rejects.toMatchObject({code:'23503'});
+ const privileges=await db.query<any>("select has_table_privilege('authenticated','evaluation_rubrics','select') as client_read,has_function_privilege('authenticated','public.put_evaluation_rubric(uuid,uuid,text,jsonb)','execute') as client_write,has_table_privilege('service_role','evaluation_rubrics','update') as server_update,relrowsecurity from pg_class where oid='public.evaluation_rubrics'::regclass");
+ expect(privileges.rows[0]).toEqual({client_read:false,client_write:false,server_update:false,relrowsecurity:true});
 });
