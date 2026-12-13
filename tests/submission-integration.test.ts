@@ -105,7 +105,7 @@ function dbError(e:any):never{
 }
 const store:SubmissionStore={
  async reserve(userId,payload){try{const r=await db.query<{r:any}>('select public.reserve_attempt($1,$2::jsonb) r',[userId,JSON.stringify(payload)]);return r.rows[0].r;}catch(e:any){dbError(e);}},
- async context(id){const r=await db.query<any>('select * from attempts where id=$1',[id]);return {topic:r.rows[0].topic_title_snapshot,notes:r.rows[0].reference_notes_snapshot,priorExplanation:null};},
+ async context(id){const r=await db.query<any>('select * from attempts where id=$1',[id]);return {topic:r.rows[0].topic_title_snapshot,notes:r.rows[0].reference_notes_snapshot,priorExplanation:r.rows[0].prior_attempt_id ? (await db.query<any>('select explanation_text from attempts where id=$1',[r.rows[0].prior_attempt_id])).rows[0].explanation_text : null};},
  async cached(id){const r=await db.query<any>('select * from evaluations where attempt_id=$1',[id]);const e=r.rows[0];return e?{strengths:e.strengths,gaps:e.gaps,summary:e.feedback_text,followUpQuestion:e.follow_up_question,matchScore:e.match_score,needsMoreContext:e.needs_more_context}:null;},
  async complete(id,e,token){await db.query('select public.complete_attempt($1,$2::jsonb,$3,$4)',[id,JSON.stringify(e),'test-provider',token]);},
  async fail(id,token){await db.query('select public.fail_evaluation($1,$2)',[id,token]);},
@@ -224,4 +224,152 @@ it('unauthenticated submissions are rejected before evaluation', async () => {
   );
 
   expect(records.rows[0].n).toBe(0);
+});
+
+// EXQ-100: verify recovery against committed SQL, with no provider requests.
+async function recoverySnapshot(id: string) {
+ const row = await db.query<any>('select id,explanation_text,reference_notes_snapshot,topic_title_snapshot,request_payload,status,evaluation_token from attempts where id=$1', [id]);
+ return row.rows[0];
+}
+async function setRecoveryNotes(content: string) {
+ await db.query('insert into reference_notes(user_id,topic_id,content) values($1,$2,$3) on conflict(topic_id) do update set content=excluded.content', [user,topic,content]);
+}
+it.each(['timeout','invalid-response','service-error'])('EXQ-100: %s saves failed state and preserves the original explanation and notes through retry', async kind => {
+ await setRecoveryNotes('Notes at original submission');
+ const p = input();
+ const broken = vi.fn(async () => {
+  if (kind === 'timeout') throw new DOMException('Provider timeout', 'TimeoutError');
+  if (kind === 'service-error') throw new Error('Private provider diagnostic');
+  return { ...result, matchScore: 999 };
+ });
+ await expect(submitExplanation(user,p,store,broken)).rejects.toMatchObject({status:503,message:'Your explanation is saved, but evaluation is unavailable.'});
+ const lookup = await db.query<any>('select id from attempts where user_id=$1 and request_key=$2', [user,p.requestKey]);
+ const id = lookup.rows[0].id;
+ const failed = await recoverySnapshot(id);
+ expect(failed).toMatchObject({status:'failed',explanation_text:p.explanation,reference_notes_snapshot:'Notes at original submission',request_payload:p});
+ expect(await store.cached(id)).toBeNull();
+ await setRecoveryNotes('Changed notes after failure');
+ const retry = vi.fn(async (payload: typeof p, context: Awaited<ReturnType<SubmissionStore['context']>>) => {
+  expect(payload).toEqual(p);
+  expect(context.notes).toBe('Notes at original submission');
+  return result;
+ });
+ const key = randomUUID();
+ const recovered = await retryEvaluation(user,id,key,store,retry);
+ expect(recovered).toMatchObject({attemptId:id,cached:false,evaluation:result});
+ const completed = await recoverySnapshot(id);
+ expect(completed).toMatchObject({status:'completed',explanation_text:failed.explanation_text,reference_notes_snapshot:failed.reference_notes_snapshot,request_payload:failed.request_payload});
+ expect(completed.evaluation_token).not.toBe(failed.evaluation_token);
+ const repeated = await retryEvaluation(user,id,key,store,retry);
+ expect(repeated).toEqual({...recovered,cached:true});
+ expect(retry).toHaveBeenCalledTimes(1);
+ expect((await db.query<any>('select count(*)::int n from attempts where user_id=$1 and request_key=$2',[user,p.requestKey])).rows[0].n).toBe(1);
+});
+it.each(['minute','day'])('EXQ-100: %s retry quota denial leaves the entire saved row and retry key unchanged', async window => {
+ await setRecoveryNotes('Protected snapshot');
+ await db.exec(`update evaluation_limits set per_minute=${window === 'minute' ? 1 : 1000},per_day=${window === 'day' ? 1 : 10000}`);
+ const p=input(), reserved=await store.reserve(user,p);
+ await store.fail(reserved.attempt.id,reserved.attempt.token);
+ const before=await recoverySnapshot(reserved.attempt.id);
+ const usageBefore=(await db.query<any>('select count(*)::int n from evaluation_usage where user_id=$1',[user])).rows[0].n;
+ const evaluator=vi.fn(async()=>result), key=randomUUID();
+ await expect(retryEvaluation(user,reserved.attempt.id,key,store,evaluator)).rejects.toMatchObject({status:429});
+ expect(await recoverySnapshot(reserved.attempt.id)).toEqual(before);
+ expect(evaluator).not.toHaveBeenCalled();
+ expect((await db.query<any>('select count(*)::int n from evaluation_retries where user_id=$1 and retry_key=$2',[user,key])).rows[0].n).toBe(0);
+ expect((await db.query<any>('select count(*)::int n from evaluation_usage where user_id=$1',[user])).rows[0].n).toBe(usageBefore);
+});
+it('EXQ-100: denied foreign retry preserves owner state, usage and retry records', async()=>{
+ const reserved=await store.reserve(user,input());await store.fail(reserved.attempt.id,reserved.attempt.token);
+ const before=await recoverySnapshot(reserved.attempt.id),key=randomUUID(),evaluator=vi.fn(async()=>result);
+ await expect(retryEvaluation(other,reserved.attempt.id,key,store,evaluator)).rejects.toMatchObject({status:404});
+ expect(await recoverySnapshot(reserved.attempt.id)).toEqual(before);
+ expect(evaluator).not.toHaveBeenCalled();
+ expect((await db.query<any>('select count(*)::int n from evaluation_usage where user_id=$1',[other])).rows[0].n).toBe(0);
+ expect((await db.query<any>('select count(*)::int n from evaluation_retries where retry_key=$1',[key])).rows[0].n).toBe(0);
+});
+
+// EXQ-101: linked revisions and immutable history against committed migrations.
+async function historySnapshot(id: string) {
+ return {
+  attempt: (await db.query<any>('select * from attempts where id=$1',[id])).rows[0],
+  evaluation: (await db.query<any>('select * from evaluations where attempt_id=$1',[id])).rows[0],
+ };
+}
+it('EXQ-101: revision chains use current notes and prior explanation without changing either ancestor', async()=>{
+ await setRecoveryNotes('Original notes');
+ const p=input(), original=await submitExplanation(user,p,store,async()=>result);
+ const before=await historySnapshot(original.attemptId);
+ await setRecoveryNotes('Revised reference notes');
+ const revised={...input(),explanation:'Revised explanation with a stopping condition.',priorAttemptId:original.attemptId};
+ const evaluator=vi.fn(async (_payload: ReturnType<typeof input>, context: Awaited<ReturnType<SubmissionStore['context']>>) => {
+  expect(context).toMatchObject({notes:'Revised reference notes',priorExplanation:p.explanation});
+  return {...result,summary:'Revision feedback',matchScore:90};
+ });
+ const revision=await submitExplanation(user,revised,store,evaluator);
+ const saved=await historySnapshot(revision.attemptId);
+ expect(saved.attempt).toMatchObject({prior_attempt_id:original.attemptId,reference_notes_snapshot:'Revised reference notes',explanation_text:revised.explanation});
+ expect(saved.evaluation.feedback_text).toBe('Revision feedback');
+ const next=await submitExplanation(user,{...input(),priorAttemptId:revision.attemptId},store,async(_payload,context)=>{
+  expect(context.priorExplanation).toBe(revised.explanation);return result;
+ });
+ expect(next.attemptId).not.toBe(revision.attemptId);
+ expect(await historySnapshot(original.attemptId)).toEqual(before);
+ expect(await historySnapshot(revision.attemptId)).toEqual(saved);
+ expect((await submitExplanation(user,revised,store,evaluator)).cached).toBe(true);
+ expect(evaluator).toHaveBeenCalledTimes(1);
+});
+it.each(['foreign-owner','different-topic','missing'])('EXQ-101: rejects %s original without a new attempt or quota charge', async kind=>{
+ const sid=randomUUID(),tid=randomUUID(),owner=kind==='foreign-owner'?other:user;
+ await db.query('insert into subjects(id,user_id,name) values($1,$2,$3)',[sid,owner,'Revision isolation']);
+ await db.query('insert into topics(id,user_id,subject_id,title) values($1,$2,$3,$4)',[tid,owner,sid,'Other topic']);
+ const original=await submitExplanation(owner,{...input(),topicId:tid},store,async()=>result);
+ const before=await historySnapshot(original.attemptId);
+ const usage=(await db.query<any>('select count(*)::int n from evaluation_usage')).rows[0].n;
+ const p={...input(),priorAttemptId:kind==='missing'?randomUUID():original.attemptId},e=vi.fn(async()=>result);
+ await expect(submitExplanation(user,p,store,e)).rejects.toMatchObject({status:404});
+ expect(e).not.toHaveBeenCalled();
+ expect((await db.query<any>('select count(*)::int n from attempts where request_key=$1',[p.requestKey])).rows[0].n).toBe(0);
+ expect((await db.query<any>('select count(*)::int n from evaluation_usage')).rows[0].n).toBe(usage);
+ expect(await historySnapshot(original.attemptId)).toEqual(before);
+});
+it('EXQ-101: failed revision and retry leave original content and feedback unchanged',async()=>{
+ const original=await submitExplanation(user,input(),store,async()=>result),before=await historySnapshot(original.attemptId);
+ const p={...input(),priorAttemptId:original.attemptId,explanation:'Revision that needs evaluation recovery.'};
+ await expect(submitExplanation(user,p,store,async()=>{throw Error('timeout');})).rejects.toMatchObject({status:503});
+ const failed=(await db.query<any>('select * from attempts where request_key=$1',[p.requestKey])).rows[0];
+ expect(failed).toMatchObject({status:'failed',prior_attempt_id:original.attemptId,explanation_text:p.explanation});
+ expect(await historySnapshot(original.attemptId)).toEqual(before);
+ await retryEvaluation(user,failed.id,randomUUID(),store,async()=>({...result,summary:'Recovered revision'}));
+ expect(await historySnapshot(original.attemptId)).toEqual(before);
+ expect((await historySnapshot(failed.id)).attempt.status).toBe('completed');
+});
+it('EXQ-101: privileged writes cannot rewrite saved submission fields or evaluation feedback',async()=>{
+ const original=await submitExplanation(user,input(),store,async()=>result),before=await historySnapshot(original.attemptId);
+ const changes: Array<[string,unknown]> = [
+  ['id',randomUUID()],['user_id',other],['topic_id',randomUUID()],
+  ['explanation_text','Overwritten explanation'],['difficulty','intermediate'],
+  ['prior_attempt_id',randomUUID()],['request_key',randomUUID()],['request_payload',{}],
+  ['created_at','2000-01-01'],['topic_title_snapshot','Changed title'],['reference_notes_snapshot','Changed notes'],
+ ];
+ for(const [column,value] of changes){
+  await expect(db.query(`update attempts set ${column}=$1 where id=$2`,[value,original.attemptId])).rejects.toMatchObject({code:'23514'});
+  expect(await historySnapshot(original.attemptId)).toEqual(before);
+ }
+ for(const [column,value] of [['feedback_text','Rewritten'],['match_score',50],['follow_up_question','Changed?'],['rubric_version','rewritten-v2']] as const){
+  await expect(db.query(`update evaluations set ${column}=$1 where attempt_id=$2`,[value,original.attemptId])).rejects.toMatchObject({code:'23514'});
+  expect(await historySnapshot(original.attemptId)).toEqual(before);
+ }
+});
+it('EXQ-101: original cannot be deleted alone while linked revision exists; topic cascade removes both',async()=>{
+ const tid=randomUUID();
+ await db.query('insert into topics(id,user_id,subject_id,title) values($1,$2,$3,$4)',[tid,user,subject,'Deletion fixture']);
+ const original=await submitExplanation(user,{...input(),topicId:tid},store,async()=>result);
+ const revision=await submitExplanation(user,{...input(),topicId:tid,priorAttemptId:original.attemptId},store,async()=>result);
+ const before=await historySnapshot(original.attemptId);
+ await expect(db.query('delete from attempts where id=$1',[original.attemptId])).rejects.toMatchObject({code:'23503'});
+ expect(await historySnapshot(original.attemptId)).toEqual(before);
+ await db.query('delete from topics where id=$1',[tid]);
+ expect((await db.query<any>('select count(*)::int n from attempts where id in ($1,$2)',[original.attemptId,revision.attemptId])).rows[0].n).toBe(0);
+ expect((await db.query<any>('select count(*)::int n from evaluations where attempt_id in ($1,$2)',[original.attemptId,revision.attemptId])).rows[0].n).toBe(0);
 });
