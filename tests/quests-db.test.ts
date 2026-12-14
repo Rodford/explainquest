@@ -130,3 +130,47 @@ it("credits once per quest, preserves feedback, levels up at 100 and keeps histo
   expect((await day(id)).quests.every(q => q.status==="completed")).toBe(true);
   expect((await db.query("select xp_amount from xp_events where user_id=$1",[id])).rows).toEqual(Array(3).fill({xp_amount:50}));
 });
+
+it.each([
+  ["America/Chicago","2026-03-08T06:00Z","2026-03-09T05:00Z"],
+  ["America/New_York","2026-11-01T04:00Z","2026-11-02T05:00Z"],
+  ["Asia/Tokyo","2026-03-07T15:00Z","2026-03-08T15:00Z"],
+])("uses actual local midnights in %s", async (zone, start, end) => {
+  const id = await student(1,zone);
+  const before = (instant: string) => new Date(Date.parse(instant)-1).toISOString();
+  const current = await day(id,start);
+  expect(current.timezone).toBe(zone);
+  expect((await day(id,before(start))).date).not.toBe(current.date);
+  expect(await day(id,before(end))).toEqual(current);
+  const next = await day(id,end);
+  expect(next.date).not.toBe(current.date);
+  expect(await day(id,end)).toEqual(next);
+});
+
+it("keeps the reward when a timezone change revisits a completed date", async () => {
+  const id = await student();
+  const original = await day(id);
+  const q = original.quests[0]!;
+  const a = await reserve(id,q.topicId,q.id);
+  await finish(a,70);
+  // At 01:00 UTC, Chicago is still on the previous date.
+  const at = original.date + "T01:00Z";
+  await db.query("update users set timezone='America/Chicago' where id=$1",[id]);
+  const previous = await day(id,at);
+  expect(previous.date).not.toBe(original.date);
+  expect(previous.xp).toBe(50);
+  await db.query("update users set timezone='UTC' where id=$1",[id]);
+  await finish(a,70);
+  expect(await day(id,at)).toMatchObject({xp:50,quests:[{id:q.id,status:"completed"}]});
+  await expect(reserve(id,q.topicId,q.id)).rejects.toMatchObject({code:"23503"});
+});
+
+it("falls back to UTC and reuses the same calendar date after a zone change", async () => {
+  const id = await student(1,"Bad/Zone"), at = "2026-04-02T01:00Z";
+  const original = await day(id,at);
+  expect(original).toMatchObject({date:"2026-04-02",timezone:"UTC"});
+  await db.query("update users set timezone='America/Chicago' where id=$1",[id]);
+  expect((await day(id,at)).date).toBe("2026-04-01");
+  await db.query("update users set timezone='' where id=$1",[id]);
+  expect(await day(id,at)).toEqual(original);
+});
