@@ -18,6 +18,7 @@ export type Difficulty = "beginner" | "intermediate";
 export type SubmissionBody = {
   topicId: string;
   requestKey: string;
+  questId?: string;
   explanation: string;
   difficulty: Difficulty;
   priorAttemptId: string | null;

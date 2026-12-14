@@ -11,6 +11,7 @@ export const notesSchema = z.strictObject({ topicId: uuid, content: z.string().m
 export const explanationSchema = z.strictObject({
   topicId: uuid,
   requestKey: uuid,
+  questId: uuid.optional(),
   explanation: z.string().trim().min(1).max(10000),
   difficulty: z.enum(['beginner','intermediate']),
   priorAttemptId: uuid.nullable().default(null),
