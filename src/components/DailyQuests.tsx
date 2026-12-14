@@ -17,13 +17,15 @@ export default function DailyQuests({ practice }: { practice?: Practice }) {
   const topicId = practice?.topicId;
 
   useEffect(() => {
-    const controller = new AbortController();
+    // This POST can already have created the daily batch by the time we leave.
+    // Ignore stale results, including during Strict Mode's setup/cleanup cycle.
+    let active = true;
     async function load() {
       setError("");
       try {
         const path = questId === undefined ? "/api/quests" : "/api/quests?quest=" + encodeURIComponent(questId);
-        const response = await studyFetch(path, { method: "POST", signal: controller.signal });
-        if (controller.signal.aborted) return;
+        const response = await studyFetch(path, { method: "POST" });
+        if (!active) return;
         if (response.status === 401) {
           setDay(undefined);
           setError("Sign in to see your daily quests.");
@@ -36,7 +38,7 @@ export default function DailyQuests({ practice }: { practice?: Practice }) {
         }
         if (!response.ok) throw new Error();
         const result: QuestDay = await response.json();
-        if (controller.signal.aborted) return;
+        if (!active) return;
         if (questId !== undefined && !result.quests.some(q => q.id === questId && q.topicId === topicId)) {
           setDay(undefined);
           setError("This quest does not match the selected topic.");
@@ -44,11 +46,11 @@ export default function DailyQuests({ practice }: { practice?: Practice }) {
         }
         setDay(result);
       } catch {
-        if (!controller.signal.aborted) setError("Could not refresh daily quests.");
+        if (active) setError("Could not refresh daily quests.");
       }
     }
     void load();
-    return () => controller.abort();
+    return () => { active = false; };
   }, [questId, topicId, reload]);
 
   const selected = day?.quests.find(q => q.id === questId);

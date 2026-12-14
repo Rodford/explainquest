@@ -37,6 +37,14 @@ export const evaluate: Evaluator = async (
     return {...evaluation, persistence:{rubricVersion:'sparse-context-guard-v1',promptVersion:'sparse-context-guard-v1',modelIdentifier:'local-context-guard',criterionResults:[]}};
   }
 
+  // Only expressly selected disposable topics can use the offline walkthrough.
+  if (process.env.NODE_ENV === 'development' &&
+      env.NEXT_PUBLIC_SUPABASE_URL === 'http://127.0.0.1:54321' &&
+      process.env.EXQ_LOCAL_DEMO_TOPIC_IDS?.split(',').includes(input.topicId)) {
+    const { evaluateLocalDemo } = await import('./local-demo.server');
+    return evaluateLocalDemo(context.topic, input.explanation);
+  }
+
   // Structured OpenAI evaluation.
   // Preserve provider retry and usage hooks.
   const response = await providerRequest(

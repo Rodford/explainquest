@@ -29,6 +29,10 @@ The historical design allocated 40% to conceptual accuracy, 30% to coverage, 20%
 
 The EXQ-19 [benchmark runner](EXQ-19-BENCHMARK-RUNNER.md) uses 15 labelled CS samples. The fixed-rubric pipeline is separate from the production submission path. Preserve [existing benchmark evidence](ai-benchmark/) and its original labels. Changes to the evaluation prompt change its recorded hash. Historical runs do not measure the new prompt.
 
+## Local demonstration and Week 4 follow-up
+
+The [persisted walkthrough](WEEK-3-MILESTONE.md#local-interactive-walkthrough-with-persisted-data) passed manual browser verification. Only allowlisted topics in local development use the rule-based offline evaluator. It can miss correct paraphrases. Improvements are deferred to Week 4. Keep the topic allowlist and disposable credentials outside Git. Start the app in a fresh shell so fixture credentials cannot override local Supabase settings.
+
 ## Verification for future sessions
 
 - Use `npm.cmd ci` for a fresh checkout. Configure the variables named in `.env.example` locally. Keep secrets out of browser modules, console output and commits. CI uses synthetic credentials.

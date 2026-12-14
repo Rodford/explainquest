@@ -4,6 +4,7 @@ vi.mock('server-only', () => ({}));
 
 vi.mock('../src/lib/env.server', () => ({
   env: {
+    NEXT_PUBLIC_SUPABASE_URL: 'http://127.0.0.1:54321',
     OPENAI_API_KEY: 'test-key',
     OPENAI_MODEL: 'gpt-4o-mini',
   },
@@ -14,6 +15,7 @@ vi.mock('../src/lib/provider-retry', () => ({
 }));
 
 import { evaluate } from '../src/lib/evaluator.server';
+import { env } from '../src/lib/env.server';
 import { providerRequest } from '../src/lib/provider-retry';
 
 const input = {
@@ -46,6 +48,46 @@ function providerResponse(data: object) {
   return new Response(JSON.stringify({status: 'completed', output: [{content: [{type: 'output_text', text: JSON.stringify(data)}]}]}));
 }
 beforeEach(() => { vi.resetAllMocks(); });
+describe('Local practice walkthrough', () => {
+  it.each([
+    ['Loops', 'A loop repeats while its condition is true.', 75],
+    ['Loops', 'A loop repeats until the condition is false.', 100],
+    ['Stacks', 'Last in, first out. Pop removes the top item.', 100],
+    ['Queues', 'First in, first out. Dequeue removes the first item.', 100],
+  ] as const)('uses offline feedback only for selected topics (case %#)', async (topic, explanation, score) => {
+    vi.stubEnv('NODE_ENV', 'development');
+    vi.stubEnv('EXQ_LOCAL_DEMO_TOPIC_IDS', input.topicId);
+    try {
+      const result = await evaluate({...input, explanation}, {...context, topic}, hooks);
+      expect(result.matchScore).toBe(score);
+      expect(result.followUpQuestion).toBeTruthy();
+      expect(result.persistence?.modelIdentifier).toBe('local-demo');
+      expect(providerRequest).not.toHaveBeenCalled();
+    } finally { vi.unstubAllEnvs(); }
+  });
+  const localUrl = 'http://127.0.0.1:54321';
+  it.each([
+    ['production mode', 'production', localUrl, input.topicId],
+    ['a nonlocal database', 'development', 'https://db.example.invalid', input.topicId],
+    ['an absent allowlist', 'development', localUrl, undefined],
+    ['an unlisted topic', 'development', localUrl, input.requestKey],
+  ] as const)('uses the normal evaluator for %s', async (_, mode, url, topics) => {
+    vi.stubEnv('NODE_ENV', mode);
+    vi.stubEnv('EXQ_LOCAL_DEMO_TOPIC_IDS', topics);
+    const originalUrl = env.NEXT_PUBLIC_SUPABASE_URL;
+    try {
+      env.NEXT_PUBLIC_SUPABASE_URL = url;
+      vi.mocked(providerRequest).mockResolvedValue(providerResponse(feedback));
+      const result = await evaluate(input, {...context, topic:'Loops'}, hooks);
+      expect(providerRequest).toHaveBeenCalledTimes(1);
+      expect(result.persistence?.modelIdentifier).toBe('gpt-4o-mini');
+    } finally {
+      env.NEXT_PUBLIC_SUPABASE_URL = originalUrl;
+      vi.unstubAllEnvs();
+    }
+  });
+});
+
 describe('Production evaluator integration', () => {
   it.each([undefined, null, false, '   ', 'x'.repeat(2001)])('rejects invalid questions (case %#)', async followUpQuestion => {
     vi.mocked(providerRequest).mockResolvedValue(providerResponse({...feedback, followUpQuestion}));

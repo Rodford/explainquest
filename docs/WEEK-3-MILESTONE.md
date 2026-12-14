@@ -2,7 +2,7 @@
 
 December 13, 2026 • `aric-ai` • base `origin/development` at `bd89988`
 
-All six stories have local implementation and test evidence. The browser demo simulates a signed-in student with intercepted HTTP responses. The database tests run separately. There is no claim of a full browser-to-Supabase run with a live evaluator. The EXQ-111 pull request attachment and team rollout coordination are still pending. Jira statuses are unchanged.
+Manual browser verification passed for daily quests, follow-up questions, revision persistence, XP rewards, duplicate reward prevention and leveling. The signed-in walkthrough used local Supabase and offline feedback. A separate Chromium run exercised real application endpoints without intercepted responses. The fixture suite remains available for automated UI checks. No live model quality test was performed.
 
 ## Acceptance review
 
@@ -37,9 +37,10 @@ Every existing owned topic is eligible. A deterministic hash of topic ID and dat
 
 | Check | Observed result |
 | --- | --- |
-| `npm.cmd test` | 446 passed, 33 skipped, 0 failures across 54 files. The 33 include 10 local Supabase cases run separately and 23 opt-in live AI cases. |
+| Vitest coverage with local Supabase enabled | 465 passed, 23 live AI tests skipped, 0 failures across 54 files. The 10 local Supabase cases are included in the total. |
 | Local Supabase Auth and materials | All 10 passed against loopback with disposable users. The standalone PowerShell runner was disabled by execution policy, so the same guarded environment was supplied directly to Vitest. |
-| Chromium development suite | All 5 passed on an isolated loopback development server. Quest and revision walkthroughs used fixtures. |
+| Chromium development suite | All 5 passed. The automated quest and revision specs use fixtures. |
+| Persisted browser walkthrough | Loops earned 50 XP. Revising the explanation raised the score from 75 to 100 without another award. Stacks reached level 2 at 100 XP. Queues reached 150 XP. Reload preserved progress. |
 | Production browser cross-check | Both Week 3 walkthroughs passed. Overall 4 of 5 passed in this extra run. The original missing-notes playground case requires the development-only evaluator, which intentionally returns 404 in production. Both server modes rejected an anonymous quest POST with 401. |
 | `npm.cmd run test:db` and `npm.cmd run test:review` | 14 core database checks and 8 review queue checks passed. The review fixture covers 13 scenarios and a 20,000-attempt data set. |
 | EXQ-29 and migration chain | All eight EXQ-29 assertions passed inside a rollback transaction as part of Vitest. Completed and open fixtures use different days to honor the unique assignment constraint. All 11 migrations applied in order in PGlite and in a disposable PostgreSQL 17.12 database. |
@@ -47,11 +48,26 @@ Every existing owned topic is eligible. A deterministic hash of topic ID and dat
 | `npm.cmd run build`, `npm.cmd run typecheck`, `npm.cmd run audit:client` | Next.js 16.4.6 webpack production build succeeded with 21/21 pages generated. TypeScript passed. All 53 inspected client artifacts passed the secret audit. |
 | Lint | Oxlint 1.97.0 reported no issues in the 24 changed TypeScript and TSX files. All 153 files checked with zero errors and one existing unused mock parameter warning in `src/lib/revision-client.ts`. The unrelated rename was removed in review. There is no repository lint script. |
 
-**Final review rerun.** The nine focused evaluator, feedback, material, quest and deletion test files passed 106/106. These are included in the 446 default passes. The default suite, typecheck, build and client audit were rerun. The 10 loopback Supabase cases and native contention exercise are earlier Week 3 results. All five Chromium cases passed again. The Windows Playwright web server stayed open during teardown, so a second run used that same server with a temporary runner configuration and exited cleanly. The temporary configuration was removed.
+**Integration fixes.** A fresh PowerShell session cleared inherited placeholder credentials. Seven pending migrations brought the existing local database to 11 applied migrations without resetting it. An anonymous quest request returned 401 and an authenticated request returned 200. The quest component now ignores late responses after cleanup. The clean Chromium run showed no unhandled AbortError.
+
+**Evaluator isolation.** The offline module is server-only. It runs only in development with the exact loopback URL and an explicitly listed topic ID. Regression tests use a mocked provider to confirm that production, a nonlocal database, an absent allowlist and an unlisted topic all take the normal evaluation path.
 
 **Concurrency and rollback.** A one-off local test created an empty scratch database, applied the migration chain with simulated Auth tables and opened eight independent PostgreSQL sessions under the service role. All eight returned identical assignments for a student with eight topics. Four attempts were reserved for one quest. One transaction completed an attempt and held the lock until seven competing completion requests were observed waiting. After commit, all eight calls finished with four saved evaluations, one completed quest, one XP event and 50 total XP. Deleting the parent subject retained 50 XP. The scratch database was removed. The automated PGlite test separately injects a failing XP constraint, verifies that the evaluation and completion rolled back with zero XP, then successfully retries. PGlite queues requests on one connection, so the separate native exercise provides the lock contention evidence.
 
-## Browser demonstration without paid calls
+## Local interactive walkthrough with persisted data
+
+Use a fresh PowerShell window for the real app. The synthetic values in the fixture section below override `.env.local` if they are still present in the shell. Never use them for the signed-in walkthrough.
+
+1. Confirm Docker is running the local ExplainQuest Supabase stack with all 11 migrations. Use `http://127.0.0.1:54321` for Supabase and the matching local publishable and secret keys in the ignored `.env.local`. Never share secret keys.
+2. If the dev server is already running on port 3000, open [Student account](http://localhost:3000/account/live). Otherwise, from `C:\ExplainQuest`, run `npm.cmd run dev -- --hostname 127.0.0.1 --port 3000`. The ordinary Account page is a demo.
+3. Use the separately supplied disposable login. The two walkthrough accounts have saved Loops, Queues and Stacks topics, reference notes, and the America/Chicago profile timezone. The manual account and the verification account have independent progress.
+4. On Home, open **Loops**. Submit “A while loop repeats its body while the condition is true.” The offline walkthrough returns 75, asks about the condition becoming false and awards 50 XP.
+5. Use the **History** link beside Loops. Select the completed attempt and **Revise this attempt**. Add “The loop exits when the condition becomes false.” Submit the revision. The linked score rises to 100 and the same quest earns no second reward.
+6. Open **Stacks** from Home. Submit “A stack is last in, first out. Pop removes the most recently added item.” Verify Level 2 and 100 XP after refreshing. The bar resets to zero toward the next level.
+
+Only development requests to the loopback Supabase URL for topic UUIDs listed in the server-only `EXQ_LOCAL_DEMO_TOPIC_IDS` setting use the small rule-based examples. They are labeled `local-demo` in saved feedback metadata. Authentication, notes, attempts, revisions and XP use the real application and database. This is not a live model quality test. The account and topic IDs are local data and are not included in Git. Other topics use the normal evaluation path and may incur provider costs if a live key is configured.
+
+## Isolated browser fixtures without paid calls
 
 Use a new PowerShell window with Node.js 24. These process-only settings mirror CI and keep the demo independent of the values in `.env.local`. Close this window after the demo. The synthetic keys cannot sign in to Supabase.
 
@@ -73,11 +89,15 @@ Leave port 3100 free. Playwright starts Next.js there, creates fresh browser con
 2. In the quest fixture, Home starts at level 1 and zero XP. Select **Loops**. The URL carries both topic and quest UUIDs. The test posts an explanation to a mocked endpoint and checks both IDs.
 3. The fixture returns 70 and “How could a loop run forever?” The bar advances to 50. Return Home and verify **Loops · Completed** and **Level 1 · 50 XP**. Open that quest's **History**, select the completed attempt and choose **Revise this attempt**. The original explanation and question should be visible together.
 
-For a separate manual demo, wait for Playwright to exit. With the same process settings run `npm.cmd run dev -- --hostname 127.0.0.1 --port 3000`. Open [sample history](http://127.0.0.1:3000/history?topic=t1) to demonstrate the original question and revision. The Home page will ask for sign-in because Playwright's quest responses only exist during its test. Stop the server with Ctrl+C.
+Close the fixture PowerShell window before starting the signed-in app. For the separate mock revision screen, open [sample history](http://localhost:3000/history?topic=t1) on the running app. The Playwright quest responses exist only during the test.
 
 To demonstrate actual persistence separately, run `npm.cmd run test:unit -- tests/quests-db.test.ts tests/topic-deletion-db.test.ts --reporter=verbose`. These tests create disposable students, subjects, topics and attempts in memory, apply all migrations, simulate evaluation responses and close the database on completion. They do not need Docker or hosted credentials.
 
 **Real-account limitation.** A new account cannot populate real quests through the sample Topics and Notes screens. The existing authenticated material endpoints can save a subject, topic and notes through `POST /api/materials/subjects`, `POST /api/materials/topics` and `POST /api/materials/reference-notes`. Real practice uses `/account/live`, the Home quest link and that quest's History link. It needs a migrated Supabase instance and an owned topic with enough reference notes. Fewer than 30 words produce a clarification and no XP. The mock screens do not block the fixture-based acceptance criteria, but they block self-service setup from a blank account. A normal submission with sufficient notes can call the paid provider.
+
+## Week 4 follow-up
+
+The offline evaluator uses a few phrase patterns for Loops, Stacks and Queues. A correct paraphrase can miss those patterns and receive partial or zero credit. For example, “The newest item comes out first” describes stack order without matching the fixture's main rule. Improving paraphrase recognition and adding equivalent-wording examples are deferred to Week 4. This limitation applies to the offline walkthrough. Production concept scoring is unchanged.
 
 ## Rollout boundary
 

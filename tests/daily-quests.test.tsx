@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, expect, it, vi } from "vitest";
-import { render, screen, cleanup, fireEvent } from "@testing-library/react";
+import { act, render, screen, cleanup, fireEvent } from "@testing-library/react";
 import "@testing-library/jest-dom/vitest";
 import DailyQuests from "@/components/DailyQuests";
 import { studyFetch } from "@/lib/auth-client";
@@ -10,6 +10,19 @@ vi.mock("@/lib/auth-client", () => ({ studyFetch: vi.fn() }));
 afterEach(cleanup);
 const day = { date:"2026-12-13", timezone:"UTC", level:1, xp:0, levelSize:100, quests:[] };
 const quest = { id:"q", topicId:"t", title:"Loops", status:"open" };
+
+it("ignores a late response after changing the selected quest", async () => {
+  let resolve!: (response: Response) => void;
+  vi.mocked(studyFetch)
+    .mockReturnValueOnce(new Promise<Response>(done => { resolve = done; }))
+    .mockResolvedValueOnce(Response.json({...day, quests:[quest]}));
+  const view = render(<DailyQuests practice={{quest:"old", topicId:"old"}} />);
+  view.rerender(<DailyQuests />);
+  expect(await screen.findByText("Loops")).toBeVisible();
+  await act(async () => { resolve(new Response(null, {status:401})); });
+  expect(screen.getByText("Loops")).toBeVisible();
+  expect(screen.queryByRole("alert")).toBeNull();
+});
 
 it("loads, retries a failure and handles an empty day", async () => {
   vi.mocked(studyFetch).mockRejectedValueOnce(new Error()).mockResolvedValueOnce(Response.json(day));
