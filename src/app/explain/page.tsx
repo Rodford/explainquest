@@ -2,15 +2,14 @@
 
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import DailyQuests from "@/components/DailyQuests";
 import ScreenLinks from "@/components/ScreenLinks";
 import { getNotes } from "@/lib/notes-store";
 import ExplanationWorkspace from "@/components/explain/ExplanationWorkspace";
 import { makeMockSubmit, type MockScenario } from "@/lib/submit-client";
 import { mockTopics } from "@/lib/mock-data";
 
-// Demo-only. The scenario switcher drives the mock responses so the whole UI
-// can be built and recorded before real auth and the AI evaluator are wired.
-// Real integration = remove the `submit` prop and pass a real topic id.
+// The scenario switcher only applies to sample topics. Quest links use saved notes and authenticated submissions.
 const SCENARIOS: { id: MockScenario; label: string }[] = [
   { id: "success", label: "Success (coverage signal)" },
   { id: "needsMoreContext", label: "Needs more context (no score)" },
@@ -20,6 +19,19 @@ const SCENARIOS: { id: MockScenario; label: string }[] = [
 ];
 
 function ExplainPageContent() {
+  const params = useSearchParams();
+  const quest = params.get("quest");
+  if (quest !== null) {
+    const topicId = params.get("topic") ?? "";
+    return <>
+      <div className="container"><ScreenLinks topicId={topicId} /></div>
+      <DailyQuests key={quest + topicId} practice={{ quest, topicId }} />
+    </>;
+  }
+  return <DemoExplain />;
+}
+
+function DemoExplain() {
   const params = useSearchParams();
   const requestedTopic = params.get("topic") ?? "t1";
   const topic = mockTopics.find(t => t.id === requestedTopic);

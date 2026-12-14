@@ -11,16 +11,18 @@ export const notesSchema = z.strictObject({ topicId: uuid, content: z.string().m
 export const explanationSchema = z.strictObject({
   topicId: uuid,
   requestKey: uuid,
+  questId: uuid.optional(),
   explanation: z.string().trim().min(1).max(10000),
   difficulty: z.enum(['beginner','intermediate']),
   priorAttemptId: uuid.nullable().default(null),
 });
 
+export const followUpQuestionSchema = z.string().trim().min(1).max(2000);
 export const evaluationProviderSchema = z.strictObject({
   strengths: z.array(z.string().min(1).max(2000)).max(20),
   gaps: z.array(z.string().min(1).max(2000)).max(20),
   summary: z.string().min(1).max(4000),
-  followUpQuestion: z.string().min(1).max(2000),
+  followUpQuestion: followUpQuestionSchema,
   matchScore: z.number().int().min(0).max(100).nullable(),
   needsMoreContext: z.boolean(),
 });

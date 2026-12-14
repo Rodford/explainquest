@@ -18,6 +18,7 @@ type Props = {
   topicId: string;
   topicTitle: string;
   referenceNotes: string;
+  completed?: boolean;
   submit?: (body: SubmissionBody) => Promise<SubmitResult>;
   getAccessToken?: () => string | undefined;
 };
@@ -26,6 +27,7 @@ export default function ExplanationWorkspace({
   topicId,
   topicTitle,
   referenceNotes,
+  completed = false,
   submit,
   getAccessToken,
 }: Props) {
@@ -45,7 +47,7 @@ export default function ExplanationWorkspace({
 
   const trimmedLength = text.trim().length;
   const check = checkExplanation(text);
-  const canSubmit = check.ok && !pending;
+  const canSubmit = check.ok && !pending && !completed;
   const overLimit = trimmedLength > MAX_EXPLANATION_CHARS;
 
   function resetForNewSubmission() {
@@ -65,7 +67,7 @@ export default function ExplanationWorkspace({
   }
 
   async function handleSubmit() {
-    if (!check.ok || pending) return;
+    if (!canSubmit) return;
     setPending(true);
     setErrorMessage(null);
 
@@ -125,7 +127,7 @@ export default function ExplanationWorkspace({
                 name="difficulty"
                 value={level}
                 checked={difficulty === level}
-                disabled={pending}
+                disabled={pending || completed}
                 onChange={() => handleDifficultyChange(level)}
               />
               {level === "beginner" ? "Beginner" : "Intermediate"}
@@ -144,7 +146,7 @@ export default function ExplanationWorkspace({
           id="explanation"
           suppressHydrationWarning
           value={text}
-          disabled={pending}
+          disabled={pending || completed}
           onChange={(e) => handleTextChange(e.target.value)}
           aria-label={`Your explanation of ${topicTitle}`}
           placeholder="Start typing your explanation..."
@@ -159,7 +161,7 @@ export default function ExplanationWorkspace({
           disabled={!canSubmit}
         >
           {pending && <span className="explain-spinner" aria-hidden="true" />}
-          {pending ? "Evaluating..." : "Submit for feedback"}
+          {completed ? "Quest completed" : pending ? "Evaluating..." : "Submit for feedback"}
         </button>
 
         {errorMessage && (

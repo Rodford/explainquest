@@ -1,7 +1,7 @@
 import { beforeEach, expect, it, vi } from 'vitest';
 const mocks = vi.hoisted(() => ({ authenticate: vi.fn(), from: vi.fn(), result: { data: null as unknown, error: null as unknown } }));
 vi.mock('server-only', () => ({}));
-vi.mock('@/lib/supabase.server', () => ({ authenticate: mocks.authenticate }));
+vi.mock('@/lib/supabase.server', () => ({ authenticate: mocks.authenticate, admin: () => ({from: mocks.from}) }));
 import { ownedMaterials } from '../src/lib/materials.server';
 const id = '11111111-1111-4111-8111-111111111111';
 const query = { select: vi.fn(), eq: vi.fn(), order: vi.fn(), insert: vi.fn(), update: vi.fn(), delete: vi.fn(), maybeSingle: vi.fn() };
@@ -34,7 +34,10 @@ it('rejects ownership injection before database mutation', async () => {
 it('treats zero-row updates/deletes as not found instead of reporting success', async () => {
   const service = await ownedMaterials(new Request('http://localhost/api'));
   await expect(service.updateSubject(id, { name: 'Name' })).rejects.toMatchObject({ status: 404 });
-  await expect(service.deleteSubject(id)).rejects.toMatchObject({ status: 404 });
-  await expect(service.deleteTopic(id)).rejects.toMatchObject({ status: 404 });
-  expect(query.eq).toHaveBeenCalledWith('user_id', id);
+  const target = '22222222-2222-4222-8222-222222222222';
+  for (const remove of [service.deleteSubject, service.deleteTopic]) {
+    query.eq.mockClear();
+    await expect(remove(target)).rejects.toMatchObject({ status: 404 });
+    expect(query.eq.mock.calls).toEqual([['user_id', id], ['id', target]]);
+  }
 });

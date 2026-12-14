@@ -219,6 +219,15 @@ export async function authFetch(input: string, init: RequestInit = {}, deps: Aut
   return fetchImpl(input, { ...init, headers });
 }
 
+// Adapter for the existing study clients, which accept a fetch implementation.
+// Keep the session token confined to relative, same-origin API paths.
+export const studyFetch: typeof fetch = (input, init) => {
+  if (typeof input !== "string" || !input.startsWith("/api/")) {
+    throw new Error("Expected a local API path.");
+  }
+  return authFetch(input, init);
+};
+
 // ---- Demo/mock seams (for EXQ-105 screens and local preview) ----------------
 // Local preview runs with synthetic Supabase settings, so screens need a way to
 // exercise the auth flow without the real backend. Compose these two: pass

@@ -39,6 +39,11 @@ The application gives correct concepts one point, partial concepts half a point,
 
 FEEDBACK POLICY:
 Return a concise, supportive summary and one relevant follow-up question.
+Write followUpQuestion as one direct question the student can answer.
+Target the most important incorrect, missing or partial concept. Name the specific gap and
+ask the student to explain the reasoning in their own words, without supplying the answer.
+If all concepts are correct, ask for an application to a new example without implying a gap.
+If context is insufficient, ask for the specific missing fact or clarification of conflicting notes instead.
 Ensure the summary agrees with the concept assessments. Do not claim a demonstrated concept is missing.
 If all concepts are correct, acknowledge complete coverage. If all are incorrect, correct the misconceptions.
 When context is insufficient, return no concept assessments and explain why more context is needed.

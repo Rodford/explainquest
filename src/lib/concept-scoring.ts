@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { evaluationSchema, type Evaluation } from './validation';
+import { evaluationSchema, followUpQuestionSchema, type Evaluation } from './validation';
 
 // Internal provider contract; the public Evaluation type is unchanged.
 export const conceptAssessmentProviderSchema = z.strictObject({
@@ -11,7 +11,7 @@ export const conceptAssessmentProviderSchema = z.strictObject({
     feedback: z.string().min(1).max(2000),
   })).max(20),
   summary: z.string().min(1).max(4000),
-  followUpQuestion: z.string().min(1).max(2000),
+  followUpQuestion: followUpQuestionSchema,
 });
 
 export function buildEvaluation(raw: unknown): Evaluation {

@@ -4,6 +4,7 @@ import type { Evaluation } from "@/lib/validation";
 // one evaluation. Used by the submission workspace (EXQ-14) and the read-only
 // attempt history (EXQ-21) so feedback renders identically in both places.
 export default function EvaluationResult({ evaluation }: { evaluation: Evaluation }) {
+  const question = evaluation.followUpQuestion?.trim() || "No follow-up question was saved for this attempt.";
   return (
     <section className="panel explain-results">
       {evaluation.needsMoreContext ? (
@@ -12,7 +13,7 @@ export default function EvaluationResult({ evaluation }: { evaluation: Evaluatio
           <div className="context-warning">
             <strong>More context needed.</strong> Add more reference notes for this
             topic, then submit again.
-            <p>{evaluation.followUpQuestion}</p>
+            <p>{question}</p>
           </div>
         </>
       ) : (
@@ -45,7 +46,7 @@ export default function EvaluationResult({ evaluation }: { evaluation: Evaluatio
       {!evaluation.needsMoreContext && (
         <>
           <h3>Try next</h3>
-          <p>{evaluation.followUpQuestion}</p>
+          <p>{question}</p>
         </>
       )}
     </section>
