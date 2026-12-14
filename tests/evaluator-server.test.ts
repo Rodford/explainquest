@@ -47,6 +47,22 @@ function providerResponse(data: object) {
 }
 beforeEach(() => { vi.resetAllMocks(); });
 describe('Production evaluator integration', () => {
+  it.each([undefined, null, false, '   ', 'x'.repeat(2001)])('rejects invalid questions (case %#)', async followUpQuestion => {
+    vi.mocked(providerRequest).mockResolvedValue(providerResponse({...feedback, followUpQuestion}));
+    await expect(evaluate(input, context, hooks)).rejects.toThrow();
+  });
+  it.each([
+    [feedback.concepts, null, 'When does a loop stop?', 'specific gap'],
+    [[feedback.concepts[0]], null, 'How would you repeat a menu?', 'new example'],
+    [[], 'Two definitions conflict.', 'Which definition should we use?', 'conflicting notes'],
+  ] as const)('preserves the question for case %#', async (concepts, contextIssue, question, instruction) => {
+    vi.mocked(providerRequest).mockResolvedValue(providerResponse({
+      ...feedback, concepts, contextIssue, needsMoreContext: !!contextIssue, followUpQuestion: '  ' + question,
+    }));
+    const result = await evaluate(input, context, hooks);
+    expect(result.followUpQuestion).toBe(question);
+    expect(JSON.parse(vi.mocked(providerRequest).mock.calls[0]![1].body as string).instructions).toContain(instruction);
+  });
   it.each(['', 'A loop repeats.'])('handles sparse or missing notes without OpenAI: %s', async (notes) => {
     const result = await evaluate(input, {...context, notes}, hooks);
     expect(result.needsMoreContext).toBe(true); expect(result.matchScore).toBeNull();
