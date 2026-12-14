@@ -1,6 +1,6 @@
 import 'server-only';
 import { z } from 'zod';
-import { authenticate } from './supabase.server';
+import { admin, authenticate } from './supabase.server';
 import { HttpError } from './http';
 import { subjectSchema, topicSchema, uuid } from './validation';
 
@@ -56,8 +56,10 @@ export async function ownedMaterials(request: Request) {
       const result = await client.from('subjects').update({ name }).eq('user_id', userId).eq('id', parse(uuid, id)).select(subjectFields).maybeSingle();
       return required(result.data, result.error) as SubjectRecord;
     },
+    // EXQ-94 revokes direct browser deletes. Keep both filters on server-side
+    // deletes so the reward-preservation trigger only touches the verified owner.
     async deleteSubject(id: string): Promise<{ id: string }> {
-      const result = await client.from('subjects').delete().eq('user_id', userId).eq('id', parse(uuid, id)).select('id').maybeSingle();
+      const result = await admin().from('subjects').delete().eq('user_id', userId).eq('id', parse(uuid, id)).select('id').maybeSingle();
       return required(result.data, result.error);
     },
     async listTopics(subjectId: string): Promise<TopicRecord[]> {
@@ -81,7 +83,7 @@ export async function ownedMaterials(request: Request) {
       return required(result.data, result.error) as TopicRecord;
     },
     async deleteTopic(id: string): Promise<{ id: string }> {
-      const result = await client.from('topics').delete().eq('user_id', userId).eq('id', parse(uuid, id)).select('id').maybeSingle();
+      const result = await admin().from('topics').delete().eq('user_id', userId).eq('id', parse(uuid, id)).select('id').maybeSingle();
       return required(result.data, result.error);
     },
   };

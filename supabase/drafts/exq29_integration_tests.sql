@@ -33,7 +33,7 @@ BEGIN
         status, completed_at
     )
     VALUES (
-        student_a, topic_a, CURRENT_DATE,
+        student_a, topic_a, CURRENT_DATE - 1,
         'completed', now()
     )
     RETURNING id, xp_reward, required_match_score

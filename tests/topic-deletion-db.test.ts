@@ -6,7 +6,7 @@ const db=new PGlite();
 beforeAll(async()=>{
  await db.exec("create role anon;create role authenticated;create role service_role bypassrls;create schema auth;create table auth.users(id uuid primary key);create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;grant usage on schema auth,public to anon,authenticated,service_role;");
  for(const f of (await readdir('supabase/migrations')).filter(f=>f.endsWith('.sql')).sort())await db.exec(await readFile('supabase/migrations/'+f,'utf8'));
- for(const f of ['exq94_01_quest_contract.sql','exq94_02_topic_deletion.sql'])await db.exec(await readFile('supabase/drafts/'+f,'utf8'));
+ // EXQ-113 now includes the EXQ-94 draft contracts in the migration chain.
 },30000);
 afterAll(()=>db.close());
 async function fixture(){
@@ -19,7 +19,7 @@ async function fixture(){
   await db.query("insert into attempts(id,user_id,topic_id,explanation_text,difficulty,prior_attempt_id,topic_title_snapshot,status,request_key,request_payload) values($1,$2,$3,'Explanation','beginner',$4,'Loops','completed',$5,'{}')",[id,user,topic,prior,randomUUID()]);
   await db.query("insert into evaluations(user_id,attempt_id,strengths,gaps,feedback_text,follow_up_question,match_score,needs_more_context,rubric_version,criterion_results,model_identifier,prompt_version) values($1,$2,'[]','[]','Good','Why?',100,false,'v1','[]','test','v1')",[user,id]);
  }
- await db.query("insert into quests(id,user_id,topic_id,quest_date,status,qualifying_attempt_id,completed_at) values($1,$3,$4,current_date,'open',null,null),($2,$3,$4,current_date,'completed',$5,'2026-11-28T12:00:00Z')",[open,done,user,topic,revision]);
+ await db.query("insert into quests(id,user_id,topic_id,quest_date,status,qualifying_attempt_id,completed_at) values($1,$3,$4,current_date,'open',null,null),($2,$3,$4,current_date-1,'completed',$5,'2026-11-28T12:00:00Z')",[open,done,user,topic,revision]);
  await db.query('insert into xp_events(user_id,quest_id,xp_amount) values($1,$2,50)',[user,done]);
  await db.query("insert into user_progress values($1,50,3,'2026-11-28')",[user]);
  await db.query('select consume_evaluation_quota($1)',[user]);
