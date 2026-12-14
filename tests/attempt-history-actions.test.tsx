@@ -12,7 +12,7 @@ import type { RevisionResult } from "../src/lib/revision-client";
 
 afterEach(cleanup);
 
-const scored = { strengths: ["s"], gaps: ["g"], summary: "A saved evaluation.", followUpQuestion: "q", matchScore: 80, needsMoreContext: false };
+const scored = { strengths: ["s"], gaps: ["g"], summary: "A saved evaluation.", followUpQuestion: "What stops this loop?", matchScore: 80, needsMoreContext: false };
 const revised = { strengths: ["better"], gaps: [], summary: "A stronger revision.", followUpQuestion: "q2", matchScore: 92, needsMoreContext: false };
 
 function historyWith(status: string): (topicId: string) => Promise<HistoryResult> {
@@ -24,6 +24,17 @@ function historyWith(status: string): (topicId: string) => Promise<HistoryResult
 }
 
 describe("AttemptHistory actions (EXQ-108/109 wiring)", () => {
+  it("handles old feedback with no question while revising", async () => {
+    const loadAttempt = async (): Promise<AttemptResult> => ({
+      ok: true,
+      attempt: { id: "a1", topicId: "t1", topicTitle: "Loops", explanation: "Loops repeat.", difficulty: "beginner", status: "completed", createdAt: "2026-12-04T09:15:00Z", evaluation: {...scored, followUpQuestion: " "} },
+    });
+    render(<AttemptHistory topicId="t1" topicTitle="Loops" loadHistory={historyWith("completed")} loadAttempt={loadAttempt} />);
+    fireEvent.click(await screen.findByRole("button", { name: /completed/i }));
+    fireEvent.click(await screen.findByRole("button", { name: "Revise this attempt" }));
+    expect(screen.getByText(/No follow-up question was saved/)).toBeInTheDocument();
+  });
+
   it("offers Retry for a failed attempt and shows the new evaluation", async () => {
     const loadAttempt = async (): Promise<AttemptResult> => ({
       ok: true,
@@ -52,6 +63,7 @@ describe("AttemptHistory actions (EXQ-108/109 wiring)", () => {
     fireEvent.click(await screen.findByRole("button", { name: /completed/i }));
     fireEvent.click(await screen.findByRole("button", { name: "Revise this attempt" }));
 
+    expect(screen.getByText("What stops this loop?")).toBeInTheDocument();
     const editor = screen.getByLabelText("Your revised explanation of Loops");
     fireEvent.change(editor, { target: { value: "An improved explanation that closes the gap nicely." } });
     fireEvent.click(screen.getByRole("button", { name: "Submit revision" }));
