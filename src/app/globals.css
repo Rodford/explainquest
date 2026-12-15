@@ -763,3 +763,19 @@ h1 {
   display: inline-block;
   white-space: nowrap;
 }
+
+/* ---- Subjects/topics management (EXQ-107) ---- */
+.inline-form { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 12px 0; }
+.inline-form input {
+  padding: 8px 10px;
+  background: #0f172a;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  font-size: 15px;
+  flex: 1 1 200px;
+}
+.inline-form input:focus { outline: none; border-color: #7c3aed; }
+.subject-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.subject-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.topic-card-actions { display: flex; gap: 8px; margin-top: 10px; }
