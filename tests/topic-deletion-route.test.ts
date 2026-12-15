@@ -1,6 +1,8 @@
 import {beforeEach,it,expect,vi} from 'vitest';
 const m=vi.hoisted(()=>({authenticate:vi.fn(),admin:vi.fn(),rpc:vi.fn()}));
 vi.mock('@/lib/supabase.server',()=>({authenticate:m.authenticate,admin:m.admin}));
+vi.mock('server-only',()=>({}));
+vi.mock('@/lib/materials.server',()=>({ownedMaterials:vi.fn()}));
 import {GET,DELETE} from '../src/app/api/topics/[id]/route';
 import {HttpError} from '../src/lib/http';
 const id='11111111-1111-4111-8111-111111111111',context={params:Promise.resolve({id})};
@@ -32,4 +34,3 @@ it('missing/foreign, stale confirmation and database failures have safe response
   expect(await r.text()).not.toContain('private database details');
  }
 });
-
