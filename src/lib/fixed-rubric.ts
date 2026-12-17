@@ -23,6 +23,14 @@ RUBRIC RULES:
 - Do not require information unsupported by the notes.
 - Do not assume a fixed number of concepts.
 
+Before returning the rubric, check each proposed criterion:
+- A student who demonstrates a rule should not have to state its
+  practical benefit to earn the same credit a second time. Keep a
+  benefit separate only if it tests a different rule or mechanism.
+- If two claims could be independently true or false, preserve their
+  separate conditions and outcomes. Keep every essential rule.
+- Check for overlap across the whole list, including synonyms.
+
 CONTEXT VALIDATION:
 If the notes are insufficient or contradictory,
 return needsMoreContext true, a specific contextIssue,
@@ -71,6 +79,11 @@ FEEDBACK:
 - Do not invent weaknesses.
 - Provide a supportive summary.
 - Provide one relevant follow-up question.
+
+Assess each ID independently. Credit evidence only for what it
+demonstrates. A missing concept on another ID must not lower the
+status for the current ID. When a rule is demonstrated in other
+words, do not downgrade it for omitting its motivation.
 
 Do not calculate a numerical score or award XP.
 Return only the structured response.
