@@ -779,3 +779,13 @@ h1 {
 .subject-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .subject-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .topic-card-actions { display: flex; gap: 8px; margin-top: 10px; }
+
+/* ---- Feedback-state clarity (EXQ-127): non-color cues (WCAG 2.1 SC 1.4.1) ---- */
+/* Decorative icons so success / attention / warning / error states are
+   distinguishable without relying on color. The visible text labels (Strengths,
+   Gaps, "More context needed", the alert message) still carry the meaning, so
+   these ::before marks are purely reinforcing and are not exposed as content. */
+.strength-heading::before { content: "✓ "; }
+.gap-heading::before { content: "! "; }
+.context-warning strong::before { content: "⚠ "; }
+.explain-alert::before { content: "⚠ "; }
