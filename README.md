@@ -413,7 +413,8 @@ The configured development protection requires an approving review and an up-to-
 - [ ] Deliver quests, XP, achievements, streaks, and progress views
 - [ ] Add profile preferences and complete user-management flows
 - [ ] Add voice, PDF import, invitations, and recommended quests
-- [ ] Finalize licensing, deployment documentation, and a public release
+- [x] Add MIT licensing and consistent package metadata
+- [ ] Finalize deployment documentation and a public release
 
 Next sprint planning focuses on database, backend integration, and user management. Specific ownership, delivery dates, and completion criteria must be agreed in Jira; this roadmap is not a promise that every item belongs to the next sprint.
 
@@ -445,9 +446,9 @@ Next sprint planning focuses on database, backend integration, and user manageme
 
 ## License
 
-**License pending team approval.** The team has not confirmed an open-source license or added a `LICENSE` file.
+ExplainQuest is licensed under the MIT License. See the [LICENSE](LICENSE) file for the full license text.
 
-The current package metadata declares `ISC`; this conflicts with the pending team decision and needs reconciliation. Do not treat that metadata as confirmation of an agreed licensing choice. Once approved, update the package metadata, lockfile, this section, and the repository’s license file consistently.
+Third-party dependencies remain subject to their respective licenses.
 
 ## Support
 
