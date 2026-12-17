@@ -139,6 +139,7 @@ export default function ExplanationWorkspace({
           <label htmlFor="explanation">Your explanation</label>
           <span className={`explain-count${overLimit ? " over" : ""}`} aria-live="polite">
             {trimmedLength.toLocaleString()} / {MAX_EXPLANATION_CHARS.toLocaleString()} characters
+            {overLimit ? " (over limit)" : ""}
           </span>
         </div>
 
