@@ -517,7 +517,13 @@ BEGIN
       FOREACH tbl IN ARRAY ARRAY['subjects','topics','reference_notes','attempts','evaluations'] LOOP
         target_id := (f->>tbl)::uuid;
         FOREACH operation IN ARRAY ARRAY['SELECT','INSERT','UPDATE','DELETE'] LOOP
-          expected_allow := access_kind='owner' AND (operation='SELECT' OR tbl IN ('subjects','topics','reference_notes'));
+          -- EXQ-113 routes subject and topic deletion through the server.
+          -- Owners can still delete their own reference notes directly.
+          expected_allow := access_kind='owner' AND (
+            operation='SELECT'
+            OR (operation IN ('INSERT','UPDATE') AND tbl IN ('subjects','topics','reference_notes'))
+            OR (operation='DELETE' AND tbl='reference_notes')
+          );
           inserted_id := gen_random_uuid();
           assignment := CASE tbl WHEN 'subjects' THEN 'name=''EXQ23 changed subject'''
             WHEN 'topics' THEN 'title=''EXQ23 changed topic'''
