@@ -6,6 +6,7 @@ import { studyFetch } from "@/lib/auth-client";
 import { submitExplanationRequest } from "@/lib/submit-client";
 import type { QuestDay } from "@/lib/quests";
 import ExplanationWorkspace from "./explain/ExplanationWorkspace";
+import QuestProgress from "./QuestProgress";
 
 type Practice = { quest: string; topicId: string };
 
@@ -64,7 +65,7 @@ export default function DailyQuests({ practice }: { practice?: Practice }) {
       </p>}
       {day && <>
         <p aria-live="polite">Level {day.level} · {day.xp} XP</p>
-        <progress aria-label="XP toward next level" value={day.xp % day.levelSize} max={day.levelSize} />
+        <QuestProgress key={day.date} xp={day.xp} levelSize={day.levelSize} />
         <p className="muted">{day.date} · {day.timezone} · Score 70 or higher to earn 50 XP per quest.</p>
         {!day.quests.length && <p>No quests yet. Add a topic to get started.</p>}
         <ul>
