@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>While loops · ExplainQuest prototype</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f6f6ff;--mute:#b9c2dc;--violet:#c1afff;--mint:#7ce9c6;--edge:#36405d;--panel:#19223b}
+body{margin:0;background:radial-gradient(ellipse at 85% 0%,#221d47,transparent 54%),#0e1529;color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif;min-height:100vh}
+main{max-width:1100px;margin:auto;padding:0 32px 28px}
+header,.row,footer,.brand,.head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid var(--edge);padding:22px 0}
+.brand{font-weight:700;letter-spacing:-.5px;font-size:21px;gap:10px}
+svg{width:32px;height:32px}
+.small,footer{color:var(--mute);font-size:14px}
+.head{margin:26px 0 20px}
+h1,h2,h3,p,blockquote{margin:0}
+h1{font-size:clamp(32px,5vw,44px);line-height:1.15;letter-spacing:-1.5px}
+h2{font-size:23px;line-height:1.3;letter-spacing:-.4px}
+h3{font-size:17px}
+.head p{margin-top:6px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:1fr 1.17fr;gap:20px}
+section{background:var(--panel);border:1px solid var(--edge);padding:26px;border-radius:20px}
+section+section{background:linear-gradient(120deg,#252846,#1a213c);border-color:#665793}
+.tag{font-size:12px;font-weight:bold;letter-spacing:1.6px;color:var(--violet);text-transform:uppercase;margin-bottom:6px}
+.score{position:relative;flex:none;width:84px;aspect-ratio:1;display:grid;place-items:center;background:conic-gradient(var(--tone,var(--violet)) var(--fill,38%),#414966 0);border-radius:50%}
+.score b{background:var(--panel);width:72px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:25px;letter-spacing:-.7px}
+blockquote{font-size:16px;color:#eceaff;border-left:3px solid var(--violet);padding-left:14px;margin:21px 0}
+ul{padding:0;list-style:none;margin:14px 0 18px}
+li{border-bottom:1px solid var(--edge);padding:10px 0;display:flex;align-items:center;justify-content:space-between;gap:8px}
+li span{font-size:14px;font-weight:600}
+.good{color:var(--mint)}.bad{color:#ffadbb}.part{color:#ffd08a}
+summary{cursor:pointer;color:var(--violet);font-weight:bold}
+details p{color:var(--mute);font-size:15px;margin-top:10px}
+button{font:inherit;font-weight:600;color:var(--ink);cursor:pointer;background:transparent;border:1px solid #596384;border-radius:10px;padding:10px 16px}
+button:hover,label:hover{background:#303655}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ffd08a;outline-offset:3px}
+.switch{margin:16px 0;display:flex;border-radius:11px;background:#11182d;padding:4px;gap:3px}
+.switch button{flex:1;border:0;padding:8px 4px;border-radius:8px;font-size:14px;color:var(--mute)}
+.switch [aria-pressed=true]{background:#514285;color:white}
+fieldset{border:0;margin:16px 0;padding:0;min-width:0}
+legend{padding:0;margin-bottom:10px}
+label{display:flex;align-items:center;gap:10px;border:1px solid #495478;border-radius:10px;padding:11px 12px;cursor:pointer;margin-bottom:8px;font-size:15px}
+label:has(:checked){border-color:var(--violet);background:#363059}
+input{accent-color:var(--violet);flex:none;width:17px;height:17px;margin:0}
+.primary{background:var(--violet);width:100%;color:#191333;border:0;padding:13px}
+.primary:hover{background:#d8caff}
+.tip{color:var(--mute);font-size:14px;margin-top:15px}
+#result .score{--tone:var(--mint)}
+#result .row{margin:18px 0}
+.action{padding:16px;background:#11192f;border-radius:12px;margin:16px 0}
+.action p{margin-top:4px}
+aside{margin:18px 0;color:#d9e0f6;font-size:15px;display:flex;gap:10px;align-items:baseline}
+aside b{white-space:nowrap;color:var(--mint)}
+footer{padding-top:14px;border-top:1px solid var(--edge)}
+@media(max-width:800px){.grid{grid-template-columns:1fr}main{padding:0 18px 24px;max-width:610px}section{padding:20px}.head{align-items:start}.head button{font-size:14px;white-space:nowrap;padding:8px 10px}aside,footer,footer span{display:block}aside b{display:block}header .small{text-align:right;font-size:12px}.brand{font-size:18px;gap:6px}li{font-size:15px}.score{width:74px}.score b{width:64px;font-size:22px}h2{font-size:21px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><svg aria-hidden="true" viewBox="0 0 36 36" fill="none"><path d="M18 2 33 10v16l-15 8L3 26V10Z" fill="#bfaaff"/><path d="m10 18 5 5 11-11" stroke="#21183f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>ExplainQuest</div><span class="small">Offline prototype · Fixed examples</span></header>
+<div class="head"><div><h1>While loops</h1><p>What changed in your explanation?</p></div><button id="reset">Start over</button></div>
+<div class="grid">
+<section aria-labelledby="original">
+<div class="row"><div><div class="tag">01 · Original attempt</div><h2 id="original">Full topic</h2><p class="small">1.5 of 4 points · Rounded</p></div><div class="score"><b>38%</b></div></div>
+<blockquote>“A while loop checks its condition before each pass. It always runs once. The counter changes.”</blockquote>
+<ul><li>Condition <span class="good">Correct</span></li><li>Loop termination <span class="part">Missing</span></li><li>Initially false condition <span class="bad">Incorrect</span></li><li>Counter update <span class="part">Partial</span></li></ul>
+<details><summary>Read the original notes</summary><p>A while loop tests its condition before each iteration. Loop termination occurs when the condition becomes false. An initially false condition skips the body. A counter update can move the counter toward a stopping value.</p></details>
+</section>
+<section aria-labelledby="practice">
+<div class="tag">02 · Gap-focused practice</div>
+<h2 id="practice">When does the loop stop?</h2>
+<div id="choose">
+<div class="switch" role="group" aria-label="Choose practice scope"><button id="one" aria-pressed="true">One gap</button><button id="two" aria-pressed="false">Two gaps</button></div>
+<p id="scope" class="small"></p>
+<fieldset><legend>Pick a sample student answer</legend><div id="answers"></div></fieldset>
+<button class="primary" id="show">Show focused score →</button>
+<p class="tip">These examples have preset results. No text is sent or saved.</p>
+</div>
+<div id="result" hidden>
+<div class="row"><div><h3 tabindex="-1" id="outcome"></h3><p class="small" id="points"></p></div><div class="score" id="ring"><b id="percent"></b></div></div>
+<blockquote id="quote"></blockquote>
+<p id="feedback"></p>
+<div class="action"><h3 class="good">Try next</h3><p id="next"></p></div>
+<button class="primary" id="back">Try another example</button>
+<p class="tip" id="history"></p>
+</div>
+</section>
+</div>
+<aside><b>For instructors</b><span id="annotation">Check which concepts the student practiced before reading the percentage. The original attempt stays visible for comparison.</span></aside>
+<footer><span>EXQ-134 · Week 4 design review</span><span>Scores describe coverage. They are not course grades.</span></footer>
+</main>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const examples = [
+  ['The loop exits when the condition is false.',1,'Correct','You explained the exit condition.','Give a real example of a loop that stops when a condition becomes false.'],
+  ['The condition decides when the loop stops.',0.5,'Partial','You connected the condition to the end of the loop.','State which condition value stops the loop.'],
+  ['The counter increases by one.',0,'Missing','This describes an update but leaves out the exit rule.','Use your notes to explain when the loop stops.'],
+  ['The loop exits whenever the condition is true.',0,'Incorrect','A true condition allows another pass.','Correct the condition value that ends the loop.']
+];
+const pair = ['It exits when false. The counter changes.',1.5,'One correct, one partial','The exit rule is correct. The counter update still needs a link to the stopping value.','Explain how the counter moves toward the stopping value.'];
+let count = 1;
+function choose(n) {
+  count = n;
+  el('choose').hidden = false;
+  el('result').hidden = true;
+  el('one').setAttribute('aria-pressed',String(n === 1));
+  el('two').setAttribute('aria-pressed',String(n === 2));
+  el('practice').textContent = n === 1 ? 'When does the loop stop?' : 'How does the counter help it stop?';
+  el('scope').textContent = n === 1 ? 'Assess only loop termination.' : 'Assess loop termination and the counter update.';
+  el('answers').replaceChildren();
+  (n === 1 ? examples : [pair]).forEach((data,i) => {
+    const label = document.createElement('label');
+    const input = document.createElement('input');
+    input.type = 'radio';
+    input.name = 'sample';
+    input.value = String(i);
+    input.checked = i === 0;
+    label.append(input,data[0]);
+    el('answers').append(label);
+  });
+  el('annotation').textContent = n === 1 ?
+    'Only the exit rule will be assessed. The claim that a loop always runs once is still unresolved.' :
+    'The retry covers two of the four original concepts. Check which gap remains after the student responds.';
+}
+el('one').onclick = () => choose(1);
+el('two').onclick = () => choose(2);
+el('reset').onclick = () => { choose(1); document.querySelector('details').open = false; window.scrollTo(0,0); };
+el('show').onclick = () => {
+  const sample = Number(document.querySelector('input:checked').value);
+  const [answer,credit,label,feedback,action] = count === 1 ? examples[sample] : pair;
+  const percent = Math.round(100*credit/count)+'%';
+  el('outcome').textContent = label;
+  el('points').textContent = credit+' of '+count+' · '+(count === 1 ? 'Loop termination only' : 'Termination and counter update');
+  el('ring').style.setProperty('--fill',percent);
+  el('percent').textContent = percent;
+  el('quote').textContent = '“'+answer+'”';
+  el('feedback').textContent = feedback;
+  el('next').textContent = action;
+  el('history').textContent = 'Full topic remains 38% across four concepts. This result covers '+(count === 1 ? 'one selected gap.' : 'two selected gaps.');
+  el('annotation').textContent = count === 2 ?
+    'The counter update is the only remaining gap in this retry. The student still needs separate practice on a condition that starts false.' :
+    credit === 1 ? 'The student can now explain when the loop ends. The 100% covers only that concept. Their claim that every loop runs once still needs attention.' :
+    'Compare the new sentence with the original explanation. The next action targets the exit rule, even if the student mentioned a different concept.';
+  el('choose').hidden = true;
+  el('result').hidden = false;
+  el('outcome').focus();
+};
+el('back').onclick = () => {
+  const selected = document.querySelector('input:checked');
+  choose(count);
+  const current = document.querySelectorAll('input')[Number(selected.value)];
+  current.checked = true;
+  current.focus();
+};
+choose(1);
+</script>
+</body>
+</html>
