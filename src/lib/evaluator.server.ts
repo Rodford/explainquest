@@ -7,19 +7,43 @@ import { conceptAssessmentProviderSchema, buildEvaluation } from './concept-scor
 import type { Evaluator } from './submission';
 import { providerRequest } from './provider-retry';
 import { EVALUATION_PROMPT } from './evaluation-prompt';
+import { createFixedRubricPipeline, type RubricRepository } from './fixed-rubric-pipeline';
+import { requestFixedRubric } from './fixed-rubric-provider.server';
 
-export const evaluate: Evaluator = async (
-  input,
-  context,
-  hooks
-) => {
+// A server caller can bind a reviewed, read-only set of rubrics. No request
+// body can select a rubric or enable this path. Never generate one on a miss.
+export function createPinnedEvaluator(scope: string, read: RubricRepository['get']): Evaluator {
+  const pipeline = createFixedRubricPipeline({
+    async get(key) {
+      const rubric = await read(key);
+      if (rubric == null) throw new Error('Missing pinned rubric');
+      return rubric;
+    },
+    async putIfAbsent() { throw new Error('Pinned rubrics are read-only'); },
+  }, requestFixedRubric, env.OPENAI_MODEL);
+  return async (input, context, hooks) => {
+    if (context.priorExplanation !== null || input.priorAttemptId != null) {
+      throw new Error('Pinned evaluation requires a standalone explanation');
+    }
+    if (sparse(context.notes)) return evaluate(input, context, hooks);
+    const { evaluation } = await pipeline({
+      scope, topic: context.topic, notes: context.notes,
+      difficulty: input.difficulty, explanation: input.explanation,
+    }, {
+      beforeRetry: hooks.beforeRetry,
+      async beforeAdditionalCall() { throw new Error('Unexpected extra provider call'); },
+    });
+    return evaluation;
+  };
+}
+
+function sparse(notes: string) {
+  return notes.trim().split(/\s+/).filter(Boolean).length < 30;
+}
+
+export const evaluate: Evaluator = async (input, context, hooks) => {
   // Detect missing or sparse reference notes.
-  const wordCount = context.notes
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean).length;
-
-  if (wordCount < 30) {
+  if (sparse(context.notes)) {
     const evaluation = evaluationSchema.parse({
       strengths: [
         'An explanation was submitted for evaluation.',
