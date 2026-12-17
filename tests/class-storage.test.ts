@@ -82,3 +82,42 @@ it('preserves saved text and checks enrollment and instructor grants on each req
   await db.exec('set role anon');
   await expect(read()).rejects.toMatchObject({ code: '42501' });
 });
+
+it('isolates two classes, their rosters and their materials across enrollment changes', async () => {
+  const outsider = randomUUID();
+  await db.exec('reset role');
+  await db.query('insert into auth.users values ($1)', [outsider]);
+  await signIn(otherInstructor);
+  const { rows: [first, second] } = await db.query<{id: string}>(
+    "insert into classes(name) values ('Writing'), ('Design') returning id"
+  );
+  const { rows: [reading] } = await db.query<{id: string}>(
+    "insert into class_materials(class_id,title,content) values ($1,'Essay','Original text') returning id", [first.id]
+  );
+  const enroll = () => db.query(
+    'insert into class_memberships(class_id,student_id) values ($1,$2) on conflict (class_id,student_id) do nothing',
+    [first.id, student]
+  );
+  await enroll();
+  await enroll();
+  expect((await db.query('select student_id from class_memberships where class_id=$1', [first.id])).rows)
+    .toEqual([{ student_id: student }]);
+  expect((await db.query("update class_materials set content='Edited' where class_id=$1 and id=$2 returning id",
+    [second.id, reading.id])).rows).toEqual([]);
+  await signIn(outsider);
+  expect((await db.query('select id from classes where id=$1', [first.id])).rows).toEqual([]);
+  expect((await db.query('select student_id from class_memberships where class_id=$1', [first.id])).rows).toEqual([]);
+  expect((await db.query('select content from class_materials where id=$1', [reading.id])).rows).toEqual([]);
+  await signIn(student);
+  await expect(db.query("insert into class_materials(class_id,title,content) values ($1,'Extra','Draft')", [first.id]))
+    .rejects.toMatchObject({ code: '42501' });
+  expect((await db.query('select content from class_materials where id=$1', [reading.id])).rows)
+    .toEqual([{ content: 'Original text' }]);
+  expect((await db.query('select id from classes where id=$1', [second.id])).rows).toEqual([]);
+  await signIn(otherInstructor);
+  const remove = () => db.query('delete from class_memberships where class_id=$1 and student_id=$2', [first.id, student]);
+  await remove();
+  await remove();
+  await signIn(student);
+  expect((await db.query('select content from class_materials where id=$1', [reading.id])).rows).toEqual([]);
+});
