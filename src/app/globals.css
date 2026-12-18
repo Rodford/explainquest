@@ -789,3 +789,46 @@ h1 {
 .gap-heading::before { content: "! "; }
 .context-warning strong::before { content: "⚠ "; }
 .explain-alert::before { content: "⚠ "; }
+
+/* ---- Class-material journeys prototype (EXQ-123) ---- */
+.classroom-section-heading { font-size: 18px; color: #a78bfa; margin: 0 0 12px; }
+.classroom-muted { color: #94a3b8; font-size: 14px; }
+.classroom-class-list,
+.classroom-material-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.classroom-class {
+  width: 100%; text-align: left; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 12px 14px; background: #0f172a; color: #e2e8f0; border: 1px solid #334155; border-radius: 8px;
+  cursor: pointer; font-family: inherit; font-size: 15px;
+}
+.classroom-class:hover { border-color: #475569; }
+.classroom-class.selected { border-color: #7c3aed; background: #1e1b4b; }
+.classroom-class-name { font-weight: bold; }
+.classroom-material {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+  padding: 12px 14px; background: #0f172a; border: 1px solid #334155; border-radius: 8px;
+}
+.classroom-material-title { margin: 0 0 4px; font-weight: bold; }
+.classroom-actions { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+.classroom-new { margin-top: 16px; }
+.classroom-secondary {
+  padding: 10px 16px; background: transparent; color: #e2e8f0; border: 1px solid #475569;
+  border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 14px;
+}
+.classroom-secondary:hover { border-color: #7c3aed; }
+.classroom-secondary:disabled { opacity: 0.5; cursor: default; }
+.classroom-editor label { display: block; margin: 16px 0 6px; font-weight: bold; }
+.classroom-editor input,
+.classroom-editor textarea {
+  width: 100%; padding: 10px 12px; background: #0f172a; color: #e2e8f0;
+  border: 1px solid #334155; border-radius: 8px; font-family: inherit; font-size: 15px;
+}
+.classroom-editor input:focus,
+.classroom-editor textarea:focus { outline: none; border-color: #7c3aed; }
+.classroom-success {
+  margin: 0 0 16px; background: #052e16; border: 1px solid #15803d; color: #bbf7d0;
+  border-radius: 8px; padding: 12px 14px; font-size: 14px;
+}
+.classroom-success::before { content: "\2713  "; }
+.classroom-reader-article { margin-top: 16px; padding: 16px; background: #0f172a; border: 1px solid #334155; border-radius: 8px; }
+.classroom-reader-article h3 { margin-top: 0; }
+.classroom-reader-body { white-space: pre-wrap; line-height: 1.6; color: #e2e8f0; }
