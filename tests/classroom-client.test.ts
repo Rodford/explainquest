@@ -1,0 +1,62 @@
+import { describe, it, expect } from "vitest";
+import { makeMockClassroom } from "../src/lib/classroom-client";
+
+describe("makeMockClassroom", () => {
+  it("lists provisioned classes for the instructor scenario", async () => {
+    const res = await makeMockClassroom("instructor", 0).listClasses();
+    expect(res.ok).toBe(true);
+    if (res.ok) expect(res.classes.length).toBe(2);
+  });
+
+  it("lists a single enrolled class for the student scenario", async () => {
+    const res = await makeMockClassroom("student", 0).listClasses();
+    expect(res.ok).toBe(true);
+    if (res.ok) expect(res.classes.map((c) => c.id)).toEqual(["c1"]);
+  });
+
+  it("returns access denied for the access-denied scenario", async () => {
+    const res = await makeMockClassroom("instructorAccessDenied", 0).listClasses();
+    expect(res.ok).toBe(false);
+    if (!res.ok) expect(res.kind).toBe("accessDenied");
+  });
+
+  it("returns a load failure for the load-failure scenario", async () => {
+    const res = await makeMockClassroom("instructorLoadFailure", 0).listClasses();
+    expect(res.ok).toBe(false);
+    if (!res.ok) expect(res.kind).toBe("loadFailure");
+  });
+
+  it("returns no material for an empty class", async () => {
+    const res = await makeMockClassroom("instructorEmpty", 0).listMaterials("c1");
+    expect(res.ok).toBe(true);
+    if (res.ok) expect(res.materials).toEqual([]);
+  });
+
+  it("creates material and includes it on the next listing", async () => {
+    const client = makeMockClassroom("instructor", 0);
+    const created = await client.createMaterial("c1", { title: "New note", content: "Body text" });
+    expect(created.ok).toBe(true);
+
+    const listed = await client.listMaterials("c1");
+    expect(listed.ok).toBe(true);
+    if (listed.ok) expect(listed.materials.some((m) => m.title === "New note")).toBe(true);
+  });
+
+  it("returns a save failure when saving is configured to fail", async () => {
+    const res = await makeMockClassroom("instructorSaveFailure", 0).createMaterial("c1", { title: "x", content: "y" });
+    expect(res.ok).toBe(false);
+    if (!res.ok) expect(res.kind).toBe("saveFailure");
+  });
+
+  it("updates an existing material", async () => {
+    const res = await makeMockClassroom("instructor", 0).updateMaterial("cm1", { title: "Renamed" });
+    expect(res.ok).toBe(true);
+    if (res.ok) expect(res.material.title).toBe("Renamed");
+  });
+
+  it("reports notFound when updating a missing material", async () => {
+    const res = await makeMockClassroom("instructor", 0).updateMaterial("missing", { title: "x" });
+    expect(res.ok).toBe(false);
+    if (!res.ok) expect(res.kind).toBe("notFound");
+  });
+});
