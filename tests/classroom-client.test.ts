@@ -59,6 +59,25 @@ describe("makeMockClassroom", () => {
     expect(res.ok).toBe(false);
     if (!res.ok) expect(res.kind).toBe("notFound");
   });
+
+  it("reads a material by id", async () => {
+    const res = await makeMockClassroom("instructor", 0).getMaterial("c1", "cm1");
+    expect(res.ok).toBe(true);
+    if (res.ok) expect(res.material.id).toBe("cm1");
+  });
+
+  it("getMaterial does not reveal a material that belongs to another class", async () => {
+    // cm1 belongs to c1; requesting it under c2 must not return it.
+    const res = await makeMockClassroom("instructor", 0).getMaterial("c2", "cm1");
+    expect(res.ok).toBe(false);
+    if (!res.ok) expect(res.kind).toBe("notFound");
+  });
+
+  it("getMaterial reports notFound for a missing id", async () => {
+    const res = await makeMockClassroom("instructor", 0).getMaterial("c1", "missing");
+    expect(res.ok).toBe(false);
+    if (!res.ok) expect(res.kind).toBe("notFound");
+  });
 });
 
 describe("realClassroomClient", () => {
@@ -71,6 +90,23 @@ describe("realClassroomClient", () => {
     expect(res.ok).toBe(true);
     if (res.ok) expect(res.classes).toEqual([{ id: "c1", name: "Intro" }]);
     expect(fetchMock).toHaveBeenCalledWith("/api/classes", { method: "GET" });
+  });
+
+  it("reads a single material from the scoped GET url", async () => {
+    const material = { id: "m1", classId: "c1", title: "Welcome", content: "Body", updatedAt: "2026-12-19T00:00:00.000Z" };
+    const fetchMock = vi.fn(async (_url: RequestInfo | URL, _init?: RequestInit) => json(material));
+    const res = await realClassroomClient(fetchMock).getMaterial("c1", "m1");
+    expect(res.ok).toBe(true);
+    if (res.ok) expect(res.material).toEqual(material);
+    expect(fetchMock).toHaveBeenCalledWith("/api/classes/c1/materials/m1", { method: "GET" });
+  });
+
+  it("maps a 404 single read to notFound (cross-class or missing id)", async () => {
+    const fetchMock = vi.fn(async (_url: RequestInfo | URL, _init?: RequestInit) =>
+      json({ error: "Class or material unavailable." }, 404));
+    const res = await realClassroomClient(fetchMock).getMaterial("c2", "m1");
+    expect(res.ok).toBe(false);
+    if (!res.ok) expect(res.kind).toBe("notFound");
   });
 
   it("creates material via POST and maps the response", async () => {
