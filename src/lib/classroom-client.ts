@@ -1,8 +1,10 @@
-// EXQ-123: fixture-backed client for the instructor and student class-material
-// journeys. Prototype only — no network calls, nothing is persisted. Types mirror
-// the real contract in classes.server.ts (ClassRecord, ClassMaterial) so a real
-// client can be dropped in later. Access denial matches checkInstructorGrant's
-// 403 "Instructor access is required.".
+// EXQ-123/125: client for the instructor and student class-material journeys.
+// makeMockClassroom drives the prototype (EXQ-123) with in-memory data;
+// realClassroomClient (EXQ-125) talks to the EXQ-124 routes. Both satisfy the
+// same ClassroomClient interface, so the screens don't change between them.
+// Types mirror the real contract in classes.server.ts (ClassRecord,
+// ClassMaterial). Access denial matches checkInstructorGrant's 403 "Instructor
+// access is required.".
 
 export type ClassRole = "instructor" | "student";
 
@@ -35,7 +37,7 @@ export type ClassroomClient = {
   listClasses(): Promise<ClassroomResult<{ classes: ClientClass[] }>>;
   listMaterials(classId: string): Promise<ClassroomResult<{ materials: ClientClassMaterial[] }>>;
   createMaterial(classId: string, draft: MaterialDraft): Promise<ClassroomResult<{ material: ClientClassMaterial }>>;
-  updateMaterial(id: string, patch: Partial<MaterialDraft>): Promise<ClassroomResult<{ material: ClientClassMaterial }>>;
+  updateMaterial(classId: string, materialId: string, patch: Partial<MaterialDraft>): Promise<ClassroomResult<{ material: ClientClassMaterial }>>;
 };
 
 export type ClassroomScenario =
@@ -105,15 +107,95 @@ export function makeMockClassroom(scenario: ClassroomScenario = "instructor", de
       materials.push(material);
       return ok({ material });
     },
-    async updateMaterial(materialId, patch) {
+    async updateMaterial(classId, materialId, patch) {
       await wait();
       if (scenario === "instructorSaveFailure") return saveFailed;
-      const m = materials.find((x) => x.id === materialId);
+      const m = materials.find((x) => x.id === materialId && x.classId === classId);
       if (!m) return { ok: false, kind: "notFound", message: "That material couldn't be found." };
       if (patch.title !== undefined) m.title = patch.title.trim();
       if (patch.content !== undefined) m.content = patch.content.trim();
       m.updatedAt = new Date().toISOString();
       return ok({ material: { ...m } });
     },
+  };
+}
+
+// ---- Real client (EXQ-125): talks to the EXQ-124 routes ---------------------
+// Pass studyFetch from auth-client as fetchImpl so the session bearer token is
+// attached. Every response is normalized to one ClassroomResult.
+
+const mapClass = (r: any): ClientClass => ({ id: String(r?.id ?? ""), name: String(r?.name ?? "") });
+const mapMaterial = (r: any): ClientClassMaterial => ({
+  id: String(r?.id ?? ""),
+  classId: String(r?.classId ?? r?.class_id ?? ""),
+  title: String(r?.title ?? ""),
+  content: String(r?.content ?? ""),
+  updatedAt: String(r?.updatedAt ?? r?.updated_at ?? ""),
+});
+
+const defaultMessage: Record<ClassroomErrorKind, string> = {
+  accessDenied: "Instructor access is required.",
+  notFound: "That class or material couldn't be found.",
+  saveFailure: "Couldn't save your changes. Try again.",
+  loadFailure: "Couldn't load this class. Try again.",
+  unknown: "Something went wrong. Try again.",
+};
+
+async function cRequest<T>(
+  url: string,
+  init: RequestInit,
+  fetchImpl: typeof fetch,
+  fallbackKind: ClassroomErrorKind,
+  map: (data: any) => T,
+): Promise<ClassroomResult<T>> {
+  let response: Response;
+  try {
+    response = await fetchImpl(url, init);
+  } catch {
+    return { ok: false, kind: fallbackKind, message: "Couldn't reach the server. Check your connection and try again." };
+  }
+  let data: unknown = null;
+  try {
+    data = await response.json();
+  } catch {
+    data = null;
+  }
+  if (!response.ok) {
+    const status = response.status;
+    const kind: ClassroomErrorKind =
+      status === 401 || status === 403 ? "accessDenied" :
+      status === 404 ? "notFound" : fallbackKind;
+    const serverMessage = (data as { error?: unknown } | null)?.error;
+    return { ok: false, kind, message: typeof serverMessage === "string" ? serverMessage : defaultMessage[kind] };
+  }
+  return { ok: true, ...map(data) } as ClassroomResult<T>;
+}
+
+export function realClassroomClient(fetchImpl: typeof fetch = fetch): ClassroomClient {
+  return {
+    listClasses: () =>
+      cRequest("/api/classes", { method: "GET" }, fetchImpl, "loadFailure", (d) => ({
+        classes: Array.isArray(d) ? d.map(mapClass) : [],
+      })),
+    listMaterials: (classId) =>
+      cRequest(`/api/classes/${encodeURIComponent(classId)}/materials`, { method: "GET" }, fetchImpl, "loadFailure", (d) => ({
+        materials: Array.isArray(d) ? d.map(mapMaterial) : [],
+      })),
+    createMaterial: (classId, draft) =>
+      cRequest(
+        `/api/classes/${encodeURIComponent(classId)}/materials`,
+        { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(draft) },
+        fetchImpl,
+        "saveFailure",
+        (d) => ({ material: mapMaterial(d) }),
+      ),
+    updateMaterial: (classId, materialId, patch) =>
+      cRequest(
+        `/api/classes/${encodeURIComponent(classId)}/materials/${encodeURIComponent(materialId)}`,
+        { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(patch) },
+        fetchImpl,
+        "saveFailure",
+        (d) => ({ material: mapMaterial(d) }),
+      ),
   };
 }

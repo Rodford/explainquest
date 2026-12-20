@@ -74,7 +74,15 @@ function MaterialForm({
   );
 }
 
-export default function InstructorClassWorkspace({ client }: { client: ClassroomClient }) {
+// canManage gates the editing controls. Default true (instructor editor + demo);
+// a non-instructor surface can pass false to render the material read-only.
+export default function InstructorClassWorkspace({
+  client,
+  canManage = true,
+}: {
+  client: ClassroomClient;
+  canManage?: boolean;
+}) {
   const [classesState, setClassesState] = useState<ClassesState>({ status: "loading" });
   const [selectedClassId, setSelectedClassId] = useState<string | null>(null);
   const [materialsState, setMaterialsState] = useState<MaterialsState>({ status: "loading" });
@@ -134,7 +142,7 @@ export default function InstructorClassWorkspace({ client }: { client: Classroom
     const res =
       editor.mode === "create"
         ? await client.createMaterial(selectedClassId, draft)
-        : await client.updateMaterial(editor.material.id, draft);
+        : await client.updateMaterial(editor.material.classId, editor.material.id, draft);
     if (!res.ok) {
       setSave({ status: "error", message: res.message });
       return;
@@ -224,34 +232,37 @@ export default function InstructorClassWorkspace({ client }: { client: Classroom
                   <p className="classroom-material-title">{m.title}</p>
                   <p className="classroom-muted">{m.content}</p>
                 </div>
-                <button type="button" className="classroom-secondary" onClick={() => openEdit(m)}>
-                  Edit
-                </button>
+                {canManage && (
+                  <button type="button" className="classroom-secondary" onClick={() => openEdit(m)}>
+                    Edit
+                  </button>
+                )}
               </li>
             ))}
           </ul>
         )}
 
-        {editor ? (
-          <>
-            {save.status === "error" && (
-              <div role="alert" className="explain-alert">
-                {save.message}
-              </div>
-            )}
-            <MaterialForm
-              key={editor.mode === "edit" ? editor.material.id : "create"}
-              initial={editor.mode === "edit" ? { title: editor.material.title, content: editor.material.content } : { title: "", content: "" }}
-              busy={save.status === "saving"}
-              onSave={saveMaterial}
-              onCancel={() => setEditor(null)}
-            />
-          </>
-        ) : (
-          <button type="button" className="explain-submit classroom-new" onClick={openCreate}>
-            New material
-          </button>
-        )}
+        {canManage &&
+          (editor ? (
+            <>
+              {save.status === "error" && (
+                <div role="alert" className="explain-alert">
+                  {save.message}
+                </div>
+              )}
+              <MaterialForm
+                key={editor.mode === "edit" ? editor.material.id : "create"}
+                initial={editor.mode === "edit" ? { title: editor.material.title, content: editor.material.content } : { title: "", content: "" }}
+                busy={save.status === "saving"}
+                onSave={saveMaterial}
+                onCancel={() => setEditor(null)}
+              />
+            </>
+          ) : (
+            <button type="button" className="explain-submit classroom-new" onClick={openCreate}>
+              New material
+            </button>
+          ))}
       </>
     );
   }
