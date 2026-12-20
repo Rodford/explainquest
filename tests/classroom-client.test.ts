@@ -1,5 +1,5 @@
-import { describe, it, expect } from "vitest";
-import { makeMockClassroom } from "../src/lib/classroom-client";
+import { describe, it, expect, vi } from "vitest";
+import { makeMockClassroom, realClassroomClient } from "../src/lib/classroom-client";
 
 describe("makeMockClassroom", () => {
   it("lists provisioned classes for the instructor scenario", async () => {
@@ -49,14 +49,68 @@ describe("makeMockClassroom", () => {
   });
 
   it("updates an existing material", async () => {
-    const res = await makeMockClassroom("instructor", 0).updateMaterial("cm1", { title: "Renamed" });
+    const res = await makeMockClassroom("instructor", 0).updateMaterial("c1", "cm1", { title: "Renamed" });
     expect(res.ok).toBe(true);
     if (res.ok) expect(res.material.title).toBe("Renamed");
   });
 
   it("reports notFound when updating a missing material", async () => {
-    const res = await makeMockClassroom("instructor", 0).updateMaterial("missing", { title: "x" });
+    const res = await makeMockClassroom("instructor", 0).updateMaterial("c1", "missing", { title: "x" });
     expect(res.ok).toBe(false);
     if (!res.ok) expect(res.kind).toBe("notFound");
+  });
+});
+
+describe("realClassroomClient", () => {
+  const json = (body: unknown, status = 200) =>
+    new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
+
+  it("lists classes from GET /api/classes", async () => {
+    const fetchMock = vi.fn(async (_url: RequestInfo | URL, _init?: RequestInit) => json([{ id: "c1", name: "Intro" }]));
+    const res = await realClassroomClient(fetchMock).listClasses();
+    expect(res.ok).toBe(true);
+    if (res.ok) expect(res.classes).toEqual([{ id: "c1", name: "Intro" }]);
+    expect(fetchMock).toHaveBeenCalledWith("/api/classes", { method: "GET" });
+  });
+
+  it("creates material via POST and maps the response", async () => {
+    const material = { id: "m9", classId: "c1", title: "New", content: "Body", updatedAt: "2026-12-19T00:00:00.000Z" };
+    const fetchMock = vi.fn(async (_url: RequestInfo | URL, _init?: RequestInit) => json(material, 201));
+    const res = await realClassroomClient(fetchMock).createMaterial("c1", { title: "New", content: "Body" });
+    expect(res.ok).toBe(true);
+    if (res.ok) expect(res.material).toEqual(material);
+    expect(fetchMock).toHaveBeenCalledWith("/api/classes/c1/materials", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ title: "New", content: "Body" }),
+    });
+  });
+
+  it("updates material via PATCH at the nested url", async () => {
+    const material = { id: "m1", classId: "c1", title: "Edited", content: "Body", updatedAt: "2026-12-19T00:00:00.000Z" };
+    const fetchMock = vi.fn(async (_url: RequestInfo | URL, _init?: RequestInit) => json(material));
+    const res = await realClassroomClient(fetchMock).updateMaterial("c1", "m1", { title: "Edited" });
+    expect(res.ok).toBe(true);
+    expect(fetchMock).toHaveBeenCalledWith("/api/classes/c1/materials/m1", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ title: "Edited" }),
+    });
+  });
+
+  it("maps a 403 write to accessDenied", async () => {
+    const fetchMock = vi.fn(async (_url: RequestInfo | URL, _init?: RequestInit) =>
+      json({ error: "Only the instructor can manage this class." }, 403));
+    const res = await realClassroomClient(fetchMock).createMaterial("c2", { title: "x", content: "y" });
+    expect(res.ok).toBe(false);
+    if (!res.ok) expect(res.kind).toBe("accessDenied");
+  });
+
+  it("maps a 400 write to saveFailure", async () => {
+    const fetchMock = vi.fn(async (_url: RequestInfo | URL, _init?: RequestInit) =>
+      json({ error: "Please check the highlighted fields." }, 400));
+    const res = await realClassroomClient(fetchMock).createMaterial("c1", { title: "", content: "" });
+    expect(res.ok).toBe(false);
+    if (!res.ok) expect(res.kind).toBe("saveFailure");
   });
 });
