@@ -36,6 +36,7 @@ export type MaterialDraft = { title: string; content: string };
 export type ClassroomClient = {
   listClasses(): Promise<ClassroomResult<{ classes: ClientClass[] }>>;
   listMaterials(classId: string): Promise<ClassroomResult<{ materials: ClientClassMaterial[] }>>;
+  getMaterial(classId: string, materialId: string): Promise<ClassroomResult<{ material: ClientClassMaterial }>>;
   createMaterial(classId: string, draft: MaterialDraft): Promise<ClassroomResult<{ material: ClientClassMaterial }>>;
   updateMaterial(classId: string, materialId: string, patch: Partial<MaterialDraft>): Promise<ClassroomResult<{ material: ClientClassMaterial }>>;
 };
@@ -93,6 +94,14 @@ export function makeMockClassroom(scenario: ClassroomScenario = "instructor", de
       await wait();
       if (scenario === "instructorLoadFailure") return loadFailed;
       return ok({ materials: materials.filter((m) => m.classId === classId) });
+    },
+    async getMaterial(classId, materialId) {
+      await wait();
+      if (scenario === "instructorLoadFailure") return loadFailed;
+      // Scoped by classId AND id: a material from another class is not revealed.
+      const m = materials.find((x) => x.id === materialId && x.classId === classId);
+      if (!m) return { ok: false, kind: "notFound", message: "That material couldn't be found." };
+      return ok({ material: { ...m } });
     },
     async createMaterial(classId, draft) {
       await wait();
@@ -181,6 +190,14 @@ export function realClassroomClient(fetchImpl: typeof fetch = fetch): ClassroomC
       cRequest(`/api/classes/${encodeURIComponent(classId)}/materials`, { method: "GET" }, fetchImpl, "loadFailure", (d) => ({
         materials: Array.isArray(d) ? d.map(mapMaterial) : [],
       })),
+    getMaterial: (classId, materialId) =>
+      cRequest(
+        `/api/classes/${encodeURIComponent(classId)}/materials/${encodeURIComponent(materialId)}`,
+        { method: "GET" },
+        fetchImpl,
+        "loadFailure",
+        (d) => ({ material: mapMaterial(d) }),
+      ),
     createMaterial: (classId, draft) =>
       cRequest(
         `/api/classes/${encodeURIComponent(classId)}/materials`,

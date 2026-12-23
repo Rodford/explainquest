@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import {
   type ClassroomClient,
+  type ClassroomErrorKind,
   type ClientClass,
   type ClientClassMaterial,
 } from "@/lib/classroom-client";
@@ -17,11 +18,21 @@ type MaterialsState =
   | { status: "error"; message: string }
   | { status: "loaded"; materials: ClientClassMaterial[] };
 
+type DetailState =
+  | { status: "idle" }
+  | { status: "loading" }
+  | { status: "error"; kind: ClassroomErrorKind; message: string }
+  | { status: "loaded"; material: ClientClassMaterial };
+
+// EXQ-126: read-only student reader. Lists the classes the student is enrolled in
+// (server-scoped), lists a class's material, and loads a selected material by id
+// through the scoped single-material endpoint. No editing controls anywhere.
 export default function StudentClassReader({ client }: { client: ClassroomClient }) {
   const [classesState, setClassesState] = useState<ClassesState>({ status: "loading" });
   const [selectedClassId, setSelectedClassId] = useState<string | null>(null);
   const [materialsState, setMaterialsState] = useState<MaterialsState>({ status: "loading" });
   const [selectedMaterialId, setSelectedMaterialId] = useState<string | null>(null);
+  const [detail, setDetail] = useState<DetailState>({ status: "idle" });
 
   const loadClasses = useCallback(async () => {
     setClassesState({ status: "loading" });
@@ -37,12 +48,26 @@ export default function StudentClassReader({ client }: { client: ClassroomClient
     async (classId: string) => {
       setMaterialsState({ status: "loading" });
       setSelectedMaterialId(null);
+      setDetail({ status: "idle" });
       const res = await client.listMaterials(classId);
       if (!res.ok) {
         setMaterialsState({ status: "error", message: res.message });
         return;
       }
       setMaterialsState({ status: "loaded", materials: res.materials });
+    },
+    [client],
+  );
+
+  const loadMaterial = useCallback(
+    async (classId: string, materialId: string) => {
+      setDetail({ status: "loading" });
+      const res = await client.getMaterial(classId, materialId);
+      if (!res.ok) {
+        setDetail({ status: "error", kind: res.kind, message: res.message });
+        return;
+      }
+      setDetail({ status: "loaded", material: res.material });
     },
     [client],
   );
@@ -54,6 +79,10 @@ export default function StudentClassReader({ client }: { client: ClassroomClient
   useEffect(() => {
     if (selectedClassId) loadMaterials(selectedClassId);
   }, [selectedClassId, loadMaterials]);
+
+  useEffect(() => {
+    if (selectedClassId && selectedMaterialId) loadMaterial(selectedClassId, selectedMaterialId);
+  }, [selectedClassId, selectedMaterialId, loadMaterial]);
 
   function renderClasses() {
     if (classesState.status === "loading") {
@@ -92,6 +121,30 @@ export default function StudentClassReader({ client }: { client: ClassroomClient
     );
   }
 
+  function renderDetail() {
+    if (detail.status === "idle") {
+      return <p className="classroom-muted">Pick a material to start reading.</p>;
+    }
+    if (detail.status === "loading") {
+      return <p className="classroom-muted">Loading material...</p>;
+    }
+    if (detail.status === "error") {
+      const message = detail.kind === "notFound" ? "This material is no longer available." : detail.message;
+      return (
+        <div role="alert" className="explain-alert">
+          {message}
+        </div>
+      );
+    }
+    return (
+      <article className="classroom-reader-article">
+        <h3>{detail.material.title}</h3>
+        <p className="classroom-reader-body">{detail.material.content}</p>
+        <p className="classroom-muted">Updated {new Date(detail.material.updatedAt).toLocaleDateString()}</p>
+      </article>
+    );
+  }
+
   function renderMaterials() {
     if (!selectedClassId) {
       return <p className="classroom-muted">Select a class to read its material.</p>;
@@ -115,8 +168,6 @@ export default function StudentClassReader({ client }: { client: ClassroomClient
       return <p className="classroom-muted">No material has been posted to this class yet.</p>;
     }
 
-    const selected = materialsState.materials.find((m) => m.id === selectedMaterialId) ?? null;
-
     return (
       <div className="classroom-reader">
         <ul className="classroom-material-list">
@@ -134,15 +185,7 @@ export default function StudentClassReader({ client }: { client: ClassroomClient
           ))}
         </ul>
 
-        {selected ? (
-          <article className="classroom-reader-article">
-            <h3>{selected.title}</h3>
-            <p className="classroom-reader-body">{selected.content}</p>
-            <p className="classroom-muted">Updated {new Date(selected.updatedAt).toLocaleDateString()}</p>
-          </article>
-        ) : (
-          <p className="classroom-muted">Pick a material to start reading.</p>
-        )}
+        {renderDetail()}
       </div>
     );
   }
